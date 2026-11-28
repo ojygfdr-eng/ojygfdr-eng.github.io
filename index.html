@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نتقن الفرنسية</title>
+<meta name="theme-color" content="#2451d6">
+<meta name="description" content="تعلم الفرنسية بالدارجة: دروس، تمارين، قصص، حوارات وكتابة، من A1 حتى B2.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: encouraging coach, short darija instructions, French always big and clear
+   IDEA: a school "cahier" with a stamp for each finished lesson
+   PICTURE: the working lesson card itself; home = streak + goal ring + path of units
+   COLOUR and TYPE: French blue ground band, white cards, red accent; Cairo for Arabic, Nunito for French
+   LAYOUT: single centered column (max 620px), sticky bottom feedback sheet */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fb,#0e1424);--card:light-dark(#fff,#18213a);--ink:light-dark(#141b2e,#eef1fa);--mut:light-dark(#5d6680,#9aa5c2);--blue:#2451d6;--bsh:#1a3aa0;--blue2:light-dark(#e6ecff,#22305a);--red:#e0353d;--ok:#13965a;--okbg:light-dark(#e3f6ec,#123527);--bad:#d6333b;--badbg:light-dark(#fde9ea,#3a1820);--line:light-dark(#e2e6f0,#2a3553);--gold:#f2b200}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;overflow-x:clip}
+.fr{font-family:Nunito,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+#app{max-width:620px;margin:0 auto;padding:0 14px 140px}
+.top{background:var(--blue);color:#fff;margin:0 -14px;padding:18px 18px 54px;border-radius:0 0 28px 28px;position:relative}
+.top h1{margin:0;font-size:26px;line-height:1.1;display:flex;align-items:center;gap:10px}
+.flag{display:inline-flex;width:30px;height:20px;border-radius:4px;overflow:hidden;box-shadow:0 0 0 2px #fff4}.flag i{flex:1}.flag i:nth-child(1){background:#2451d6;border-inline-end:1px solid #fff3}.flag i:nth-child(2){background:#fff}.flag i:nth-child(3){background:var(--red)}
+.top p{margin:4px 0 0;opacity:.85;font-size:14px}
+body.lv2{--blue:#b3263a;--bsh:#7e1626;--blue2:light-dark(#fde8eb,#3d1a22)}
+body.lv2 .top{background:repeating-linear-gradient(135deg,#b3263a 0 22px,#a82135 22px 44px);border-radius:0 0 8px 8px}
+body.lv2 .ui{border-radius:50%}body.lv2 .st,body.lv2 .card,body.lv2 .unit{border-radius:10px}body.lv2 .btn{border-radius:10px}
+body.lv3{--blue:light-dark(#1c2541,#c9a227);--bsh:light-dark(#0b1020,#8a6d12);--blue2:light-dark(#f3e7c4,#3a3220)}
+body.lv3 .top{background:radial-gradient(circle,#c9a227 1.5px,transparent 2.5px) 0 0/22px 22px,#1c2541;border-radius:0}
+body.lv3 .ui{border-radius:6px;transform:rotate(45deg)}body.lv3 .ui>*{transform:rotate(-45deg)}
+body.lv3 .hero .go{background:#f3d77a;color:#1c2541}
+.xg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.xt{border:0;border-radius:18px;padding:14px 6px;background:var(--card);color:var(--ink);font:700 14px Cairo;cursor:pointer;box-shadow:0 4px 0 var(--line),0 6px 16px #0b1a4a0d;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:92px}
+.xt span{font-size:30px;line-height:1}.xt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.wod{display:flex;align-items:center;gap:12px;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.tab{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px;font:700 15px Cairo;cursor:pointer;min-height:56px;line-height:1.3}
+.tab small{display:block;font:600 12px Nunito;color:var(--mut)}
+.tab.on{border-color:var(--blue);background:var(--blue);color:#fff}.tab.on small{color:#fffc}
+body{background-image:radial-gradient(light-dark(#d5dcf0,#1f2a48) 1.2px,transparent 1.4px);background-size:20px 20px}
+h1,h2,.done h2{font-family:Lalezar,Cairo,sans-serif;font-weight:400;letter-spacing:.2px}
+.top{overflow:hidden;padding-bottom:64px;box-shadow:inset 0 -6px 0 #0002}
+.top::after{content:"";position:absolute;inset-inline:0;bottom:0;height:7px;background:linear-gradient(90deg,#2451d6 0 33.3%,#fff 33.3% 66.6%,#e0353d 66.6%)}
+.tower{position:absolute;inset-inline-start:-6px;bottom:6px;width:120px;height:150px;opacity:.16;pointer-events:none}
+.top h1{font-size:34px}
+.hero{display:flex;align-items:center;gap:14px;width:100%;border:0;cursor:pointer;text-align:start;color:#fff;background:linear-gradient(135deg,var(--blue),var(--bsh));border-radius:22px;padding:16px;box-shadow:0 6px 0 var(--bsh),0 14px 30px #0b1a4a33;font:inherit;position:relative;overflow:hidden}
+.hero:active{transform:translateY(3px);box-shadow:0 3px 0 var(--bsh)}
+.hero .hi{width:66px;height:66px;border-radius:18px;background:#ffffff26;display:grid;place-items:center;font-size:36px;flex:none;animation:bob 2.4s ease-in-out infinite}
+.hero small{display:block;opacity:.85;font-size:13px}.hero b{display:block;font-size:22px;line-height:1.2}
+.hero .go{margin-inline-start:auto;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font-size:20px;flex:none}
+.hero::after{content:"";position:absolute;inset:-40% auto auto -20%;width:140px;height:140px;border-radius:50%;background:#ffffff14}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-4deg)}}
+.ringw{display:flex;align-items:center;gap:16px}
+.ring{width:84px;height:84px;flex:none;position:relative}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:800 15px Nunito;line-height:1.1;text-align:center}
+.path{position:relative;padding-inline-start:34px}
+.path::before{content:"";position:absolute;inset-inline-start:14px;top:24px;bottom:24px;width:4px;border-radius:4px;background:repeating-linear-gradient(var(--blue2) 0 10px,transparent 10px 16px)}
+.unit{position:relative;transition:transform .15s}.unit:hover{transform:translateX(-3px)}
+.unit::before{content:"";position:absolute;inset-inline-start:-28px;top:50%;width:14px;height:14px;border-radius:50%;background:var(--card);border:4px solid var(--blue2);transform:translateY(-50%)}
+.unit.isdone::before{background:var(--ok);border-color:var(--ok)}
+.unit.next::before{background:var(--blue);border-color:var(--blue);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 45%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.note{background-image:repeating-linear-gradient(transparent 0 33px,color-mix(in srgb,var(--blue) 12%,transparent) 33px 34px);border-inline-start:4px solid color-mix(in srgb,var(--red) 45%,transparent)}
+.c.good{animation:pop .35s}@keyframes pop{50%{transform:scale(1.05)}}
+.c.wrong{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.done .seal{animation:stamp .5s cubic-bezier(.2,1.6,.4,1)}@keyframes stamp{from{transform:scale(2.2) rotate(-25deg);opacity:0}}
+.conf{position:fixed;top:-20px;font-size:22px;pointer-events:none;animation:fall 2.6s linear forwards;z-index:20}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#tb{position:fixed;inset-inline-end:6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:15;background:color-mix(in srgb,var(--card) 85%,transparent);padding:6px;border-radius:24px;box-shadow:0 6px 20px #0b1a4a26;backdrop-filter:blur(6px)}
+#tb button{width:36px;height:36px;border-radius:50%;border:0;background:var(--blue2);color:var(--blue);font:800 15px Nunito;cursor:pointer}
+#tb #fs{background:var(--blue);color:#fff;font-size:18px}
+#msg{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw;text-align:center}
+#tb button:active{transform:scale(.92)}
+#tb .min{width:36px;height:22px;border-radius:11px;font-size:11px;background:transparent;color:var(--mut)}
+#tb.hide button:not(.min){display:none}
+@media (max-width:700px){#app{padding-inline-end:58px}.top{margin-inline-end:-58px;padding-inline-end:72px}.foot,.sheet{padding-inline-end:62px}}
+.st .sm{font-size:17px}
+@media (prefers-reduced-motion:reduce){.hero .hi,.unit.next::before,.c.good,.c.wrong,.done .seal,.conf{animation:none}}
+.imm{position:absolute;top:16px;inset-inline-end:16px;background:#ffffff26;border:0;color:#fff;border-radius:99px;padding:6px 12px;font:600 13px Cairo;cursor:pointer;min-height:36px}
+.imm.on{background:#fff;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:-38px;position:relative}
+.st{background:var(--card);border-radius:18px;padding:12px;text-align:center;box-shadow:0 6px 20px #0b1a4a14}
+.st b{display:block;font-size:24px;line-height:1.2}.st span{font-size:12px;color:var(--mut)}
+.card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 4px 16px #0b1a4a0d}
+.goal{display:flex;align-items:center;gap:14px}
+.bar{height:12px;border-radius:9px;background:var(--blue2);overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .5s}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:16px;padding:14px 18px;font:700 17px Cairo;cursor:pointer;min-height:52px;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--bsh)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--bsh)}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line);border:2px solid var(--line)}
+.btn.red{background:var(--red);box-shadow:0 4px 0 #9e2027}
+.btn.okb{background:var(--ok);box-shadow:0 4px 0 #0b6a3e}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+h2{font-size:18px;margin:22px 4px 6px}
+.unit{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:12px 14px;margin-top:10px;cursor:pointer;border:2px solid transparent;width:100%;text-align:start;color:inherit;font:inherit}
+.unit.next{border-color:var(--blue)}
+.ui{width:50px;height:50px;border-radius:14px;background:var(--blue2);display:grid;place-items:center;font-size:24px;flex:none}
+.unit .t{flex:1}.unit .t b{display:block;font-size:17px}.unit .t span{font-size:13px;color:var(--mut)}
+.stamp{font-size:12px;font-weight:800;color:var(--ok);border:2px solid var(--ok);border-radius:8px;padding:1px 7px;transform:rotate(-6deg)}
+.head{display:flex;align-items:center;gap:10px;padding:14px 0}
+.x{background:none;border:0;font-size:26px;color:var(--mut);cursor:pointer;min-width:44px;min-height:44px}
+.prog{flex:1}
+.lbl{font-size:14px;font-weight:700;color:var(--mut);margin:6px 2px 10px}
+.big{font-size:clamp(30px,8vw,44px);font-weight:800;line-height:1.15;text-align:center;margin:10px 0 4px;word-break:break-word}
+.mid{font-size:clamp(21px,5.5vw,27px);font-weight:700;line-height:1.35;text-align:center;margin:8px 0}
+.tr{text-align:center;color:var(--mut);font-size:19px}
+.say{display:flex;justify-content:center;gap:10px;margin:12px 0}
+.sp{width:58px;height:58px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 4px 0 var(--bsh)}
+.sp.slow{background:var(--blue2);color:var(--blue);box-shadow:0 4px 0 var(--line);font-size:22px}
+.sp.big2{width:84px;height:84px;font-size:34px}
+.ch{display:grid;gap:10px;margin-top:14px}
+.c{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:13px 16px;font:600 18px Cairo;cursor:pointer;min-height:54px;text-align:center;box-shadow:0 3px 0 var(--line)}
+.c.fr{font-family:Nunito,system-ui,sans-serif;font-weight:700}
+.c.good{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.c.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+input.in{width:100%;font:700 20px Nunito,sans-serif;direction:ltr;padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:12px;min-height:56px}
+.ans{min-height:62px;border-bottom:2px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;direction:ltr;align-content:flex-start}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 0;direction:ltr}
+.tile{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 13px;font:700 18px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--line);min-height:44px}
+.tile.used{visibility:hidden}
+.sheet{position:fixed;inset-inline:0;bottom:0;padding:18px max(16px,calc(50vw - 296px)) 22px;z-index:9;animation:up .25s ease}
+.sheet.ok{background:var(--okbg)}.sheet.bad{background:var(--badbg)}
+.sheet h3{margin:0 0 4px;font-size:21px}.sheet.ok h3{color:var(--ok)}.sheet.bad h3{color:var(--bad)}
+.sheet .a{font-size:19px;font-weight:700}.sheet .e{font-size:15px;margin:6px 0 12px}
+.foot{position:fixed;inset-inline:0;bottom:0;padding:14px max(16px,calc(50vw - 296px)) 20px;background:var(--bg);border-top:1px solid var(--line)}
+@keyframes up{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}.bar i{transition:none}}
+table.g{width:100%;border-collapse:collapse;margin:10px 0;font-size:17px}
+table.g th,table.g td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.g th{color:var(--blue)}
+.gb p{margin:8px 0}.gb b.fr{color:var(--blue)}
+.li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.li .w{flex:1}.li .w b{display:block;font-size:18px}.li .w span{font-size:14px;color:var(--mut)}
+.mini{width:42px;height:42px;border-radius:50%;border:0;background:var(--blue2);color:var(--blue);font-size:18px;cursor:pointer;flex:none}
+.done{text-align:center;padding:30px 0}
+.done .seal{width:130px;height:130px;margin:10px auto;border-radius:50%;border:6px double var(--red);color:var(--red);display:grid;place-items:center;font:800 22px Nunito;transform:rotate(-8deg)}
+textarea{width:100%;min-height:110px;font:13px monospace;direction:ltr;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px}
+.muted{color:var(--mut);font-size:14px}
+.tag{display:inline-block;background:var(--blue2);color:var(--blue);border-radius:8px;padding:0 8px;font-size:13px;font-weight:700}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id=tb><button id=fs aria-label="ملء الشاشة">⛶</button><button id=zin aria-label="كبر">A+</button><button id=zout aria-label="صغر">A−</button><button id=sup aria-label="طلع">▲</button><button id=sdn aria-label="هبط">▼</button><button class=min id=tbh aria-label="خبي">⋯</button></div>
+<script>
+{
+const U=[
+{ic:"👋",fr:"Se présenter",ar:"التعارف",
+g:{t:"Être et avoir au présent",b:`<p>جوج أفعال كتحتاجهم ف كل جملة تقريبا: <b class=fr>être</b> (كان / أنا…) و <b class=fr>avoir</b> (عندو).</p>
+<table class="g fr"><tr><th>être</th><th>avoir</th></tr><tr><td>je suis</td><td>j'ai</td></tr><tr><td>tu es</td><td>tu as</td></tr><tr><td>il / elle est</td><td>il / elle a</td></tr><tr><td>nous sommes</td><td>nous avons</td></tr><tr><td>vous êtes</td><td>vous avez</td></tr><tr><td>ils / elles sont</td><td>ils / elles ont</td></tr></table>
+<p>🟠 العمر كيتقال بـ <b class=fr>avoir</b>: <span class=fr>J'ai 27 ans</span> (حرفيا: عندي 27 عام). عمرك ما تقول <span class=fr>je suis 27</span>.</p>`},
+w:[["bonjour","صباح الخير / السلام"],["je m'appelle","سميتي"],["le nom","الاسم العائلي"],["le prénom","الاسم الشخصي"],["l'âge","العمر"],["habiter","سكن"],["le pays","البلد"],["la ville","المدينة"],["marocain","مغربي"],["enchanté","متشرف"]],
+p:[["Je m'appelle Karim.","سميتي كريم."],["J'ai vingt-sept ans.","عندي 27 عام."],["J'habite à Agadir.","كنسكن فأكادير."],["Je suis marocain.","أنا مغربي."],["Enchanté de vous connaître.","متشرف بمعرفتك."]],
+q:[["Je ___ marocain.",["suis","ai","es","est"],0,"مع je ديما suis (être)."],["Tu ___ vingt ans.",["as","es","ai","a"],0,"العمر بـ avoir: tu as."],["Elle ___ professeure.",["est","a","es","sont"],0,"il / elle est."],["Ils ___ deux enfants.",["ont","sont","a","avons"],0,"عندهم = ils ont (avoir)."],["Pour dire l'âge, on utilise :",["avoir","être","faire","aller"],0,"J'ai 27 ans: العمر ديما بـ avoir."]]},
+
+{ic:"👨‍👩‍👧",fr:"La famille",ar:"العائلة",
+g:{t:"Les articles et les possessifs",b:`<p>الأسماء فالفرنسية يا مذكرة يا مؤنثة، والأداة كتبدل على حسابها:</p>
+<table class="g fr"><tr><th></th><th>masculin</th><th>féminin</th><th>pluriel</th></tr><tr><td>défini</td><td>le père</td><td>la mère</td><td>les parents</td></tr><tr><td>indéfini</td><td>un frère</td><td>une sœur</td><td>des enfants</td></tr><tr><td>mon/ma</td><td>mon père</td><td>ma mère</td><td>mes parents</td></tr></table>
+<p>🟠 قبل حرف علة (a, e, i, o, u, h) كتولي <b class=fr>le / la → l'</b>: <span class=fr>l'enfant, l'école</span>. وكنقولو <b class=fr>mon amie</b> ماشي <span class=fr>ma amie</span> باش ينطق ساهل.</p>`},
+w:[["le père","الأب"],["la mère","الأم"],["le frère","الأخ"],["la sœur","الأخت"],["le fils","الولد (الابن)"],["la fille","البنت"],["les parents","الوالدين"],["le mari","الراجل (الزوج)"],["la femme","المرا / الزوجة"],["l'enfant","الطفل"]],
+p:[["J'ai deux frères et une sœur.","عندي جوج خوت وأخت وحدة."],["Mon père travaille à la ferme.","بابا كيخدم فالفيرمة."],["Ma mère est très gentille.","مي ظريفة بزاف."],["Les enfants jouent dehors.","الدراري كيلعبو برا."],["C'est une grande famille.","هادي عائلة كبيرة."]],
+q:[["___ mère",["Ma","Mon","Mes","Le"],0,"mère مؤنث: ma mère."],["___ enfants",["Mes","Ma","Mon","La"],0,"الجمع: mes."],["J'ai ___ frère.",["un","une","des","la"],0,"frère مذكر ومفرد: un."],["___ école",["L'","La","Le","Les"],0,"école كتبدا بحرف علة: l'école."],["Pourquoi on dit « mon amie » ?",["Parce que amie commence par une voyelle","Parce que amie est masculin","C'est une faute","Parce que c'est pluriel"],0,"قبل حرف علة كنستعملو mon حتى مع المؤنث."]]},
+
+{ic:"🧑‍🌾",fr:"Le travail",ar:"الخدمة",
+g:{t:"Les verbes en -er et -ir au présent",b:`<p>أغلب الأفعال كيساليو بـ <b class=fr>-er</b>. كتحيد er وكتزيد النهاية:</p>
+<table class="g fr"><tr><th>travailler</th><th>finir</th></tr><tr><td>je travaille</td><td>je finis</td></tr><tr><td>tu travailles</td><td>tu finis</td></tr><tr><td>il travaille</td><td>il finit</td></tr><tr><td>nous travaillons</td><td>nous finissons</td></tr><tr><td>vous travaillez</td><td>vous finissez</td></tr><tr><td>ils travaillent</td><td>ils finissent</td></tr></table>
+<p>🟠 <span class=fr>travaille, travailles, travaillent</span> كيتنطقو بحال بحال. الفرق غير فالكتابة.</p>`},
+w:[["travailler","خدم"],["le travail","الخدمة"],["la ferme","الفيرمة"],["le salaire","الخلصة"],["le patron","المعلم (مول الخدمة)"],["commencer","بدا"],["finir","سالا"],["le matin","الصباح"],["le soir","العشية"],["gagner","ربح / شد الفلوس"]],
+p:[["Je travaille dans une ferme.","كنخدم فواحد الفيرمة."],["Je commence à sept heures.","كنبدا مع السبعة."],["Nous finissons le soir.","كنساليو فالعشية."],["Je gagne cent dirhams par jour.","كنشد 100 درهم فالنهار."],["Le patron paie tous les quinze jours.","المعلم كيخلص كل 15 يوم."]],
+q:[["Nous ___ (travailler).",["travaillons","travaillez","travaillent","travaille"],0,"nous → -ons."],["Vous ___ (parler).",["parlez","parlons","parlent","parles"],0,"vous → -ez."],["Ils ___ (finir).",["finissent","finisent","finissons","finit"],0,"ils finissent (-issent)."],["Je ___ (commencer).",["commence","commences","commençons","commencent"],0,"je → -e."],["Tu ___ (gagner).",["gagnes","gagne","gagnez","gagnent"],0,"tu → -es."]]},
+
+{ic:"⏰",fr:"La journée",ar:"النهار ديالي",
+g:{t:"Les verbes pronominaux et l'heure",b:`<p>بعض الأفعال كيكون معاهم ضمير زايد (الواحد كيدير الفعل لراسو): <b class=fr>se laver</b> = تغسل.</p>
+<table class="g fr"><tr><th>se lever</th></tr><tr><td>je me lève</td></tr><tr><td>tu te lèves</td></tr><tr><td>il se lève</td></tr><tr><td>nous nous levons</td></tr><tr><td>vous vous levez</td></tr><tr><td>ils se lèvent</td></tr></table>
+<p>🕗 الساعة: <span class=fr>Il est huit heures</span> = الثمنية. <span class=fr>et quart</span> = وربع، <span class=fr>et demie</span> = ونص، <span class=fr>moins le quart</span> = قل ربع.</p>`},
+w:[["se réveiller","فاق"],["se lever","ناض"],["se laver","تغسل"],["s'habiller","لبس"],["le petit-déjeuner","الفطور"],["le déjeuner","الغدا"],["le dîner","العشا"],["l'heure","الساعة"],["tôt","بكري"],["tard","معطل"]],
+p:[["Je me réveille à six heures.","كنفيق مع الستة."],["Il est huit heures et demie.","الساعة تمنية ونص."],["Je prends le petit-déjeuner.","كنفطر."],["Je me couche tard.","كننعس معطل."],["Quelle heure est-il ?","شحال فالساعة؟"]],
+q:[["Je ___ lève tôt.",["me","te","se","nous"],0,"je → me."],["Nous ___ habillons.",["nous","vous","se","me"],0,"nous nous habillons."],["Ils ___ couchent.",["se","me","nous","te"],0,"il / ils → se."],["8h30 se dit :",["huit heures et demie","huit heures et quart","huit heures moins le quart","neuf heures moins le quart"],0,"et demie = ونص."],["Quelle heure ___-il ?",["est","a","fait","va"],0,"Quelle heure est-il ? جملة ثابتة."]]},
+
+{ic:"🛒",fr:"Les courses",ar:"التقضية",
+g:{t:"Le partitif et les nombres",b:`<p>ملي كتهضر على شوية من شي حاجة (ما كتحسبهاش) كتستعمل <b class=fr>du / de la / de l' / des</b>:</p>
+<table class="g fr"><tr><td>du pain</td><td>de la viande</td><td>de l'eau</td><td>des tomates</td></tr></table>
+<p>🔴 مع النفي كتولي <b class=fr>de / d'</b>: <span class=fr>Je n'ai pas d'argent</span>، <span class=fr>Il n'y a pas de pain</span>.</p>
+<p>🔢 <span class=fr>60 soixante, 70 soixante-dix, 80 quatre-vingts, 90 quatre-vingt-dix, 100 cent</span>.</p>`},
+w:[["acheter","شرا"],["vendre","باع"],["le prix","الثمن"],["cher","غالي"],["bon marché","رخيص"],["l'argent","الفلوس"],["le pain","الخبز"],["l'eau","الما"],["le marché","السوق"],["combien","شحال"]],
+p:[["Combien ça coûte ?","بشحال هادي؟"],["C'est trop cher.","غالية بزاف."],["Je voudrais du pain.","بغيت شوية ديال الخبز."],["Je n'ai pas d'argent.","ما عنديش الفلوس."],["Je vais au marché.","غادي للسوق."]],
+q:[["Je voudrais ___ pain.",["du","de la","des","le"],0,"pain مذكر: du pain."],["Je bois ___ eau.",["de l'","du","de la","des"],0,"eau كتبدا بحرف علة: de l'eau."],["Je n'ai pas ___ argent.",["d'","de l'","du","des"],0,"بعد النفي: de / d'."],["70 se dit :",["soixante-dix","septante","sept-dix","soixante-sept"],0,"فالمغرب وفرنسا: soixante-dix (60+10)."],["Combien ___ coûte ?",["ça","il","est","ce"],0,"Combien ça coûte ? جملة ثابتة."]]},
+
+{ic:"🏙️",fr:"En ville",ar:"فالمدينة",
+g:{t:"Aller + à / au / aux",b:`<table class="g fr"><tr><th>aller</th></tr><tr><td>je vais</td></tr><tr><td>tu vas</td></tr><tr><td>il va</td></tr><tr><td>nous allons</td></tr><tr><td>vous allez</td></tr><tr><td>ils vont</td></tr></table>
+<p><b class=fr>à + le = au</b> (<span class=fr>au marché</span>)، <b class=fr>à + les = aux</b>، و <span class=fr>à la poste, à l'école</span> ما كيتبدلوش.</p>
+<p>🚌 وسيلة النقل: <span class=fr>en bus, en voiture, en train</span> ولكن <span class=fr>à pied</span> (على رجليك).</p>`},
+w:[["la rue","الزنقة"],["à droite","على ليمن"],["à gauche","على ليسر"],["tout droit","نيشان"],["la gare","المحطة"],["l'hôpital","السبيطار"],["la poste","البوسطة"],["près de","قريب من"],["loin de","بعيد على"],["aller","مشى"]],
+p:[["Où est la gare, s'il vous plaît ?","فين كاينة المحطة عافاك؟"],["Allez tout droit.","سير نيشان."],["Tournez à gauche.","دور على ليسر."],["L'hôpital est près d'ici.","السبيطار قريب من هنا."],["Je vais à Marrakech en bus.","غادي لمراكش فالكار."]],
+q:[["Je vais ___ marché.",["au","à la","aux","à le"],0,"à + le = au."],["Nous ___ à l'école.",["allons","allez","vont","vais"],0,"nous allons."],["Elle va ___ poste.",["à la","au","aux","à l'"],0,"poste مؤنث: à la poste."],["Je voyage ___ bus.",["en","à","au","par le"],0,"en bus, en voiture… ولكن à pied."],["Ils ___ au travail.",["vont","va","allons","allent"],0,"ils vont (شاذ)."]]},
+
+{ic:"📅",fr:"Hier",ar:"البارح (الماضي 1)",
+g:{t:"Le passé composé avec avoir",b:`<p>باش تهضر على حاجة دارتي وسالات: <b class=fr>avoir + participe passé</b>.</p>
+<table class="g fr"><tr><th>verbe</th><th>participe</th></tr><tr><td>-er : manger</td><td>mangé</td></tr><tr><td>-ir : finir</td><td>fini</td></tr><tr><td>prendre</td><td>pris</td></tr><tr><td>faire</td><td>fait</td></tr><tr><td>voir</td><td>vu</td></tr><tr><td>écrire</td><td>écrit</td></tr><tr><td>avoir / être</td><td>eu / été</td></tr></table>
+<p>🟠 <span class=fr>J'ai mangé</span> = كليت. الفعل avoir هنا ما كيعنيش «عندي»، غير كيعاون باش نديرو الماضي.</p>`},
+w:[["hier","البارح"],["la semaine dernière","السيمانة اللي فاتت"],["manger","كلا"],["parler","هضر"],["regarder","تفرج / شاف"],["prendre","خدا"],["faire","دار"],["voir","شاف"],["écrire","كتب"],["toute la journée","النهار كامل"]],
+p:[["Hier, j'ai travaillé toute la journée.","البارح خدمت النهار كامل."],["J'ai mangé avec ma famille.","كليت مع العائلة."],["Nous avons regardé un film.","تفرجنا فواحد الفيلم."],["Elle a fini ses devoirs.","سالات التمارين ديالها."],["J'ai pris le bus.","خديت الكار."]],
+q:[["Hier, j'___ mangé.",["ai","suis","as","a"],0,"j'ai + mangé."],["Le participe passé de « faire » :",["fait","faisé","fais","fit"],0,"faire → fait."],["Nous avons ___ (voir).",["vu","voir","vus","voyé"],0,"voir → vu."],["Tu as ___ (finir).",["fini","finé","finis","finit"],0,"-ir → -i."],["Ils ___ parlé.",["ont","sont","a","avons"],0,"ils ont parlé."]]},
+
+{ic:"🚶",fr:"Partir et arriver",ar:"الماضي 2",
+g:{t:"Le passé composé avec être",b:`<p>أفعال الحركة (مشى، جا، دخل، خرج، وصل، بقى، طاح، تزاد، مات) كياخدو <b class=fr>être</b> بلاصة avoir.</p>
+<p class=fr>aller, venir, partir, arriver, entrer, sortir, rester, tomber, naître, mourir…</p>
+<p>🔴 مع être، الـ participe كيتبع الفاعل: <span class=fr>il est allé</span>، <span class=fr>elle est allée</span> (+e)، <span class=fr>ils sont allés</span> (+s)، <span class=fr>elles sont allées</span> (+es).</p>
+<p>🟠 حيلة: تخيل واحد كيدخل للدار ويخرج منها، كاع داكشي اللي كيدير (جا، دخل، طلع، هبط، خرج، مشى) كياخد être.</p>`},
+w:[["venir","جا"],["partir","مشى / سافر"],["arriver","وصل"],["sortir","خرج"],["entrer","دخل"],["rester","بقى"],["tomber","طاح"],["naître","تزاد"],["en retard","معطل (فالموعد)"],["la maison","الدار"]],
+p:[["Je suis allé à Essaouira.","مشيت للصويرة."],["Elle est arrivée en retard.","وصلات معطلة."],["Nous sommes restés à la maison.","بقينا فالدار."],["Il est né en 1999.","تزاد ف 1999."],["Ils sont partis tôt.","مشاو بكري."]],
+q:[["Elle est ___ (aller).",["allée","allé","allés","allées"],0,"elle → +e."],["Je ___ arrivé hier.",["suis","ai","es","a"],0,"arriver كياخد être."],["Nous ___ restés.",["sommes","avons","êtes","sont"],0,"rester كياخد être: nous sommes."],["Quel verbe prend « être » ?",["partir","manger","regarder","finir"],0,"partir فعل حركة."],["Elles sont ___ (sortir).",["sorties","sortis","sorti","sortie"],0,"elles → +es."]]},
+
+{ic:"🎯",fr:"Mes projets",ar:"المستقبل",
+g:{t:"Le futur proche et le futur simple",b:`<p><b class=fr>Futur proche</b> = aller + الفعل كيفما هو: <span class=fr>Je vais réviser</span> = غادي نراجع.</p>
+<p><b class=fr>Futur simple</b> = الفعل + النهاية:</p>
+<table class="g fr"><tr><th>réussir</th></tr><tr><td>je réussirai</td></tr><tr><td>tu réussiras</td></tr><tr><td>il réussira</td></tr><tr><td>nous réussirons</td></tr><tr><td>vous réussirez</td></tr><tr><td>ils réussiront</td></tr></table>
+<p>🟠 شاذين: <span class=fr>être → je serai, avoir → j'aurai, aller → j'irai, faire → je ferai</span>.</p>`},
+w:[["demain","غدا"],["bientôt","قريب"],["l'avenir","المستقبل"],["le projet","المشروع"],["réussir","نجح"],["le concours","المباراة (الكونكور)"],["préparer","وجد"],["devenir","ولى"],["espérer","تمنى"],["l'année prochaine","العام الجاي"]],
+p:[["Demain, je vais réviser.","غدا غادي نراجع."],["Je vais devenir professeur.","غادي نولي أستاذ."],["J'espère réussir le concours.","كنتمنى ننجح فالمباراة."],["L'année prochaine, je ferai un master.","العام الجاي غادي ندير الماستر."],["Nous allons préparer l'examen ensemble.","غادي نوجدو للامتحان مجموعين."]],
+q:[["Je ___ partir demain.",["vais","va","vas","allons"],0,"je vais + infinitif."],["Ils vont ___ (manger).",["manger","mangé","mangent","mangeons"],0,"بعد aller الفعل كيبقى كيفما هو."],["Futur simple, « je » + réussir :",["réussirai","réussirais","réussi","réussis"],0,"je → -ai."],["Futur simple, « je » + être :",["serai","étrai","suis","serais"],0,"être → je serai."],["J'espère ___ le concours.",["réussir","réussis","réussi","de réussir"],0,"espérer + infinitif مباشرة."]]},
+
+{ic:"🏫",fr:"À l'école",ar:"فالمدرسة",
+g:{t:"La négation",b:`<p>النفي فالفرنسية جوج قطع داويين على الفعل: <b class=fr>ne … pas</b>.</p>
+<table class="g fr"><tr><td>ne … pas</td><td>ما… ش</td></tr><tr><td>ne … jamais</td><td>عمر… ما</td></tr><tr><td>ne … plus</td><td>ما بقاش</td></tr><tr><td>ne … rien</td><td>والو</td></tr><tr><td>ne … personne</td><td>حتى واحد</td></tr></table>
+<p>🟠 قبل حرف علة: <span class=fr>n'</span> → <span class=fr>Je n'aime pas</span>. ومع الماضي: <span class=fr>Je n'ai pas compris</span>.</p>`},
+w:[["l'élève","التلميذ"],["l'enseignant","الأستاذ"],["la classe","القسم"],["le tableau","السبورة"],["le cahier","الدفتر"],["la leçon","الدرس"],["la consigne","التعليمة"],["l'évaluation","التقويم"],["la compétence","الكفاية"],["l'apprentissage","التعلم"]],
+p:[["L'élève ne comprend pas la consigne.","التلميذ ما فهمش التعليمة."],["L'enseignant explique la leçon.","الأستاذ كيشرح الدرس."],["Ouvrez vos cahiers, s'il vous plaît.","حلو الدفاتر ديالكم عافاكم."],["Nous ne travaillons jamais le dimanche.","عمرنا ما كنخدمو نهار الحد."],["L'évaluation mesure l'apprentissage.","التقويم كيقيس التعلم."]],
+q:[["Il ___ comprend pas.",["ne","n'","pas","non"],0,"comprend كتبدا بحرف ساكن: ne."],["Je ___ aime pas.",["n'","ne","non","pas"],0,"aime كتبدا بحرف علة: n'."],["« ما كليت والو » = Je n'ai ___ mangé.",["rien","plus","jamais","personne"],0,"والو = rien."],["« عمري ما كنكمي » = Je ne fume ___.",["jamais","rien","personne","pas de"],0,"عمر… ما = ne … jamais."],["Je n'ai pas ___ voiture.",["de","une","la","des"],0,"بعد النفي: pas de."]]},
+
+{ic:"💬",fr:"Donner son avis",ar:"الرأي ديالي",
+g:{t:"Les connecteurs logiques",b:`<table class="g fr"><tr><th>sens</th><th>mots</th></tr><tr><td>cause (حيت)</td><td>parce que, car</td></tr><tr><td>conséquence (إذن)</td><td>donc, alors</td></tr><tr><td>opposition (ولكن)</td><td>mais, cependant, pourtant</td></tr><tr><td>ajout (وزيد)</td><td>et, de plus, aussi</td></tr></table>
+<p>💭 باش تعطي رأيك: <span class=fr>Je pense que… / À mon avis,… / Je crois que…</span></p>
+<p>🟠 هاد الكلمات مهمين بزاف فالكتابة (production écrite) فالامتحانات.</p>`},
+w:[["penser","فكر / ظن"],["croire","تيق / ظن"],["d'accord","متفق"],["parce que","حيت"],["donc","إذن"],["mais","ولكن"],["cependant","إلا أن"],["à mon avis","فرأيي"],["avoir raison","عندو الحق"],["important","مهم"]],
+p:[["À mon avis, l'éducation est très importante.","فرأيي، التعليم مهم بزاف."],["Je pense que tu as raison.","كنظن عندك الحق."],["Je ne suis pas d'accord avec toi.","ماشي متفق معاك."],["Je reste à la maison parce qu'il pleut.","بقيت فالدار حيت كتصب الشتا."],["Il est fatigué, donc il dort.","عيان، إذن ناعس."]],
+q:[["Il pleut, ___ je prends un parapluie.",["donc","parce que","mais","car"],0,"نتيجة: donc."],["Je suis fatigué ___ j'ai beaucoup travaillé.",["parce que","donc","mais","alors"],0,"سبب: parce que."],["« Cependant » exprime :",["l'opposition","la cause","la conséquence","l'ajout"],0,"cependant = ولكن."],["Je pense ___ c'est vrai.",["que","qui","de","à"],0,"penser que + جملة."],["J'aime le français, ___ c'est difficile.",["mais","donc","car","parce que"],0,"تعارض: mais."]]},
+
+{ic:"📖",fr:"Raconter",ar:"نحكي (الماضي 3)",
+g:{t:"L'imparfait",b:`<p>الـ <b class=fr>imparfait</b> كيوصف الماضي: عادة، وصف، حالة (كنت كنلعب، كان الجو…).</p>
+<p>القاعدة: خود <span class=fr>nous</span> فالحاضر، حيد <span class=fr>-ons</span>، وزيد: <span class=fr>-ais, -ais, -ait, -ions, -iez, -aient</span>.</p>
+<table class="g fr"><tr><th>jouer</th><th>être</th></tr><tr><td>je jouais</td><td>j'étais</td></tr><tr><td>tu jouais</td><td>tu étais</td></tr><tr><td>il jouait</td><td>il était</td></tr><tr><td>nous jouions</td><td>nous étions</td></tr><tr><td>vous jouiez</td><td>vous étiez</td></tr><tr><td>ils jouaient</td><td>ils étaient</td></tr></table>
+<p>🔴 <b class=fr>passé composé</b> = حدث وقع مرة وسالا (<span class=fr>Hier, je suis allé</span>). <b class=fr>imparfait</b> = عادة ولا وصف (<span class=fr>Avant, j'allais souvent</span>).</p>`},
+w:[["autrefois","زمان"],["souvent","بزاف ديال المرات"],["toujours","ديما"],["chaque jour","كل نهار"],["jouer","لعب"],["la mer","البحر"],["le grand-père","الجد"],["raconter","حكى"],["une histoire","حكاية"],["petit","صغير"]],
+p:[["Quand j'étais petit, j'habitais à Essaouira.","ملي كنت صغير كنت ساكن فالصويرة."],["Je jouais souvent près de la mer.","كنت كنلعب بزاف قريب من البحر."],["Il faisait beau chaque jour.","كان الجو زوين كل نهار."],["Nous avions un petit chat.","كان عندنا مش صغير."],["Mon grand-père racontait des histoires.","جدي كان كيحكي الحكايات."]],
+q:[["Quand j'___ petit…",["étais","été","suis","avais"],0,"être فالـ imparfait: j'étais."],["Nous ___ (jouer).",["jouions","jouons","jouaient","jouiez"],0,"nous → -ions."],["Ils ___ (avoir).",["avaient","avait","avions","ont"],0,"ils → -aient."],["L'imparfait exprime surtout :",["une habitude dans le passé","une action future","un ordre","une action unique et terminée"],0,"عادة ولا وصف فالماضي."],["Hier, je ___ au marché (une seule fois).",["suis allé","allais","vais","irai"],0,"حدث وقع مرة وسالا: passé composé."]]},
+{ic:"📈",fr:"L'économie",ar:"الاقتصاد",
+g:{t:"Comparer et décrire une évolution",b:`<p>فالاقتصاد ديما كنقارنو وكنوصفو التطور:</p>
+<table class="g fr"><tr><td>plus … que</td><td>كثر من</td></tr><tr><td>moins … que</td><td>قل من</td></tr><tr><td>aussi … que</td><td>بحال</td></tr><tr><td>augmenter / baisser</td><td>طلع / طاح</td></tr><tr><td>il faut + infinitif</td><td>خاص</td></tr></table>
+<p>🟠 <span class=fr>Le chômage augmente</span> = البطالة كتطلع. <span class=fr>Il faut investir</span> = خاص الاستثمار.</p>`},
+w:[["l'entreprise","المقاولة"],["l'offre","العرض"],["la demande","الطلب"],["la croissance","النمو"],["le chômage","البطالة"],["l'impôt","الضريبة"],["le bénéfice","الربح"],["le revenu","الدخل"],["l'investissement","الاستثمار"],["l'inflation","التضخم"]],
+p:[["Quand l'offre augmente, le prix baisse.","ملي كيطلع العرض، كيطيح الثمن."],["Le chômage touche beaucoup de jeunes.","البطالة كتمس بزاف ديال الشباب."],["L'entreprise paie des impôts à l'État.","المقاولة كتخلص الضرائب للدولة."],["L'inflation réduit le pouvoir d'achat.","التضخم كينقص القدرة الشرائية."],["Il faut investir pour créer des emplois.","خاص الاستثمار باش يتخلقو مناصب الشغل."]],
+q:[["Quand l'offre augmente, le prix ___.",["baisse","augmente","monte","grandit"],0,"عرض كثير = الثمن كيطيح."],["Le Maroc est ___ grand que la Tunisie.",["plus","plus de","très","beaucoup"],0,"المقارنة: plus + صفة + que."],["Il faut ___ (investir).",["investir","investit","investis","investi"],0,"بعد il faut الفعل كيبقى كيفما هو."],["« Le chômage » signifie :",["le manque de travail","le salaire","l'impôt","la croissance"],0,"chômage = البطالة."],["L'inflation est ___ forte que l'année dernière (= أقل).",["moins","plus","aussi","très"],0,"أقل = moins … que."]]},
+
+{ic:"🍎",fr:"Didactique et classe",ar:"الديداكتيك",
+g:{t:"L'impératif (les consignes)",b:`<p>التعليمات فالقسم كتكون بالأمر (<b class=fr>impératif</b>)، بلا ضمير:</p>
+<table class="g fr"><tr><th></th><th>tu</th><th>nous</th><th>vous</th></tr><tr><td>écouter</td><td>écoute</td><td>écoutons</td><td>écoutez</td></tr><tr><td>lire</td><td>lis</td><td>lisons</td><td>lisez</td></tr><tr><td>être</td><td>sois</td><td>soyons</td><td>soyez</td></tr><tr><td>avoir</td><td>aie</td><td>ayons</td><td>ayez</td></tr></table>
+<p>🔴 أفعال <span class=fr>-er</span> مع tu كيطيح ليهم الـ s: <span class=fr>Écoute !</span> ماشي <span class=fr>écoutes</span>.</p>`},
+w:[["la didactique","الديداكتيك"],["la séquence","المقطع التعليمي"],["la séance","الحصة"],["l'activité","النشاط"],["la remédiation","الدعم والمعالجة"],["la situation-problème","الوضعية المشكلة"],["l'erreur","الخطأ"],["les pré-requis","المكتسبات القبلية"],["la différenciation","البيداغوجيا الفارقية"],["la motivation","التحفيز"]],
+p:[["La séance commence par une mise en situation.","الحصة كتبدا بوضعية انطلاق."],["L'enseignant identifie les pré-requis des élèves.","الأستاذ كيحدد المكتسبات القبلية ديال التلاميذ."],["L'erreur fait partie de l'apprentissage.","الخطأ جزء من التعلم."],["On propose des activités de remédiation.","كنقترحو أنشطة الدعم والمعالجة."],["Les élèves travaillent en groupes.","التلاميذ كيخدمو فمجموعات."]],
+q:[["Consigne (vous) : ___ le texte.",["Lisez","Lisons","Lis","Lire"],0,"vous → lisez."],["Impératif de « écouter » (tu) :",["Écoute","Écoutes","Écoutez","Écouter"],0,"-er مع tu: بلا s."],["Impératif de « être » (vous) :",["Soyez","Êtes","Soyons","Sois"],0,"être → soyez (شاذ)."],["La remédiation sert à :",["corriger les difficultés des élèves","noter les élèves","punir l'erreur","commencer la leçon"],0,"الدعم = معالجة الصعوبات."],["Pour la didactique moderne, l'erreur est :",["une étape de l'apprentissage","une faute à sanctionner","un signe d'échec","inutile"],0,"الخطأ مرحلة عادية فالتعلم."]]},
+
+{ic:"📝",fr:"Production écrite",ar:"التعبير الكتابي",
+g:{t:"Construire un texte",b:`<p>أي نص كيتبنى على 3 أجزاء:</p>
+<table class="g fr"><tr><td>Introduction</td><td>كتقدم الموضوع وكتطرح السؤال (الإشكالية)</td></tr><tr><td>Développement</td><td>الحجج + الأمثلة. كل فقرة = فكرة وحدة</td></tr><tr><td>Conclusion</td><td>الخلاصة + فتح الموضوع</td></tr></table>
+<p>🧩 ترتيب الأفكار: <span class=fr>D'abord → Ensuite → De plus → Enfin → En conclusion</span>.</p>
+<p>🟠 كل حجة زيد ليها مثال: <span class=fr>Par exemple, …</span> / <span class=fr>En effet, …</span></p>`},
+w:[["l'introduction","المقدمة"],["le développement","العرض"],["la conclusion","الخاتمة"],["le paragraphe","الفقرة"],["d'abord","أولا"],["ensuite","من بعد"],["enfin","فالأخير"],["en effet","بالفعل"],["par exemple","مثلا"],["l'argument","الحجة"]],
+p:[["D'abord, je vais présenter le problème.","أولا، غادي نقدم المشكل."],["Ensuite, je donnerai des exemples.","من بعد، غادي نعطي أمثلة."],["Par exemple, beaucoup de jeunes quittent l'école.","مثلا، بزاف ديال الشباب كيخرجو من المدرسة."],["En effet, la lecture développe l'imagination.","بالفعل، القراءة كتنمي الخيال."],["En conclusion, l'éducation est la clé de l'avenir.","خلاصة، التعليم هو مفتاح المستقبل."]],
+q:[["Pour commencer un texte, on écrit :",["D'abord","Enfin","En conclusion","Donc"],0,"البداية: d'abord."],["« Par exemple » sert à :",["illustrer une idée","conclure","s'opposer","poser une question"],0,"كيعطي مثال على الفكرة."],["Un paragraphe contient en général :",["une idée principale","toutes les idées","seulement un exemple","la conclusion"],0,"فقرة = فكرة وحدة."],["La conclusion sert à :",["faire le bilan et ouvrir le sujet","présenter le sujet","donner un premier exemple","poser la problématique"],0,"الخاتمة: خلاصة + فتح."],["Après « D'abord… », on continue avec :",["Ensuite","D'abord","En conclusion","Cependant"],0,"الترتيب: d'abord ثم ensuite."]]},
+
+{ic:"✉️",fr:"La lettre administrative",ar:"الطلب الإداري",
+g:{t:"Le conditionnel de politesse",b:`<p>مع الإدارة كتهضر بأدب، بالـ <b class=fr>conditionnel</b>:</p>
+<table class="g fr"><tr><td>je voudrais</td><td>بغيت (بأدب)</td></tr><tr><td>j'aimerais</td><td>كنتمنى</td></tr><tr><td>pourriez-vous… ?</td><td>واش تقدرو…؟</td></tr></table>
+<p>✉️ الهيكل: <span class=fr>Objet</span> (الموضوع) ← <span class=fr>Monsieur le Directeur,</span> ← <span class=fr>J'ai l'honneur de…</span> ← الطلب ← <span class=fr>Veuillez agréer…</span> ← التوقيع.</p>`},
+w:[["Monsieur le Directeur","السيد المدير"],["l'objet","الموضوع"],["la candidature","الترشيح"],["le dossier","الملف"],["ci-joint","رفقته"],["l'attestation","الشهادة الإدارية"],["le recours","الطعن"],["la signature","التوقيع"],["remercier","شكر"],["réexaminer","عاود درس"]],
+p:[["Objet : demande de recours.","الموضوع: طلب طعن."],["J'ai l'honneur de vous demander de réexaminer mon dossier.","يشرفني أن أطلب منكم إعادة دراسة ملفي."],["Vous trouverez ci-joint une copie de mes diplômes.","تجدون رفقته نسخة من شواهدي."],["Je vous remercie par avance.","شكرا مسبقا."],["Veuillez agréer, Monsieur, mes salutations distinguées.","تقبلوا سيدي فائق التقدير والاحترام."]],
+q:[["Formule polie :",["Je voudrais…","Je veux…","Donne-moi…","Il faut me donner…"],0,"je voudrais = بأدب."],["« Pourriez-vous » est au :",["conditionnel","futur","passé composé","imparfait"],0,"pourriez = conditionnel."],["Dans une lettre, « Objet » indique :",["le sujet de la lettre","la date","la signature","l'adresse"],0,"Objet = الموضوع."],["Conditionnel de « aimer » (je) :",["aimerais","aimerai","aimais","aime"],0,"-rais = conditionnel (-rai = futur)."],["Fin d'une lettre administrative :",["Veuillez agréer mes salutations distinguées","Bisous","À plus","Salut"],0,"الخاتمة الرسمية."]]}
+,
+{lv:2,ic:"🏥",fr:"La santé",ar:"الصحة",
+g:{t:"Le subjonctif présent",b:`<p>كيجي من بعد <b class=fr>il faut que, je veux que, pour que, bien que</b>. كيعبر على الضرورة، الرغبة ولا الهدف.</p>
+<p>الطريقة: خود <span class=fr>ils</span> فالحاضر، حيد <span class=fr>-ent</span>، وزيد: <span class=fr>-e, -es, -e, -ions, -iez, -ent</span>.</p>
+<table class="g fr"><tr><td>parler → ils parlent</td><td>que je parle</td></tr><tr><td>finir → ils finissent</td><td>que je finisse</td></tr><tr><td>prendre → ils prennent</td><td>que tu prennes</td></tr></table>
+<p>🔴 شاذين: <span class=fr>être → que je sois, avoir → que j'aie, aller → que j'aille, faire → que je fasse, pouvoir → que je puisse</span>.</p>
+<p>🟠 <span class=fr>je pense que</span> ما كياخدش الـ subjonctif.</p>`},
+w:[["le médecin","الطبيب"],["la maladie","المرض"],["le médicament","الدوا"],["l'ordonnance","الوصفة الطبية"],["la fièvre","السخانة"],["avoir mal à","كيضرو"],["se soigner","تداوى"],["guérir","برا"],["le rendez-vous","الموعد"],["la pharmacie","الفرمسيان"]],
+p:[["Il faut que tu prennes ce médicament.","خاصك تاخد هاد الدوا."],["J'ai mal à la tête depuis hier.","راسي كيضرني من البارح."],["Le médecin veut que je me repose.","الطبيب بغاني نرتاح."],["J'ai pris rendez-vous chez le dentiste.","خديت موعد عند طبيب السنان."],["Il faut que nous fassions du sport.","خاصنا نديرو الرياضة."]],
+q:[["Il faut que tu ___ (être) patient.",["sois","es","seras","étais"],0,"être → que tu sois."],["Je veux que vous ___ (finir) le traitement.",["finissiez","finissez","finirez","finissaient"],0,"vous → -iez."],["Le subjonctif s'utilise après :",["il faut que","je pense que","parce que","quand"],0,"il faut que + subjonctif."],["Il faut que j'___ (aller) à la pharmacie.",["aille","vais","irai","allais"],0,"aller → que j'aille."],["J'ai mal ___ ventre.",["au","à la","du","le"],0,"à + le ventre = au ventre."]]},
+
+{lv:2,ic:"🌍",fr:"L'environnement",ar:"البيئة",
+g:{t:"Les pronoms COD et COI",b:`<p>باش ما تعاودش الاسم، كتبدلو بضمير:</p>
+<table class="g fr"><tr><th>COD (بلا à)</th><th>COI (à + شخص)</th></tr><tr><td>me, te, nous, vous</td><td>me, te, nous, vous</td></tr><tr><td>le, la, l'</td><td>lui</td></tr><tr><td>les</td><td>leur</td></tr></table>
+<p>📍 الضمير كيجي <b>قبل الفعل</b>: <span class=fr>Je le vois. Je lui parle. Je ne le vois pas. Je l'ai vu.</span></p>
+<p>🟠 مع الأمر الإيجابي كيجي من بعد: <span class=fr>Prends-le ! Parle-lui !</span></p>`},
+w:[["l'environnement","البيئة"],["la pollution","التلوث"],["les déchets","النفايات"],["recycler","عاود التدوير"],["l'eau potable","الما الصالح للشرب"],["la sécheresse","الجفاف"],["le climat","المناخ"],["protéger","حمى"],["gaspiller","ضيع / بذر"],["l'énergie solaire","الطاقة الشمسية"]],
+p:[["La sécheresse touche le Maroc depuis plusieurs années.","الجفاف كيمس المغرب من شحال من عام."],["Il ne faut pas gaspiller l'eau.","ما خاصناش نضيعو الما."],["Ces déchets, nous les recyclons.","هاد النفايات، كنعاودو تدويرها."],["J'ai parlé au maire et je lui ai expliqué le problème.","هضرت مع الرئيس وشرحت ليه المشكل."],["L'énergie solaire protège la planète.","الطاقة الشمسية كتحمي الكوكب."]],
+q:[["Tu vois la mer ? — Oui, je ___ vois.",["la","lui","le","leur"],0,"la mer: COD مؤنث → la."],["Tu parles à tes parents ? — Oui, je ___ parle.",["leur","les","lui","leurs"],0,"à + جماعة ديال الناس → leur."],["Tu as téléphoné à Karim ? — Oui, je ___ ai téléphoné.",["lui","l'","le","leur"],0,"téléphoner à + شخص → lui."],["Les déchets, il faut ___ recycler.",["les","leur","lui","des"],0,"recycler quelque chose: COD جمع → les."],["Phrase correcte :",["Je ne le vois pas.","Je le ne vois pas.","Je ne vois le pas.","Je ne vois pas le."],0,"ne + ضمير + فعل + pas."]]},
+
+{lv:2,ic:"📱",fr:"Médias et numérique",ar:"الإعلام والرقمي",
+g:{t:"Les pronoms relatifs",b:`<p>كيربطو جوج جمل (بحال «اللي» فالدارجة):</p>
+<table class="g fr"><tr><td>qui</td><td>فاعل: L'homme qui parle</td></tr><tr><td>que</td><td>مفعول به: Le film que j'ai vu</td></tr><tr><td>où</td><td>مكان / زمان: La ville où j'habite</td></tr><tr><td>dont</td><td>بلاصة de: Le livre dont je parle</td></tr></table>
+<p>🟠 من بعد <span class=fr>qui</span> كيجي الفعل نيشان، ومن بعد <span class=fr>que</span> كيجي فاعل جديد (je, tu, il…).</p>`},
+w:[["l'information","الخبر / المعلومة"],["le réseau social","موقع التواصل"],["l'écran","الشاشة"],["télécharger","تيليشارجا"],["le journal","الجريدة"],["partager","شارك"],["une fausse information","خبر زايف"],["le mot de passe","كلمة السر"],["en ligne","على الإنترنت"],["l'application","التطبيق"]],
+p:[["C'est une application qui aide les élèves.","هادا تطبيق كيعاون التلاميذ."],["La vidéo que tu as partagée est fausse.","الفيديو اللي شاركتي زايف."],["C'est le site où je lis les nouvelles.","هادا الموقع فين كنقرا الأخبار."],["C'est le livre dont je t'ai parlé.","هادا الكتاب اللي هضرت ليك عليه."],["Il ne faut jamais partager son mot de passe.","عمرك ما تشارك كلمة السر ديالك."]],
+q:[["Le film ___ j'ai vu est excellent.",["que","qui","où","dont"],0,"من بعدها فاعل (j') → que."],["L'homme ___ parle est mon voisin.",["qui","que","dont","où"],0,"من بعدها فعل نيشان → qui."],["La ville ___ je suis né est Essaouira.",["où","que","qui","dont"],0,"مكان → où."],["Le professeur ___ je parle est gentil.",["dont","que","qui","où"],0,"parler de → dont."],["« que » remplace :",["un complément d'objet direct","le sujet","un lieu","un complément avec « de »"],0,"que = COD."]]},
+
+{lv:2,ic:"💼",fr:"L'entretien d'embauche",ar:"مقابلة الخدمة",
+g:{t:"Le conditionnel et l'hypothèse",b:`<p><b class=fr>Conditionnel</b> = جذر المستقبل + نهايات الـ imparfait: <span class=fr>je travaillerais, tu travaillerais, il travaillerait, nous travaillerions, vous travailleriez, ils travailleraient</span>.</p>
+<p>🔴 شاذين: <span class=fr>je serais, j'aurais, je pourrais, je ferais, j'irais, je voudrais</span>.</p>
+<p>🧩 الفرضية: <b class=fr>Si + imparfait → conditionnel</b><br><span class=fr>Si j'avais de l'argent, j'achèterais une maison.</span><br>🟠 عمرك ما تدير conditionnel من بعد <span class=fr>si</span>.</p>`},
+w:[["l'entretien","المقابلة"],["le poste","المنصب"],["le CV","السيرة الذاتية"],["l'expérience","التجربة"],["la qualité","الصفة الزوينة"],["le défaut","العيب"],["motivé","متحفز"],["embaucher","وظف"],["le contrat","العقد"],["l'équipe","الفريق"]],
+p:[["Pourquoi voulez-vous ce poste ?","علاش بغيتي هاد المنصب؟"],["Je suis motivé et j'aime travailler en équipe.","أنا متحفز وكنحب نخدم فالفريق."],["Si j'obtenais ce poste, je travaillerais dur.","إلا خديت هاد المنصب، غادي نخدم بجهد."],["J'ai une licence en économie.","عندي إجازة فالاقتصاد."],["Pourriez-vous me parler du salaire ?","واش تقدرو تهضرو معايا على الأجرة؟"]],
+q:[["Si j'avais le temps, je ___ (voyager).",["voyagerais","voyagerai","voyageais","voyage"],0,"si + imparfait → conditionnel."],["Si tu ___ (travailler), tu réussirais.",["travaillais","travailleras","travaillerais","travailles"],0,"من بعد si: imparfait."],["Conditionnel de « être » (je) :",["serais","étais","serai","sois"],0,"être → je serais."],["Conditionnel de « pouvoir » (nous) :",["pourrions","pouvions","pourrons","puissions"],0,"pouvoir → nous pourrions."],["« Si j'étais riche… » exprime :",["une hypothèse","un ordre","une habitude","un fait passé"],0,"فرضية."]]},
+
+{lv:2,ic:"🏛️",fr:"La société",ar:"المجتمع والمواطنة",
+g:{t:"La voix passive",b:`<p>فالمبني للمجهول، المفعول به كيولي فاعل:</p>
+<p class=fr>Le Parlement vote la loi. → La loi est votée par le Parlement.</p>
+<p>الطريقة: <b class=fr>être</b> (فنفس الزمن) + participe passé (كيتبع الفاعل) + <b class=fr>par</b>.</p>
+<table class="g fr"><tr><td>présent</td><td>la loi est votée</td></tr><tr><td>passé composé</td><td>la loi a été votée</td></tr><tr><td>futur</td><td>la loi sera votée</td></tr></table>
+<p>🟠 مهم بزاف فالقانون والمؤسسات (مباريات الشرطة والتعليم).</p>`},
+w:[["le citoyen","المواطن"],["le droit","الحق"],["le devoir","الواجب"],["la loi","القانون"],["voter","صوت"],["le Parlement","البرلمان"],["la justice","العدالة"],["l'égalité","المساواة"],["la liberté","الحرية"],["la Constitution","الدستور"]],
+p:[["La loi est votée par le Parlement.","القانون كيصوت عليه البرلمان."],["La Constitution a été adoptée en 2011.","الدستور تعتمد ف 2011."],["Chaque citoyen a des droits et des devoirs.","كل مواطن عندو حقوق وواجبات."],["Les élections seront organisées l'année prochaine.","الانتخابات غادي تتنظم العام الجاي."],["L'égalité entre les femmes et les hommes est un principe important.","المساواة بين النساء والرجال مبدأ مهم."]],
+q:[["Le Parlement vote la loi. Au passif :",["La loi est votée par le Parlement.","La loi vote le Parlement.","La loi a voté par le Parlement.","Le Parlement est voté par la loi."],0,"être + participe + par."],["La maison a été ___ (construire) en 1990.",["construite","construit","construits","construire"],0,"maison مؤنث → construite."],["Le passif se forme avec :",["être + participe passé","avoir + participe passé","aller + infinitif","venir de + infinitif"],0,"ديما بـ être."],["Les résultats ___ annoncés demain.",["seront","sont été","ont","auront"],0,"المستقبل: seront annoncés."],["Voter est un droit et aussi un ___ du citoyen.",["devoir","défaut","déchet","dossier"],0,"حق وواجب: droit et devoir."]]},
+
+{lv:2,ic:"🗣️",fr:"Rapporter des paroles",ar:"نقل الكلام",
+g:{t:"Le discours indirect",b:`<table class="g fr"><tr><th>direct</th><th>indirect</th></tr><tr><td>« Je suis fatigué. »</td><td>Il dit qu'il est fatigué.</td></tr><tr><td>« Tu viens ? »</td><td>Il demande si je viens.</td></tr><tr><td>« Où vas-tu ? »</td><td>Il demande où je vais.</td></tr><tr><td>« Qu'est-ce que tu veux ? »</td><td>Il demande ce que je veux.</td></tr><tr><td>« Ferme la porte ! »</td><td>Il me dit de fermer la porte.</td></tr></table>
+<p>🔴 إلا كان الفعل اللول فالماضي (<span class=fr>il a dit</span>)، الحاضر كيولي imparfait: <span class=fr>Il a dit qu'il était fatigué</span>، والمستقبل كيولي conditionnel: <span class=fr>qu'il viendrait</span>.</p>`},
+w:[["dire","قال"],["demander","سول / طلب"],["répondre","جاوب"],["expliquer","شرح"],["annoncer","علن"],["affirmer","أكد"],["promettre","وعد"],["conseiller","نصح"],["ajouter","زاد"],["raconter","حكى"]].map((x,i)=>i===9?["prétendre","ادعى"]:x),
+p:[["Il dit qu'il est fatigué.","كيقول بلي عيان."],["Elle m'a demandé si j'avais faim.","سولاتني واش جيعان."],["Le professeur nous a dit de fermer nos livres.","الأستاذ قال لينا نسدو الكتب."],["Je lui ai demandé où il habitait.","سولتو فين ساكن."],["Il a promis qu'il viendrait demain.","وعد بلي غادي يجي غدا."]],
+q:[["« Tu viens ? » → Il me demande ___ je viens.",["si","que","ce que","où"],0,"سؤال بإيه / لا → si."],["« Ferme la porte ! » → Il me dit ___ fermer la porte.",["de","que","si","à"],0,"الأمر → de + infinitif."],["« Qu'est-ce que tu veux ? » → Il demande ___ je veux.",["ce que","qu'est-ce que","que","si"],0,"qu'est-ce que → ce que."],["« Je suis malade. » → Il a dit qu'il ___ malade.",["était","est","sera","soit"],0,"il a dit + imparfait."],["« Où habites-tu ? » → Elle demande ___ j'habite.",["où","si","que","ce que"],0,"كلمة السؤال كتبقى: où."]]},
+
+{lv:2,ic:"✈️",fr:"Souvenirs de voyage",ar:"ذكريات السفر",
+g:{t:"Le plus-que-parfait",b:`<p>كيعبر على حدث وقع <b>قبل</b> حدث آخر فالماضي.</p>
+<p>الطريقة: <b class=fr>avoir / être فالـ imparfait + participe passé</b>.</p>
+<table class="g fr"><tr><td>j'avais mangé</td><td>j'étais parti(e)</td></tr><tr><td>tu avais fini</td><td>tu étais arrivé(e)</td></tr><tr><td>nous avions vu</td><td>nous étions sortis</td></tr></table>
+<p>🟠 <span class=fr>Quand je suis arrivé, le bus était déjà parti.</span> = ملي وصلت، الكار كان ديجا مشى (مشى قبل ما نوصل).</p>`},
+w:[["le voyage","السفر"],["la valise","الفاليزة"],["le billet","التذكرة (البيي)"],["l'aéroport","المطار"],["réserver","حجز"],["l'hôtel","الأوطيل"],["le passeport","الباسبور"],["visiter","زار"],["rater","فاتو (ضيعو)"],["déjà","ديجا (من قبل)"]],
+p:[["Quand je suis arrivé, le train était déjà parti.","ملي وصلت، التران كان ديجا مشى."],["J'avais réservé l'hôtel avant le voyage.","كنت حجزت الأوطيل قبل السفر."],["Nous avions oublié nos billets.","كنا نسينا التذاكر ديالنا."],["Elle n'avait jamais vu la mer.","عمرها ما كانت شافت البحر."],["J'ai raté l'avion parce que je m'étais réveillé tard.","فاتتني الطيارة حيت كنت فقت معطل."]],
+q:[["Plus-que-parfait de « manger » (je) :",["j'avais mangé","j'ai mangé","je mangeais","j'aurais mangé"],0,"avoir فالـ imparfait + mangé."],["Quand il est arrivé, nous ___ déjà fini.",["avions","avons","aurons","aurions"],0,"سالينا قبل ما يجي → avions fini."],["Elle ___ partie avant moi.",["était","avait","est","a"],0,"partir كياخد être → elle était partie."],["Le plus-que-parfait exprime une action :",["antérieure à une autre action passée","future","présente","habituelle"],0,"حدث قبل حدث آخر فالماضي."],["Ils ___ réservé leurs billets.",["avaient","étaient","ont été","auraient été"],0,"réserver كياخد avoir."]]},
+
+{lv:2,ic:"🧭",fr:"Le but et la concession",ar:"الهدف والتعارض",
+g:{t:"Exprimer le but et la concession",b:`<table class="g fr"><tr><th>but (باش)</th><th>concession (واخا)</th></tr><tr><td>pour / afin de + infinitif</td><td>bien que + subjonctif</td></tr><tr><td>pour que / afin que + subjonctif</td><td>même si + indicatif</td></tr><tr><td></td><td>malgré + nom</td></tr></table>
+<p>🟠 إلا كان نفس الفاعل: <span class=fr>Je révise pour réussir.</span> إلا كان فاعل آخر: <span class=fr>J'explique pour que tu comprennes.</span></p>
+<p>💡 هاد الأدوات كيزيدو النقطة فالتعبير الكتابي.</p>`},
+w:[["le but","الهدف"],["afin de","باش / من أجل"],["pour que","باش (+ subjonctif)"],["bien que","واخا"],["malgré","رغم"],["même si","حتى إلا"],["pourtant","ومع ذلك"],["l'effort","المجهود"],["l'obstacle","العائق"],["persévérer","صبر وكمل"]],
+p:[["Je révise chaque soir afin de réussir le concours.","كنراجع كل عشية باش ننجح فالمباراة."],["Je parle lentement pour que tu comprennes.","كنهضر بشوية باش تفهم."],["Bien qu'il soit fatigué, il continue à travailler.","واخا عيان، كيكمل الخدمة."],["Malgré la pluie, nous sommes sortis.","رغم الشتا، خرجنا."],["Même si c'est difficile, je ne vais pas abandonner.","حتى إلا كانت صعيبة، ما غاديش نحبس."]],
+q:[["Je travaille ___ gagner de l'argent.",["pour","pour que","bien que","malgré"],0,"من بعدها infinitif → pour."],["Bien qu'il ___ (pleuvoir), je sors.",["pleuve","pleut","pleuvait","pleuvra"],0,"bien que + subjonctif."],["___ la fatigue, il continue.",["Malgré","Bien que","Même si","Afin de"],0,"من بعدها اسم → malgré."],["Je t'explique pour que tu ___ (comprendre).",["comprennes","comprends","comprendras","comprenais"],0,"pour que + subjonctif."],["« Même si » est suivi de :",["l'indicatif","le subjonctif","l'infinitif","un nom"],0,"même si + indicatif."]]}
+,
+{lv:3,ic:"🎙️",fr:"Débattre",ar:"النقاش",
+g:{t:"Le subjonctif du doute et des sentiments",b:`<p>من بعد الشك، الإمكانية والمشاعر كنستعملو <b class=fr>subjonctif</b>:</p>
+<table class="g fr"><tr><td>je doute que</td><td>il est possible que</td></tr><tr><td>je ne pense pas que</td><td>je regrette que</td></tr><tr><td>je suis content que</td><td>j'ai peur que</td></tr></table>
+<p>🔴 ولكن مع اليقين: <b class=fr>je pense que, je crois que, il est sûr que</b> + indicatif.</p>
+<p class=fr>Je pense qu'il a raison. / Je ne pense pas qu'il ait raison.</p>`},
+w:[["le débat","النقاش"],["convaincre","قنع"],["le point de vue","وجهة النظر"],["douter","شك"],["prouver","أثبت"],["nuancer","دقق (نسّب)"],["l'interlocuteur","المحاور"],["contredire","عارض"],["admettre","اعترف / قبل"],["le compromis","الحل الوسط"]],
+p:[["Je doute que cette solution soit efficace.","كنشك بلي هاد الحل فعال."],["Il est possible qu'il ait raison.","ممكن يكون عندو الحق."],["Je ne pense pas que ce soit une bonne idée.","ما كنظنش بلي هادي فكرة مزيانة."],["Je comprends ton point de vue, mais je ne suis pas convaincu.","كنفهم وجهة النظر ديالك، ولكن ما مقتنعش."],["Nous avons fini par trouver un compromis.","فالأخير لقينا حل وسط."]],
+q:[["Je doute qu'il ___ (venir).",["vienne","vient","viendra","venait"],0,"douter que + subjonctif."],["Je pense qu'il ___ raison.",["a","ait","avoir","eût"],0,"penser que (إيجابي) + indicatif."],["Il est possible que nous ___ (partir) demain.",["partions","partons","partirons","partirions"],0,"il est possible que + subjonctif."],["Je ne pense pas que ce ___ vrai.",["soit","est","sera","était"],0,"النفي ديال penser + subjonctif."],["Je suis content que tu ___ (réussir).",["réussisses","réussis","réussiras","réussissais"],0,"المشاعر + subjonctif."]]},
+
+{lv:3,ic:"💰",fr:"Le monde professionnel",ar:"عالم الشغل",
+g:{t:"Le gérondif",b:`<p><b class=fr>en + participe présent</b>: جذر <span class=fr>nous</span> + <span class=fr>-ant</span>.</p>
+<table class="g fr"><tr><td>travailler → nous travaillons</td><td>en travaillant</td></tr><tr><td>lire → nous lisons</td><td>en lisant</td></tr><tr><td>être / avoir / savoir</td><td>en étant / en ayant / en sachant</td></tr></table>
+<p>كيعبر على: التزامن (<span class=fr>Il chante en marchant</span>)، الطريقة، ولا الشرط (<span class=fr>En travaillant, tu réussiras</span>).</p>
+<p>🟠 الفاعل ديال جوج أفعال خاصو يكون نفس الفاعل.</p>`},
+w:[["la carrière","المسار المهني"],["la promotion","الترقية"],["le licenciement","الطرد من الخدمة"],["le stage","التدريب"],["l'employeur","المشغل"],["le salarié","الأجير"],["la formation","التكوين"],["négocier","تفاوض"],["démissionner","استقال"],["le télétravail","الخدمة عن بعد"]],
+p:[["C'est en forgeant qu'on devient forgeron.","بالتكرار كيتعلم الواحد (حرفيا: بالحدادة كتولي حداد)."],["J'ai trouvé ce poste en lisant une annonce.","لقيت هاد المنصب ملي كنت كنقرا واحد الإعلان."],["En travaillant dur, tu obtiendras une promotion.","إلا خدمتي بجهد، غادي تاخد الترقية."],["Il a démissionné pour créer sa propre entreprise.","استقال باش يدير المقاولة ديالو."],["Le télétravail permet de gagner du temps.","الخدمة عن بعد كتربّح الوقت."]],
+q:[["Gérondif de « lire » :",["en lisant","en lirant","en lu","en lisent"],0,"nous lisons → en lisant."],["Gérondif de « être » :",["en étant","en êtant","en soyant","en été"],0,"شاذ: en étant."],["Il écoute de la musique ___ (travailler).",["en travaillant","en travaille","en travaillé","à travailler"],0,"التزامن: en + -ant."],["« En travaillant dur, tu réussiras » exprime :",["la condition","le but","l'opposition","le lieu"],0,"إلا خدمتي = شرط."],["Gérondif de « savoir » :",["en sachant","en savant","en sait","en su"],0,"شاذ: en sachant."]]},
+
+{lv:3,ic:"🔬",fr:"Sciences et progrès",ar:"العلوم والتقدم",
+g:{t:"Le futur antérieur",b:`<p><b class=fr>avoir / être فالمستقبل + participe passé</b>: <span class=fr>j'aurai fini, elle sera partie</span>.</p>
+<p>كيعبر على حدث فالمستقبل غادي يسالي <b>قبل</b> حدث آخر فالمستقبل:</p>
+<p class=fr>Quand tu arriveras, j'aurai fini.</p>
+<p>🟠 كيجي بزاف من بعد <span class=fr>quand, dès que, lorsque, d'ici (2030)</span>.</p>`},
+w:[["la recherche","البحث العلمي"],["le chercheur","الباحث"],["la découverte","الاكتشاف"],["l'intelligence artificielle","الذكاء الاصطناعي"],["le progrès","التقدم"],["le laboratoire","المختبر"],["inventer","اخترع"],["le vaccin","اللقاح"],["l'innovation","الابتكار"],["l'humanité","الإنسانية"]],
+p:[["D'ici 2030, les chercheurs auront trouvé de nouveaux vaccins.","قبل 2030، الباحثين غادي يكونو لقاو لقاحات جداد."],["Quand tu arriveras, j'aurai fini mon travail.","ملي توصل، غادي نكون ساليت الخدمة ديالي."],["L'intelligence artificielle transforme notre vie.","الذكاء الاصطناعي كيبدل الحياة ديالنا."],["Cette découverte a été faite dans un laboratoire marocain.","هاد الاكتشاف تدار فمختبر مغربي."],["Le progrès doit servir l'humanité.","التقدم خاصو يخدم الإنسانية."]],
+q:[["Quand tu rentreras, j'___ (préparer) le dîner.",["aurai préparé","ai préparé","avais préparé","aurais préparé"],0,"قبل ما ترجع: futur antérieur."],["Futur antérieur de « partir » (elle) :",["elle sera partie","elle aura parti","elle est partie","elle serait partie"],0,"partir + être → sera partie."],["Le futur antérieur exprime une action :",["accomplie avant une autre action future","passée et habituelle","présente","hypothétique dans le passé"],0,"حدث فالمستقبل قبل حدث آخر."],["Dans dix ans, nous ___ (construire) une nouvelle ville.",["aurons construit","avons construit","construirions","avions construit"],0,"futur antérieur."],["Dès que j'___ (finir), je t'appellerai.",["aurai fini","ai fini","finirais","finissais"],0,"dès que + futur antérieur."]]},
+
+{lv:3,ic:"🕰️",fr:"Regrets et hypothèses",ar:"الندم والفرضيات",
+g:{t:"Le conditionnel passé",b:`<p><b class=fr>avoir / être فالـ conditionnel + participe passé</b>: <span class=fr>j'aurais aimé, je serais venu</span>.</p>
+<p>😔 الندم: <span class=fr>J'aurais dû réviser.</span> = كان خاصني نراجع.</p>
+<p>🧩 فرضية فالماضي: <b class=fr>Si + plus-que-parfait → conditionnel passé</b><br><span class=fr>Si j'avais su, je serais venu.</span> = لو كنت عرفت، كون جيت.</p>`},
+w:[["le regret","الندم"],["regretter","ندم"],["la chance","الزهر / الحظ"],["l'occasion","الفرصة"],["le choix","الاختيار"],["se tromper","غلط"],["le hasard","الصدفة"],["le destin","القدر"],["réfléchir","فكر مزيان"],["si seulement","ياريت"]],
+p:[["Si j'avais su, je serais venu plus tôt.","لو كنت عرفت، كون جيت بكري."],["J'aurais dû réviser davantage.","كان خاصني نراجع كثر."],["Si seulement j'avais saisi cette occasion !","ياريت كون استغليت هاد الفرصة!"],["Tu aurais pu me prévenir.","كون غير علمتيني."],["Avec un peu de chance, nous aurions gagné le match.","كون كان شوية ديال الزهر، كون ربحنا الماتش."]],
+q:[["Si j'avais su, je ___ (venir).",["serais venu","viendrais","suis venu","serai venu"],0,"si + plus-que-parfait → conditionnel passé."],["Si tu ___ (travailler), tu aurais réussi.",["avais travaillé","aurais travaillé","as travaillé","travaillais"],0,"من بعد si: plus-que-parfait."],["« J'aurais dû » exprime :",["un regret","un ordre","un projet","une habitude"],0,"كان خاصني = ندم."],["Conditionnel passé de « pouvoir » (tu) :",["tu aurais pu","tu pourrais","tu as pu","tu avais pu"],0,"aurais + pu."],["Elle ___ aimé partir avec nous.",["aurait","serait","avait","aura"],0,"aimer كياخد avoir."]]},
+
+{lv:3,ic:"⚖️",fr:"Argumenter",ar:"الحجاج",
+g:{t:"Les connecteurs avancés",b:`<table class="g fr"><tr><td>d'une part… d'autre part</td><td>من جهة… ومن جهة أخرى</td></tr><tr><td>en revanche, néanmoins, toutefois</td><td>بالمقابل / ومع ذلك</td></tr><tr><td>par conséquent, c'est pourquoi, ainsi</td><td>وبالتالي / ولهذا</td></tr><tr><td>en outre</td><td>زيادة على ذلك</td></tr><tr><td>certes… mais</td><td>صحيح… ولكن</td></tr></table>
+<p>🟠 فالـ production écrite، استعمل <span class=fr>certes… mais</span> باش تعترف بالرأي الآخر وترد عليه. هادي علامة ديال المستوى العالي.</p>`},
+w:[["d'une part","من جهة"],["d'autre part","من جهة أخرى"],["en revanche","بالمقابل"],["néanmoins","ومع ذلك"],["par conséquent","وبالتالي"],["en outre","زيادة على ذلك"],["certes","صحيح / أكيد"],["c'est pourquoi","ولهذا"],["la thèse","الأطروحة"],["réfuter","فنّد"]],
+p:[["Certes, Internet est utile, mais il peut être dangereux.","صحيح بلي الإنترنت مفيد، ولكن يقدر يكون خطير."],["D'une part, le sport est bon pour la santé ; d'autre part, il réduit le stress.","من جهة، الرياضة مزيانة للصحة؛ ومن جهة أخرى، كتنقص التوتر."],["Il a beaucoup travaillé ; par conséquent, il a réussi.","خدم بزاف؛ وبالتالي نجح."],["La ville est chère ; en revanche, la campagne est calme.","المدينة غالية؛ بالمقابل، العروبية هادئة."],["En outre, la lecture enrichit le vocabulaire.","زيادة على ذلك، القراءة كتغني المفردات."]],
+q:[["« En revanche » exprime :",["l'opposition","la conséquence","l'addition","la cause"],0,"بالمقابل = تعارض."],["Il pleuvait ; ___, le match a été annulé.",["par conséquent","en revanche","certes","d'une part"],0,"نتيجة."],["« Certes… mais » sert à :",["concéder puis s'opposer","conclure","donner un exemple","énumérer"],0,"كتعترف من بعد كترد."],["« En outre » signifie :",["de plus","cependant","donc","parce que"],0,"زيادة على ذلك = de plus."],["« Réfuter une thèse » veut dire :",["montrer qu'elle est fausse","la répéter","l'accepter","l'expliquer"],0,"فنّد = بين بلي غالطة."]]},
+
+{lv:3,ic:"📰",fr:"Le style soutenu",ar:"الأسلوب الراقي",
+g:{t:"La nominalisation et les pronoms en / y",b:`<p>🗞️ فالجرائد والتقارير كنحولو الفعل لاسم:</p>
+<table class="g fr"><tr><td>augmenter</td><td>l'augmentation</td></tr><tr><td>construire</td><td>la construction</td></tr><tr><td>réduire</td><td>la réduction</td></tr><tr><td>développer</td><td>le développement</td></tr><tr><td>décider</td><td>la décision</td></tr></table>
+<p><b class=fr>en</b> = بلاصة <span class=fr>de + شي حاجة</span>: <span class=fr>J'en ai deux. Nous en parlerons.</span></p>
+<p><b class=fr>y</b> = بلاصة <span class=fr>à + شي حاجة / مكان</span>: <span class=fr>J'y vais. J'y pense.</span></p>`},
+w:[["l'augmentation","الارتفاع (الزيادة)"],["la réduction","التخفيض"],["la construction","البناء"],["la décision","القرار"],["le développement durable","التنمية المستدامة"],["l'amélioration","التحسين"],["la mise en place","الإرساء / التنزيل"],["la baisse","الانخفاض"],["la gestion","التسيير"],["la priorité","الأولوية"]],
+p:[["L'augmentation des prix inquiète les citoyens.","ارتفاع الأسعار كيقلق المواطنين."],["Le gouvernement a annoncé la construction de nouvelles écoles.","الحكومة علنات على بناء مدارس جداد."],["Tu penses à ton examen ? Oui, j'y pense tous les jours.","كتفكر فالامتحان؟ إيه، كنفكر فيه كل نهار."],["Des problèmes ? Nous en parlerons demain.","مشاكل؟ غادي نهضرو عليهم غدا."],["La gestion de l'eau est une priorité nationale.","تسيير الما أولوية وطنية."]],
+q:[["Nom de « réduire » :",["la réduction","la réduisure","le réduit","la réducation"],0,"réduire → la réduction."],["Nom de « développer » :",["le développement","la développation","le développage","la développe"],0,"-ment."],["Tu vas à Rabat ? — Oui, j'___ vais demain.",["y","en","le","lui"],0,"مكان (à Rabat) → y."],["Tu as des frères ? — Oui, j'___ ai deux.",["en","y","les","leur"],0,"des frères → en."],["Tu penses à ton avenir ? — Oui, j'___ pense.",["y","en","lui","le"],0,"penser à + حاجة → y."]]}
+
+];
+
+const L={ar:{sub:"شوية كل نهار، والفرنسية تولي لغتك",imm:"🇫🇷 Immersion",streak:"أيام متتابعة",xp:"نقاط",lvl:"المستوى",goal:"هدف اليوم",cont:"كمل",review:"المراجعة",errs:"دفتر الأخطاء",units:"الدروس",start:"ابدا الدرس",exo:"تمارين فقط",check:"تحقق",next:"كمل",good:"صحيح! 👏",bad:"ماشي هي",mean:"شنو معنى هاد الكلمة؟",rev:"كيفاش كتقولها بالفرنسية؟",listen:"سمع واختار اللي سمعتي",dict:"سمع وكتب اللي سمعتي",order:"رتب الجملة بالفرنسية",speak:"قول هاد الجملة بصوت عالي",gram:"اختار الجواب الصحيح",card:"كلمة جديدة",pcard:"جملة جديدة",gotit:"عرفتها، كمل",gramok:"فهمت، يلاه للتمارين",done:"سالا الدرس!",home:"الرجوع",set:"الإعدادات",noRev:"ما كاين والو للمراجعة اليوم 👏",free:"مراجعة حرة",noErr:"ما عندك حتى غلطة 👏",accent:"انتبه للأكسون (é è à…)",type:"كتب هنا…",said:"قلتيها مزيان؟",yes:"إيه",no:"لا",tap:"ضغط باش تهضر",heard:"سمعتك قلتي:",due:"خاصها مراجعة",words:"الكلمات",phrases:"الجمل",lesson:"الدرس"},
+fr:{sub:"Un peu chaque jour, et le français devient ta langue",imm:"🇲🇦 Darija",streak:"jours de suite",xp:"points",lvl:"niveau",goal:"Objectif du jour",cont:"Continuer",review:"Révision",errs:"Carnet d'erreurs",units:"Leçons",start:"Commencer la leçon",exo:"Exercices seulement",check:"Vérifier",next:"Continuer",good:"Correct ! 👏",bad:"Ce n'est pas ça",mean:"Que veut dire ce mot ?",rev:"Comment le dire en français ?",listen:"Écoute et choisis",dict:"Écoute et écris",order:"Remets la phrase en ordre",speak:"Dis cette phrase à voix haute",gram:"Choisis la bonne réponse",card:"Nouveau mot",pcard:"Nouvelle phrase",gotit:"Je connais, suivant",gramok:"J'ai compris, aux exercices",done:"Leçon terminée !",home:"Retour",set:"Réglages",noRev:"Rien à réviser aujourd'hui 👏",free:"Révision libre",noErr:"Aucune erreur 👏",accent:"Attention aux accents (é è à…)",type:"Écris ici…",said:"Tu l'as bien dit ?",yes:"Oui",no:"Non",tap:"Appuie pour parler",heard:"J'ai entendu :",due:"à réviser",words:"Mots",phrases:"Phrases",lesson:"Leçon"}};
+const LV=["Débutant","A1","A1+","A2","A2+","B1","B1+","B2","B2+","C1"];
+const INT=[0,1,3,7,14,30];
+const K="fr-master-v1";
+let S={voice:"",time:{},stories:{},dlg:{},writes:{},badges:[],place:null,best:0,xp:0,streak:0,last:null,day:null,dayxp:0,units:{},srs:{},errs:{},imm:false,goal:50};
+try{const s=JSON.parse(localStorage.getItem(K));if(s)Object.assign(S,s)}catch(e){}
+let REF=null,pushing=false,dirty=false,ptimer=null,VIEW="home";
+const setLv=l=>{document.body.classList.toggle("lv2",l===2);document.body.classList.toggle("lv3",l===3)};
+const SK=["xp","streak","last","day","dayxp","units","srs","errs","goal","time","stories","dlg","writes","badges","place","best"];
+const canon=o=>Array.isArray(o)?"["+o.map(canon).join(",")+"]":o&&typeof o==="object"?"{"+Object.keys(o).sort().map(k=>JSON.stringify(k)+":"+canon(o[k])).join(",")+"}":JSON.stringify(o===undefined?null:o);
+const syncData=()=>{const o={};SK.forEach(k=>o[k]=S[k]===undefined?null:S[k]);return o};
+const saveLocal=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const save=()=>{saveLocal();if(REF){clearTimeout(ptimer);ptimer=setTimeout(push,1200)}};
+function push(){if(!REF)return;if(pushing){dirty=true;return}pushing=true;const d=syncData();d.ts=S.ts=Date.now();saveLocal();
+ REF.set(d).catch(()=>{}).finally(()=>{pushing=false;if(dirty){dirty=false;push()}})}
+function merge(a,b){const r={};r.xp=Math.max(a.xp||0,b.xp||0);
+ const la=a.last||"",lb=b.last||"",sl=la>=lb?a:b;r.streak=sl.streak||0;r.last=sl.last||null;
+ const da=a.day||"",dbb=b.day||"";if(da===dbb){r.day=da||null;r.dayxp=Math.max(a.dayxp||0,b.dayxp||0)}else{const sd=da>dbb?a:b;r.day=sd.day||null;r.dayxp=sd.dayxp||0}
+ r.units=Object.assign({},b.units||{});for(const k in a.units||{}){const x=a.units[k],y=r.units[k];r.units[k]=y?{done:!!(x.done||y.done),best:Math.max(x.best||0,y.best||0)}:x}
+ r.srs=Object.assign({},b.srs||{});for(const k in a.srs||{}){const x=a.srs[k],y=r.srs[k];if(!y||x.d>y.d||(x.d===y.d&&x.b>y.b))r.srs[k]=x}
+ const nb=(b.ts||0)>(a.ts||0);r.errs=Object.assign({},(nb?b:a).errs||{});r.goal=(nb?b:a).goal||50;
+ r.best=Math.max(a.best||0,b.best||0);
+ r.time=Object.assign({},b.time||{});for(const k in a.time||{})r.time[k]=Math.max(r.time[k]||0,a.time[k]);
+ r.stories=Object.assign({},b.stories||{});for(const k in a.stories||{})r.stories[k]=Math.max(r.stories[k]||0,a.stories[k]);
+ r.dlg=Object.assign({},b.dlg||{},a.dlg||{});
+ r.writes=Object.assign({},b.writes||{});for(const k in a.writes||{}){const y=r.writes[k];if(!y||(a.writes[k].d||"")>=(y.d||""))r.writes[k]=a.writes[k]}
+ r.badges=[...new Set([...(b.badges||[]),...(a.badges||[])])].sort();
+ const pa=a.place,pb=b.place;r.place=pa&&pb?((pa.d||"")>=(pb.d||"")?pa:pb):(pa||pb||null);
+ return r}
+function applyRemote(rd){const loc=Object.assign(syncData(),{ts:S.ts||0}),m=merge(loc,rd);
+ if(canon(m)!==canon(syncData())){Object.assign(S,m);S.ts=rd.ts||Date.now();saveLocal();if(VIEW==="home")home()}
+ const r2={};SK.forEach(k=>r2[k]=rd[k]===undefined?null:rd[k]);if(canon(m)!==canon(r2))push()}
+async function initSync(){try{if(!window.claude||!window.claude.use)return;const[db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);if(!db||!user)return;
+ const uid=await user.id();if(!uid)return;REF=db.doc("data/users/"+uid+"/progress");
+ const sn=await REF.get();if(sn.exists)applyRemote(sn.data());else push();
+ REF.onSnapshot(x=>{if(x.exists&&!x.metadata.hasPendingWrites)applyRemote(x.data())},()=>{});
+ if(VIEW==="home")home()}catch(e){}}
+const t=k=>L[S.imm?"fr":"ar"][k];
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>fmt(new Date());
+const addD=(ds,n)=>{const d=new Date(ds+"T12:00:00");d.setDate(d.getDate()+n);return fmt(d)};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>s.toLowerCase().replace(/[’`]/g,"'").replace(/œ/g,"oe").replace(/[.,!?;:«»"()\-]/g," ").replace(/\s+/g," ").trim();
+const noAcc=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+/* ---------- speech ---------- */
+let voices=[],TT=null;
+const loadVoices=()=>{try{voices=speechSynthesis.getVoices().filter(x=>/^fr/i.test(x.lang))}catch(e){voices=[]}};
+try{loadVoices();speechSynthesis.onvoiceschanged=()=>{loadVoices();if($("#vsel"))home()}}catch(e){}
+const rank=v=>(/^fr[-_]FR/i.test(v.lang)?4:0)+(/google|natural|neural|premium|enhanced|amélioré/i.test(v.name)?3:0)+(v.localService?0:1);
+const bestVoice=()=>{if(S.voice&&S.voice!=="claude"){const v=voices.find(x=>x.name===S.voice);if(v)return v}return voices.slice().sort((a,b)=>rank(b)-rank(a))[0]||null};
+try{window.claude&&window.claude.use&&window.claude.use("tts").then(x=>{TT=x;if($("#vsel"))home()},()=>{})}catch(e){}
+const useClaude=()=>TT&&(S.voice==="claude"||!S.voice);
+function browserSpeak(txt,slow){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="fr-FR";const v=bestVoice();if(v)u.voice=v;u.rate=slow?.6:.9;speechSynthesis.speak(u)}catch(e){}}
+function speak(txt,slow){if(useClaude()){try{speechSynthesis.cancel()}catch(e){}TT.speak(txt,{language:"fr",rate:slow?.7:.95}).catch(err=>{if(err&&err.code==="not_granted")TT=null;if(!err||err.code!=="busy")browserSpeak(txt,slow)});return}browserSpeak(txt,slow)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+
+/* ---------- items ---------- */
+function item(id){const[u,k]=id.split("-"),ui=+u,ty=k[0],i=+k.slice(1),un=U[ui];
+ if(ty==="w")return{id,ty,ui,fr:un.w[i][0],ar:un.w[i][1]};
+ if(ty==="p")return{id,ty,ui,fr:un.p[i][0],ar:un.p[i][1]};
+ const q=un.q[i];return{id,ty,ui,q:q[0],o:q[1],a:q[2],e:q[3],fr:q[1][q[2]],ar:q[3]}}
+const ALL={w:[],p:[]};U.forEach((u,ui)=>{u.w.forEach((_,i)=>ALL.w.push(ui+"-w"+i));u.p.forEach((_,i)=>ALL.p.push(ui+"-p"+i))});
+function distract(it,field,n=3){const same=shuf(ALL[it.ty].filter(x=>x!==it.id&&+x.split("-")[0]===it.ui)),oth=shuf(ALL[it.ty].filter(x=>+x.split("-")[0]!==it.ui));
+ const out=[];for(const id of same.concat(oth)){const v=item(id)[field];if(v!==it[field]&&!out.includes(v))out.push(v);if(out.length>=n)break}return out}
+
+/* ---------- progress ---------- */
+function gain(n){const d=today();if(S.day!==d){S.day=d;S.dayxp=0}S.dayxp+=n;S.xp+=n;
+ if(S.last!==d){S.streak=S.last===addD(d,-1)?S.streak+1:1;S.last=d}S.best=Math.max(S.best||0,S.streak);save()}
+const curStreak=()=>{const d=today();return(S.last===d||S.last===addD(d,-1))?S.streak:0};
+const dayXp=()=>S.day===today()?S.dayxp:0;
+const dueIds=()=>Object.keys(S.srs).filter(id=>S.srs[id].d<=today());
+function srsUp(id,ok){if(!/-[wp]/.test(id))return;const s=S.srs[id]||{b:0,d:today()};s.b=ok?Math.min(s.b+1,5):1;s.d=addD(today(),ok?INT[s.b]:1);S.srs[id]=s}
+const nextUnit=()=>{const tab=S.tab||1,ids=U.map((u,i)=>i).filter(i=>(U[i].lv||1)===tab);const i=ids.find(ui=>!(S.units[ui]&&S.units[ui].done));return i===undefined?ids[0]:i};
+
+/* ---------- home ---------- */
+function home(){VIEW="home";PLAY++;SES=null;setLv(S.tab||1);try{speechSynthesis.cancel()}catch(e){}
+ const nu=nextUnit(),dx=dayXp(),pct=Math.min(100,Math.round(dx/S.goal*100)),due=dueIds().length,ne=Object.keys(S.errs).length,lv=LV[Math.min(LV.length-1,Math.floor(S.xp/250))];
+ app.innerHTML=`<div class=top><svg class=tower viewBox="0 0 100 150" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M50 4v14M44 18h12l4 34H40zM40 52h20M36 70h28l-6-18M42 52l-6 18M30 92h40M36 70l-6 22M64 70l6 22M30 92 10 146M70 92l20 54M10 146h18c4-20 12-30 22-30s18 10 22 30h18"/></svg><button class="imm ${S.imm?"on":""}" id=imm>${t("imm")}</button>
+ <h1><span class=flag><i></i><i></i><i></i></span> <span class=fr>Français</span></h1><p>${t("sub")}</p>${REF?`<p style="font-size:12px">☁️ التقدم متزامن بين الأجهزة</p>`:""}</div>
+ <div class=stats><div class=st><b>🔥 ${curStreak()}</b><span>${t("streak")}</span></div><div class=st><b class=fr>⭐ ${S.xp}</b><span>${t("xp")}</span></div><div class=st><b class="fr sm">🏅 ${lv}</b><span>${t("lvl")}</span></div></div>
+ <div class=tabs>${[[1,"المستوى 1","A1 – A2"],[2,"المستوى 2","B1"],[3,"المستوى 3","B2"]].map(([l,a,b])=>{const ids=U.map((u,i)=>i).filter(i=>(U[i].lv||1)===l),dn=ids.filter(i=>S.units[i]&&S.units[i].done).length;return`<button class="tab ${(S.tab||1)===l?"on":""}" data-tab=${l}>${a}<small>${b} · ${dn}/${ids.length}</small></button>`}).join("")}</div>
+ <div class=card><div class=ringw><div class=ring><svg viewBox="0 0 36 36"><circle cx=18 cy=18 r=15.5 fill=none stroke="var(--blue2)" stroke-width=4 /><circle cx=18 cy=18 r=15.5 fill=none stroke="${pct>=100?"var(--ok)":"var(--blue)"}" stroke-width=4 stroke-linecap=round stroke-dasharray="${(pct*0.974).toFixed(1)} 100" /></svg><span class=fr>${pct>=100?"✓":dx+"/"+S.goal}</span></div>
+ <div><b style="font-size:18px">${t("goal")}</b><div class=muted>${pct>=100?"برافو! كملتي الهدف ديال اليوم 🎉":"باقي ليك "+(S.goal-dx)+" نقطة اليوم"}</div></div></div>
+ <div style="margin-top:16px"><button class=hero id=go><span class=hi>${U[nu].ic}</span><span><small>${t("cont")} · ${S.units[nu]&&S.units[nu].done?"عاود":"الدرس "+(nu+1)}</small><b class=fr>${esc(U[nu].fr)}</b><small>${esc(U[nu].ar)}</small></span><span class=go>▶</span></button></div>
+ <div class=row2><button class="btn ghost" id=rv>🔁 ${t("review")} <span class=tag>${due}</span></button><button class="btn ghost" id=er>📕 ${t("errs")} <span class=tag>${ne}</span></button></div></div>
+ <h2>🧭 استكشف</h2><div class=xg><button class=xt id=x1><span>📖</span>القصص</button><button class=xt id=x2><span>💬</span>الحوارات</button><button class=xt id=x3><span>✍️</span>الكتابة</button><button class=xt id=x4><span>🎯</span>امتحان المستوى</button><button class=xt id=x5><span>🏆</span>الميداليات</button><button class=xt id=x6><span>📊</span>الإحصائيات</button></div>
+ ${(()=>{const W=wod();return`<div class="card wod note" id=wod><span class=ui style="font-size:26px">🌟</span><div style="flex:1"><small class=muted>كلمة اليوم</small><b class=fr style="display:block;font-size:24px">${esc(W.it.fr)}</b><span>${esc(W.it.ar)}</span>${W.ex?`<div class=fr style="font-size:15px;color:var(--mut);margin-top:4px">${esc(W.ex[0])}</div>`:""}</div><button class=mini>🔊</button></div>`})()}
+ <h2>${t("units")} · ${LVN[S.tab||1][0]}</h2>
+ <div class=path>${U.map((u,i)=>{const s=S.units[i];if((u.lv||1)!==(S.tab||1))return"";return`<button class="unit ${i===nu?"next":""} ${s&&s.done?"isdone":""}" data-u=${i}><span class=ui>${u.ic}</span><span class=t><b class=fr>${i+1}. ${esc(u.fr)}</b><span>${esc(u.ar)}</span></span>${s&&s.done?`<span class="stamp fr">${s.best}%</span>`:""}</button>`}).join("")}</div>
+ <h2>${t("set")}</h2><div class=card><b>🔊 الصوت</b>
+ <select id=vsel class=in style="font:600 16px Cairo;direction:rtl">${TT?`<option value=claude ${useClaude()?"selected":""}>صوت Claude (أوضح)</option>`:""}${voices.map(v=>`<option value="${esc(v.name)}" ${!useClaude()&&bestVoice()===v?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>
+ <button class="btn ghost" id=vt style="margin-top:10px">▶ جرب: <span class=fr>Bonjour, je m'appelle Karim.</span></button>
+ ${!TT&&!voices.length?`<p class=muted>⚠️ التيليفون ديالك ما فيهش صوت فرنسي، ولهذا النطق ما واضحش. سير لـ: الإعدادات ← Google TTS (تحويل النص إلى كلام) ← تثبيت بيانات الصوت ← Français (France)، ومن بعد عاود حل البرنامج.</p>`:`<p class=muted>إلا الصوت باقي ما واضحش، جرب صوت آخر من اللائحة. الأصوات اللي فيها Google ولا fr-FR غالبا هوما الأوضح.</p>`}</div>
+ <div class=card id=setc>
+ <div class=goal><b>${t("goal")}</b>${[30,50,100].map(g=>`<button class="tile ${S.goal===g?"":""}" style="${S.goal===g?"border-color:var(--blue);color:var(--blue)":""}" data-g=${g}>${g}</button>`).join("")}</div>
+ <p class=muted><a href="privacy.html" style="color:var(--blue)">سياسة الخصوصية</a> · الإصدار 1.0</p><p class=muted>التقدم ديالك كيتحفظ ف هاد التيليفون. باش ما يضيعش، نسخ النسخة الاحتياطية وخبيها، ولصقها هنا إلا بدلتي التيليفون.</p>
+ <div class=row2><button class="btn ghost" id=exp>📋 نسخ التقدم</button><button class="btn ghost" id=imp>📥 رجع التقدم</button></div><div id=bk></div></div>`;
+ $("#imm").onclick=()=>{S.imm=!S.imm;save();home()};
+ $("#x1").onclick=storiesPage;$("#x2").onclick=dlgPage;$("#x3").onclick=writePage;$("#x4").onclick=placeTest;$("#x5").onclick=badgesPage;$("#x6").onclick=statsPage;
+ $("#wod").onclick=()=>{const W=wod();speak(W.it.fr+(W.ex?". "+W.ex[0]:""))};
+ setTimeout(checkBadges,300);
+ app.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab;saveLocal();home()});
+ $("#vsel").onchange=e=>{S.voice=e.target.value;save();speak("Bonjour, je m'appelle Karim.")};
+ $("#vt").onclick=()=>speak("Bonjour, je m'appelle Karim.");
+ $("#go").onclick=()=>unitPage(nu);
+ $("#rv").onclick=review;$("#er").onclick=errPage;
+ app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unitPage(+b.dataset.u));
+ app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{S.goal=+b.dataset.g;save();home()});
+ $("#exp").onclick=()=>{const txt=JSON.stringify(S);$("#bk").innerHTML=`<textarea id=ta readonly>${esc(txt)}</textarea><p class=muted id=cm></p>`;
+  try{navigator.clipboard.writeText(txt).then(()=>$("#cm").textContent="✅ تنسخات، خبيها فشي بلاصة (واتساب، نوت…)",()=>$("#cm").textContent="نسخ النص بيدك من الخانة")}catch(e){$("#cm").textContent="نسخ النص بيدك من الخانة"}};
+ $("#imp").onclick=()=>{$("#bk").innerHTML=`<textarea id=ta placeholder="لصق النسخة هنا"></textarea><button class="btn" id=doimp style="margin-top:8px">رجع</button><p class=muted id=cm></p>`;
+  $("#doimp").onclick=()=>{try{const o=JSON.parse($("#ta").value);if(typeof o.xp!=="number")throw 0;S=Object.assign(S,o);save();home()}catch(e){$("#cm").textContent="❌ النسخة ماشي صحيحة"}}};
+ window.scrollTo(0,0)}
+
+/* ---------- unit page ---------- */
+function unitPage(ui){VIEW="unit";const u=U[ui];setLv(u.lv||1);
+ app.innerHTML=`<div class=head><button class=x id=bk>✕</button><b class=fr style="font-size:20px">${u.ic} ${esc(u.fr)}</b></div>
+ <button class=btn id=st>▶ ${t("start")}</button>
+ ${S.units[ui]?`<button class="btn ghost" id=ex style="margin-top:10px">✏️ ${t("exo")}</button>`:""}
+ <div class="card gb note"><b class=fr style="font-size:19px">📘 ${esc(u.g.t)}</b>${u.g.b}</div>
+ <div class=card><b>${t("words")}</b>${u.w.map((w,i)=>`<div class=li><button class=mini data-s="w${i}">🔊</button><div class=w><b class=fr>${esc(w[0])}</b><span>${esc(w[1])}</span></div></div>`).join("")}</div>
+ <div class=card><b>${t("phrases")}</b>${u.p.map((w,i)=>`<div class=li><button class=mini data-s="p${i}">🔊</button><div class=w><b class=fr>${esc(w[0])}</b><span>${esc(w[1])}</span></div></div>`).join("")}</div>`;
+ $("#bk").onclick=home;$("#st").onclick=()=>lesson(ui,false);if($("#ex"))$("#ex").onclick=()=>lesson(ui,true);
+ app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>speak(item(ui+"-"+b.dataset.s).fr));window.scrollTo(0,0)}
+
+/* ---------- sessions ---------- */
+let SES=null;
+const wKind=()=>pick(["mean","rev","listen","dict"]),pKind=()=>pick(["order","order","dict","speak"]);
+function exFor(id){return{k:id.includes("-w")?wKind():id.includes("-p")?pKind():"gram",id}}
+function lesson(ui,exOnly){const u=U[ui],w=u.w.map((_,i)=>ui+"-w"+i),p=u.p.map((_,i)=>ui+"-p"+i),q=u.q.map((_,i)=>ui+"-q"+i);let st=[];
+ if(exOnly)st=shuf(w.concat(p,q)).map(exFor);
+ else st=w.map(id=>({k:"card",id})).concat(shuf(w).map(exFor),p.map(id=>({k:"card",id})),[{k:"gcard",ui}],shuf(p.concat(q)).map(exFor));
+ SES={st,i:0,ok:0,tot:0,mode:"lesson",ui,xp0:S.xp,retry:new Set};step()}
+function review(){let ids=shuf(dueIds()).slice(0,20),free=false;
+ if(!ids.length){const learned=Object.keys(S.srs);if(!learned.length){toastHome(t("noRev"));return}ids=shuf(learned).slice(0,15);free=true}
+ SES={st:ids.map(exFor),i:0,ok:0,tot:0,mode:"review",xp0:S.xp,retry:new Set,free};step()}
+function toastHome(m){home();const c=document.createElement("div");c.className="card";c.style.textAlign="center";c.textContent=m;app.insertBefore(c,app.children[2])}
+function errPage(){VIEW="err";const ids=Object.keys(S.errs);
+ app.innerHTML=`<div class=head><button class=x id=bk>✕</button><b style="font-size:20px">📕 ${t("errs")}</b></div>
+ ${ids.length?`<button class="btn red" id=go>🔁 ${t("review")} (${ids.length})</button><div class=card>${ids.map(id=>{const it=item(id);return`<div class=li><button class=mini data-s="${id}">🔊</button><div class=w><b class=fr>${esc(it.ty==="q"?it.q.replace("___","["+it.fr+"]"):it.fr)}</b><span>${esc(it.ar)} · ✕${S.errs[id]}</span></div></div>`}).join("")}</div>`:`<div class="card" style="text-align:center">${t("noErr")}</div>`}`;
+ $("#bk").onclick=home;if($("#go"))$("#go").onclick=()=>{SES={st:shuf(ids).map(exFor),i:0,ok:0,tot:0,mode:"err",xp0:S.xp,retry:new Set};step()};
+ app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const it=item(b.dataset.s);speak(it.ty==="q"?it.q.replace("___",it.fr):it.fr)})}
+
+function frame(inner,foot){const pct=Math.round(SES.i/SES.st.length*100);
+ app.innerHTML=`<div class=head><button class=x id=qx>✕</button><div class="bar prog"><i style="width:${pct}%"></i></div></div>${inner}${foot?`<div class=foot>${foot}</div>`:""}`;
+ $("#qx").onclick=home}
+function step(){VIEW="ses";if(!SES.t0)SES.t0=Date.now();if(SES.i>=SES.st.length)return finish();const s=SES.st[SES.i];window.scrollTo(0,0);
+ if(s.k==="card")return cardStep(s);if(s.k==="gcard")return gStep(s);
+ const it=item(s.id);let k=s.k;if(k==="speak"&&!SR&&Math.random()<.5)k="order";s.k=k;
+ ({mean:qMean,rev:qRev,listen:qListen,dict:qDict,order:qOrder,speak:qSpeak,gram:qGram})[k](it)}
+function cardStep(s){const it=item(s.id);
+ frame(`<div class="lbl">✨ ${t(it.ty==="w"?"card":"pcard")}</div><div class="card note"><div class="${it.ty==="w"?"big":"mid"} fr">${esc(it.fr)}</div><div class=say><button class=sp id=s1>🔊</button><button class="sp slow" id=s2>🐢</button></div><div class=tr>${esc(it.ar)}</div></div>`,
+ `<button class=btn id=nx>${t("gotit")}</button>`);
+ speak(it.fr);$("#s1").onclick=()=>speak(it.fr);$("#s2").onclick=()=>speak(it.fr,1);$("#nx").onclick=()=>{SES.i++;step()}}
+function gStep(s){const u=U[s.ui];frame(`<div class="card gb note"><b class=fr style="font-size:20px">📘 ${esc(u.g.t)}</b>${u.g.b}</div>`,`<button class=btn id=nx>${t("gramok")}</button>`);$("#nx").onclick=()=>{SES.i++;step()}}
+
+function choices(it,opts,isFr,label,prompt,after){const all=shuf(opts);
+ frame(`<div class=lbl>${label}</div><div class=card>${prompt}</div><div class=ch>${all.map((o,i)=>`<button class="c ${isFr?"fr":""}" data-i=${i}>${esc(o)}</button>`).join("")}</div>`);
+ after&&after();
+ app.querySelectorAll(".c").forEach(b=>b.onclick=()=>{const v=all[+b.dataset.i],ok=v===opts[0];
+  app.querySelectorAll(".c").forEach(x=>{x.disabled=true;if(all[+x.dataset.i]===opts[0])x.classList.add("good")});if(!ok)b.classList.add("wrong");
+  if(isFr)speak(opts[0]);result(it,ok)})}
+function qMean(it){choices(it,[it.ar].concat(distract(it,"ar")),false,t("mean"),`<div class="big fr">${esc(it.fr)}</div><div class=say><button class=sp id=s1>🔊</button></div>`,()=>{speak(it.fr);$("#s1").onclick=()=>speak(it.fr)})}
+function qRev(it){choices(it,[it.fr].concat(distract(it,"fr")),true,t("rev"),`<div class=mid>${esc(it.ar)}</div>`)}
+function qListen(it){choices(it,[it.fr].concat(distract(it,"fr")),true,t("listen"),`<div class=say><button class="sp big2" id=s1>🔊</button><button class="sp slow" id=s2>🐢</button></div>`,()=>{speak(it.fr);$("#s1").onclick=()=>speak(it.fr);$("#s2").onclick=()=>speak(it.fr,1)})}
+function qGram(it){const opts=[it.o[it.a]].concat(it.o.filter((_,i)=>i!==it.a));
+ choices(it,opts,true,t("gram"),`<div class="mid fr">${esc(it.q).replace("___",'<span style="color:var(--blue)">_____</span>')}</div>`)}
+function qDict(it){frame(`<div class=lbl>${t("dict")}</div><div class=card><div class=say><button class="sp big2" id=s1>🔊</button><button class="sp slow" id=s2>🐢</button></div><input class=in id=inp autocomplete=off autocapitalize=off spellcheck=false lang=fr placeholder="${t("type")}"></div>`,`<button class=btn id=ck>${t("check")}</button>`);
+ speak(it.fr);$("#s1").onclick=()=>speak(it.fr);$("#s2").onclick=()=>speak(it.fr,1);
+ const go=()=>{const v=$("#inp").value;if(!v.trim())return;const a=norm(v),b=norm(it.fr);let ok=a===b,note="";if(!ok&&noAcc(a)===noAcc(b)){ok=true;note=t("accent")}$("#inp").disabled=true;result(it,ok,note)};
+ $("#ck").onclick=go;$("#inp").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>{try{$("#inp").focus()}catch(e){}},50)}
+function qOrder(it){const words=it.fr.split(" ");let order=shuf(words.map((_,i)=>i));if(words.length>1&&order.every((v,i)=>v===i))order=order.reverse();const picked=[];
+ frame(`<div class=lbl>${t("order")}</div><div class=card><div class=mid>${esc(it.ar)}</div><div class=ans id=ans></div><div class=bank id=bank></div></div>`,`<button class=btn id=ck disabled>${t("check")}</button>`);
+ const draw=()=>{$("#ans").innerHTML=picked.map((wi,pi)=>`<button class=tile data-p=${pi}>${esc(words[wi])}</button>`).join("");
+  $("#bank").innerHTML=order.map(wi=>`<button class="tile ${picked.includes(wi)?"used":""}" data-w=${wi}>${esc(words[wi])}</button>`).join("");
+  $("#ck").disabled=picked.length!==words.length;
+  app.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{const wi=+b.dataset.w;if(!picked.includes(wi)){picked.push(wi);speak(words[wi]);draw()}});
+  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{picked.splice(+b.dataset.p,1);draw()})};
+ draw();$("#ck").onclick=()=>{const ok=norm(picked.map(i=>words[i]).join(" "))===norm(it.fr);app.querySelectorAll(".tile").forEach(x=>x.disabled=true);speak(it.fr);result(it,ok)}}
+function qSpeak(it){frame(`<div class=lbl>${t("speak")}</div><div class=card><div class="mid fr">${esc(it.fr)}</div><div class=tr>${esc(it.ar)}</div><div class=say><button class=sp id=s1>🔊</button><button class="sp slow" id=s2>🐢</button></div></div>
+ <div style="text-align:center;margin-top:16px"><button class="sp big2" id=mic style="background:var(--red);box-shadow:0 4px 0 #9e2027">🎤</button><p class=muted id=hd>${t("tap")}</p></div>`,
+ `<p style="margin:0 0 8px;text-align:center">${t("said")}</p><div class=row2 style="margin:0"><button class="btn okb" id=y>${t("yes")}</button><button class="btn ghost" id=n>${t("no")}</button></div>`);
+ speak(it.fr);$("#s1").onclick=()=>speak(it.fr);$("#s2").onclick=()=>speak(it.fr,1);
+ $("#y").onclick=()=>result(it,true);$("#n").onclick=()=>result(it,false);
+ $("#mic").onclick=()=>{if(!SR){$("#hd").textContent="الميكرو ما خدامش هنا، قولها بصوت عالي وجاوب تحت";return}
+  try{const r=new SR();r.lang="fr-FR";r.maxAlternatives=3;r.interimResults=false;$("#hd").textContent="🎙️ …";
+   r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript);const tg=noAcc(norm(it.fr)).split(" ");let best=0,bt=alts[0]||"";
+    alts.forEach(a=>{const w=noAcc(norm(a)).split(" ");const sc=tg.filter(x=>w.includes(x)).length/tg.length;if(sc>best){best=sc;bt=a}});
+    $("#hd").textContent=t("heard")+" "+bt;result(it,best>=.7,"« "+bt+" »")};
+   r.onerror=()=>{$("#hd").textContent="الميكرو ما خدامش هنا، قولها بصوت عالي وجاوب تحت"};r.start()}catch(e){$("#hd").textContent="الميكرو ما خدامش هنا، قولها بصوت عالي وجاوب تحت"}}}
+
+function result(it,ok,note){SES.tot++;if(ok){SES.ok++;gain(10)}
+ srsUp(it.id,ok);
+ if(!ok){S.errs[it.id]=(S.errs[it.id]||0)+1;if(!SES.retry.has(it.id)){SES.retry.add(it.id);SES.st.push(exFor(it.id))}}
+ else if(SES.mode==="err")delete S.errs[it.id];
+ save();
+ const shown=it.ty==="q"?it.q.replace("___",it.fr):it.fr;
+ const d=document.createElement("div");d.className="sheet "+(ok?"ok":"bad");
+ d.innerHTML=`<h3>${ok?t("good"):t("bad")}</h3>${note?`<div class=e>${esc(note)}</div>`:""}${!ok||it.ty!=="w"?`<div class="a fr">${esc(shown)}</div><div class=e>${esc(it.ar)}</div>`:`<div class=e>${esc(it.fr)} = ${esc(it.ar)}</div>`}
+ <div class=row2 style="grid-template-columns:auto 1fr;margin:0"><button class=mini id=fs>🔊</button><button class="btn ${ok?"okb":"red"}" id=fn>${t("next")}</button></div>`;
+ const f=app.querySelector(".foot");if(f)f.remove();app.appendChild(d);
+ $("#fs").onclick=()=>speak(shown);$("#fn").onclick=()=>{SES.i++;step()};$("#fn").focus()}
+
+function finish(){addTime((Date.now()-(SES.t0||Date.now()))/1000);const pct=SES.tot?Math.round(SES.ok/SES.tot*100):100;
+ if(SES.mode==="lesson"){gain(20);const u=S.units[SES.ui]||{done:false,best:0};u.done=true;u.best=Math.max(u.best,pct);S.units[SES.ui]=u;
+  U[SES.ui].w.forEach((_,i)=>{const id=SES.ui+"-w"+i;if(!S.srs[id])S.srs[id]={b:1,d:addD(today(),1)}});U[SES.ui].p.forEach((_,i)=>{const id=SES.ui+"-p"+i;if(!S.srs[id])S.srs[id]={b:1,d:addD(today(),1)}});save()}
+ const won=S.xp-SES.xp0;
+ app.innerHTML=`<div class=done><div class=seal>${pct}%</div><h2 style="font-size:28px">${t("done")}</h2>
+ <p>✅ ${SES.ok} / ${SES.tot} · <b class=fr>+${won}</b> ${t("xp")} · 🔥 ${curStreak()}</p>
+ <p class=muted>${pct>=90?"ممتاز! كمل هكا 💪":pct>=70?"مزيان! الأخطاء تزادو لدفتر الأخطاء، راجعهم من بعد.":"ماشي مشكل، عاود الدرس غدا وغادي تشوف الفرق."}</p>
+ <button class=btn id=h>${t("home")}</button></div>`;$("#h").onclick=home;
+ if(pct>=70&&!matchMedia("(prefers-reduced-motion: reduce)").matches)for(let i=0;i<24;i++){const c=document.createElement("span");c.className="conf";c.textContent=pick(["🎉","⭐","🇫🇷","✨","💙","❤️"]);c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}}
+
+const flash=m=>{let d=$("#msg");if(!d){d=document.createElement("div");d.id="msg";document.body.appendChild(d)}d.textContent=m;clearTimeout(flash.t);flash.t=setTimeout(()=>d.remove(),3500)};
+/* ================= EXTRA CONTENT ================= */
+const COMMON={le:"ال",la:"ال",les:"ال (جمع)",l:"ال",un:"واحد",une:"واحدة",des:"شي / ال",de:"ديال / من",du:"ديال ال",d:"ديال / من",et:"و",à:"ف / ل",au:"ل / ف",aux:"ل ال",en:"ف / ب / منو",dans:"ف / داخل",avec:"مع",pour:"باش / ل",mais:"ولكن",car:"حيت",il:"هو",elle:"هي",ils:"هوما",elles:"هوما",je:"أنا",j:"أنا",tu:"نتا",nous:"حنا",vous:"نتوما",on:"حنا / الناس",est:"هو / راه",sont:"هوما / راهم",a:"عندو / (ماضي)",ont:"عندهم",son:"ديالو",sa:"ديالها / ديالو",ses:"ديالو (جمع)",notre:"ديالنا",nos:"ديالنا",ce:"هاد",cette:"هاد",c:"هادا",qu:"اللي / بلي",que:"اللي / بلي",qui:"اللي",se:"راسو",s:"راسو",lui:"ليه / ليها",ne:"ما",n:"ما",pas:"ش",très:"بزاف",tous:"كاع",toutes:"كاع",toute:"كاملة",y:"تما / فيه",sur:"على",il_y_a:"كاين",après:"من بعد",un_peu:"شوية",me:"ليا",m:"ليا",l_:"",jamais:"عمر… ما",aussi:"حتى",plus:"كثر",si:"إلا / بزاف",chaque:"كل",beaucoup:"بزاف",peu:"شوية",bien:"مزيان",tôt:"بكري",demain:"غدا",hier:"البارح",jour:"نهار",soir:"العشية",matin:"الصباح",ensuite:"من بعد",parfois:"بعض المرات",deux:"جوج",trois:"ثلاثة"};
+const STORIES=[
+{lv:1,ic:"🌅",t:"Le matin de Karim",ar:"الصباح ديال كريم",
+s:[["Karim habite à Agadir avec sa famille.","كريم ساكن فأكادير مع العائلة ديالو."],["Chaque matin, il se lève à six heures.","كل صباح، كيناض مع الستة."],["Il prend un café et un morceau de pain.","كيشرب قهوة وطرف ديال الخبز."],["Ensuite, il va à la ferme en bus.","من بعد، كيمشي للفيرمة فالكار."],["Il travaille avec ses amis jusqu'à midi.","كيخدم مع صحابو حتى للطناش."],["L'après-midi, il révise le français.","فالعشية، كيراجع الفرنسية."],["Il veut devenir professeur.","بغا يولي أستاذ."]],
+g:{karim:"كريم",habite:"ساكن",agadir:"أكادير",famille:"العائلة",lève:"كيناض",six:"ستة",heures:"الساعة",prend:"كياخد / كيشرب",café:"قهوة",morceau:"طرف",pain:"الخبز",va:"كيمشي",ferme:"الفيرمة",bus:"الكار",travaille:"كيخدم",amis:"الصحاب","jusqu'à":"حتى ل",midi:"الطناش","après-midi":"العشية",révise:"كيراجع",français:"الفرنسية",veut:"بغا",devenir:"يولي",professeur:"أستاذ"},
+q:[["Où habite Karim ?",["À Agadir","À Essaouira","À Marrakech","À Rabat"],0],["Comment va-t-il à la ferme ?",["En bus","À pied","En train","En voiture"],0],["Que veut-il devenir ?",["Professeur","Médecin","Policier","Agriculteur"],0]]},
+{lv:1,ic:"🛒",t:"Au marché",ar:"فالسوق",
+s:[["Samedi, Amina va au marché avec sa mère.","نهار السبت، أمينة مشات للسوق مع مها."],["Il y a beaucoup de monde.","كاين بزاف ديال الناس."],["Elles achètent des tomates, des oignons et des oranges.","كيشريو الطماطم، البصل والليمون."],["« Combien coûtent les oranges ? » demande Amina.","«بشحال الليمون؟» سولات أمينة."],["« Dix dirhams le kilo », répond le vendeur.","«عشرة دراهم للكيلو»، جاوب البياع."],["C'est un peu cher, mais elles en prennent deux kilos.","غالي شوية، ولكن خداو منو جوج كيلو."],["Ensuite, elles rentrent à la maison pour préparer le déjeuner.","من بعد، رجعو للدار باش يوجدو الغدا."]],
+g:{samedi:"السبت",amina:"أمينة",va:"كتمشي",marché:"السوق",mère:"الأم",y:"تما",monde:"الناس",achètent:"كيشريو",tomates:"الطماطم",oignons:"البصل",oranges:"الليمون",combien:"شحال",coûtent:"كيسواو",demande:"سولات",dix:"عشرة",dirhams:"دراهم",kilo:"الكيلو",répond:"جاوب",vendeur:"البياع",cher:"غالي",prennent:"كياخدو",kilos:"كيلو",rentrent:"كيرجعو",maison:"الدار",préparer:"يوجدو",déjeuner:"الغدا"},
+q:[["Avec qui Amina va au marché ?",["Avec sa mère","Avec son père","Avec sa sœur","Seule"],0],["Combien coûtent les oranges ?",["Dix dirhams le kilo","Deux dirhams le kilo","Vingt dirhams le kilo","Cinq dirhams le kilo"],0],["Pourquoi rentrent-elles à la maison ?",["Pour préparer le déjeuner","Pour dormir","Pour travailler","Pour regarder la télé"],0]]},
+{lv:1,ic:"📝",t:"Le concours de Youssef",ar:"المباراة ديال يوسف",
+s:[["Youssef prépare un concours important.","يوسف كيوجد لمباراة مهمة."],["Il révise tous les soirs, de cinq heures à minuit.","كيراجع كل عشية، من الخمسة حتى للطناش ديال الليل."],["Il lit ses cours et il fait beaucoup d'exercices.","كيقرا الدروس ديالو وكيدير بزاف ديال التمارين."],["Parfois, il est fatigué et il veut abandonner.","بعض المرات، كيكون عيان وكيبغي يحبس."],["Mais son ami lui dit : « Courage, tu vas réussir ! »","ولكن صاحبو كيقول ليه: «شد الصحة، غادي تنجح!»"],["Le jour de l'examen, Youssef est calme.","نهار الامتحان، يوسف كان هادئ."],["Il répond à toutes les questions.","جاوب على كاع الأسئلة."]],
+g:{youssef:"يوسف",prépare:"كيوجد",concours:"المباراة",important:"مهم",révise:"كيراجع",soirs:"العشيات",cinq:"خمسة",heures:"الساعة",minuit:"نص الليل",lit:"كيقرا",cours:"الدروس",fait:"كيدير",exercices:"التمارين",fatigué:"عيان",veut:"بغا",abandonner:"يحبس",ami:"الصاحب",dit:"كيقول",courage:"شد الصحة",vas:"غادي",réussir:"تنجح",examen:"الامتحان",calme:"هادئ",répond:"كيجاوب",questions:"الأسئلة"},
+q:[["Quand Youssef révise-t-il ?",["Tous les soirs","Le matin","Le week-end","Jamais"],0],["Que dit son ami ?",["Courage, tu vas réussir !","Arrête de réviser.","Va dormir.","Tu es en retard."],0],["Comment est Youssef le jour de l'examen ?",["Calme","Malade","Triste","En retard"],0]]},
+{lv:2,ic:"🏔️",t:"Un voyage à Chefchaouen",ar:"سفر لشفشاون",
+s:[["L'été dernier, je suis allé à Chefchaouen avec deux amis.","الصيف اللي فات، مشيت لشفشاون مع جوج صحابي."],["Nous avions réservé une petite chambre dans la médina.","كنا حجزنا بيت صغير فالمدينة القديمة."],["Les rues étaient bleues et très calmes.","الزناقي كانو زرقين وهادئين بزاف."],["Chaque matin, nous marchions jusqu'à la cascade.","كل صباح، كنا كنمشيو حتى للشلال."],["Un jour, il a commencé à pleuvoir et nous nous sommes perdus.","واحد النهار، بدات الشتا وتلفنا."],["Heureusement, un vieil homme nous a aidés à retrouver notre chemin.","الحمد لله، واحد الشيباني عاوننا نلقاو الطريق ديالنا."],["Je n'oublierai jamais ce voyage.","عمري ما ننسى هاد السفر."]],
+g:{été:"الصيف",dernier:"اللي فات",suis:"(ماضي)",allé:"مشيت",chefchaouen:"شفشاون",amis:"الصحاب",avions:"كنا",réservé:"حجزنا",petite:"صغيرة",chambre:"بيت",médina:"المدينة القديمة",rues:"الزناقي",étaient:"كانو",bleues:"زرقين",calmes:"هادئين",marchions:"كنا كنمشيو","jusqu'à":"حتى ل",cascade:"الشلال",commencé:"بدا",pleuvoir:"تصب الشتا",sommes:"(ماضي)",perdus:"تلفنا",heureusement:"الحمد لله",vieil:"شيباني",homme:"راجل",aidés:"عاوننا",retrouver:"نلقاو",chemin:"الطريق","oublierai":"غادي ننسى",voyage:"السفر"},
+q:[["Où ont-ils dormi ?",["Dans une petite chambre dans la médina","Dans un grand hôtel","Chez un ami","Sous une tente"],0],["De quelle couleur étaient les rues ?",["Bleues","Rouges","Blanches","Vertes"],0],["Qui les a aidés ?",["Un vieil homme","Un policier","Un enfant","Une touriste"],0]]},
+{lv:2,ic:"💧",t:"L'eau, un trésor",ar:"الما، كنز",
+s:[["Au Maroc, la sécheresse est devenue un problème sérieux.","فالمغرب، الجفاف ولى مشكل كبير."],["Il pleut de moins en moins depuis plusieurs années.","الشتا كتقل من عام لعام هادي شحال."],["Les agriculteurs souffrent, car les barrages sont presque vides.","الفلاحة كيعانيو، حيت السدود تقريبا خاويين."],["Pour économiser l'eau, il faut que chacun fasse un effort.","باش نقتاصدو الما، خاص كل واحد يدير مجهود."],["On peut fermer le robinet pendant qu'on se brosse les dents.","نقدرو نسدو الروبيني ملي كنغسلو السنان."],["L'État construit aussi des usines de dessalement.","الدولة حتى هي كتبني محطات تحلية ما البحر."],["Si nous protégeons l'eau aujourd'hui, nos enfants en auront demain.","إلا حمينا الما اليوم، الولاد ديالنا غادي يلقاوه غدا."]],
+g:{maroc:"المغرب",sécheresse:"الجفاف",devenue:"ولات",problème:"مشكل",sérieux:"كبير / خطير",pleut:"كتصب الشتا",moins:"قل",depuis:"من",plusieurs:"بزاف ديال",années:"العوام",agriculteurs:"الفلاحة",souffrent:"كيعانيو",barrages:"السدود",presque:"تقريبا",vides:"خاويين",économiser:"نقتاصدو",eau:"الما",faut:"خاص",chacun:"كل واحد",fasse:"يدير",effort:"مجهود",peut:"يقدر",fermer:"نسدو",robinet:"الروبيني",pendant:"ملي",brosse:"كنغسل",dents:"السنان",état:"الدولة",construit:"كتبني",usines:"معامل / محطات",dessalement:"تحلية ما البحر",protégeons:"حمينا","aujourd'hui":"اليوم",enfants:"الولاد",auront:"غادي يكون عندهم"},
+q:[["Pourquoi les agriculteurs souffrent-ils ?",["Car les barrages sont presque vides","Car il pleut trop","Car l'eau est trop chère","Car ils sont malades"],0],["Que construit l'État ?",["Des usines de dessalement","Des écoles","Des routes","Des hôpitaux"],0],["« Il faut que chacun fasse » : quel mode ?",["Le subjonctif","Le futur","L'imparfait","Le passé composé"],0]]},
+{lv:2,ic:"🏦",t:"L'entretien de Sara",ar:"المقابلة ديال سارة",
+s:[["Hier, Sara avait un entretien dans une banque à Casablanca.","البارح، سارة كان عندها مقابلة فواحد البنك فكازا."],["Elle s'était préparée pendant toute la semaine.","كانت وجدات راسها طول السيمانة."],["Le directeur lui a demandé pourquoi elle voulait ce poste.","المدير سولها علاش بغات هاد المنصب."],["Elle a répondu qu'elle aimait les chiffres et le travail en équipe.","جاوبات بلي كتحب الأرقام والخدمة فالفريق."],["Ensuite, il lui a posé une question difficile sur la fiscalité.","من بعد، طرح عليها سؤال صعيب على الجبايات."],["Bien qu'elle soit stressée, elle a gardé son calme.","واخا كانت متوترة، حافظات على الهدوء ديالها."],["Ce matin, la banque l'a appelée : elle a obtenu le poste !","هاد الصباح، البنك عيط ليها: خدات المنصب!"]],
+g:{sara:"سارة",avait:"كان عندها",entretien:"مقابلة",banque:"بنك",casablanca:"كازا",était:"كانت",préparée:"وجدات راسها",pendant:"طول",semaine:"السيمانة",directeur:"المدير",demandé:"سول",pourquoi:"علاش",voulait:"بغات",poste:"المنصب",répondu:"جاوبات",aimait:"كتحب",chiffres:"الأرقام",travail:"الخدمة",équipe:"الفريق",posé:"طرح",question:"سؤال",difficile:"صعيب",fiscalité:"الجبايات",bien:"واخا",soit:"تكون",stressée:"متوترة",gardé:"حافظات",calme:"الهدوء",appelée:"عيط ليها",obtenu:"خدات"},
+q:[["Où Sara avait-elle son entretien ?",["Dans une banque","Dans une école","Dans un hôpital","Dans une ferme"],0],["Qu'est-ce qu'elle aime ?",["Les chiffres et le travail en équipe","Voyager","Le sport","La cuisine"],0],["Quel est le résultat ?",["Elle a obtenu le poste","Elle a échoué","Elle n'y est pas allée","Elle attend encore"],0]]}
+];
+const DLG=[
+{lv:1,ic:"🩺",t:"Chez le médecin",ar:"عند الطبيب",a:"Le médecin",b:"Vous",l:[["a","Bonjour, qu'est-ce qui ne va pas ?","صباح الخير، شنو كيضرك؟"],["b","J'ai mal à la gorge et j'ai de la fièvre.","حلقي كيضرني وعندي السخانة."],["a","Depuis quand êtes-vous malade ?","من إمتى وانت مريض؟"],["b","Depuis trois jours.","هادي ثلاثة أيام."],["a","Je vais vous donner une ordonnance.","غادي نعطيك وصفة."],["b","Merci, docteur. Combien je vous dois ?","شكرا دكتور. شحال كنسالك؟"],["a","Deux cents dirhams. Reposez-vous bien.","ميتين درهم. ارتاح مزيان."]]},
+{lv:1,ic:"🚆",t:"À la gare",ar:"فالمحطة",a:"Le guichetier",b:"Vous",l:[["a","Bonjour, monsieur. Où allez-vous ?","صباح الخير أسيدي. فين غادي؟"],["b","À Marrakech. Le prochain train part à quelle heure ?","لمراكش. التران الجاي فوقاش كيخرج؟"],["a","À quatorze heures trente.","مع الجوج ونص."],["b","D'accord. Un aller-retour, s'il vous plaît.","واخا. ذهاب وإياب عافاك."],["a","Ça fait cent quatre-vingts dirhams.","داكشي 180 درهم."],["b","Je peux payer par carte ?","نقدر نخلص بالكارط؟"],["a","Bien sûr. Voici votre billet. Bon voyage !","أكيد. ها هي التذكرة ديالك. طريق السلامة!"]]},
+{lv:1,ic:"📞",t:"Au téléphone",ar:"فالتيليفون",a:"Amine",b:"Vous",l:[["a","Allô ? Salut, ça va ?","ألو؟ السلام، لاباس؟"],["b","Salut Amine ! Ça va bien, et toi ?","السلام أمين! لاباس، ونتا؟"],["a","Ça va. Tu es libre ce soir ?","لاباس. واش خاوي هاد العشية؟"],["b","Non, désolé, je dois réviser pour le concours.","لا، سمح ليا، خاصني نراجع للمباراة."],["a","Et demain après-midi ?","وغدا فالعشية؟"],["b","Demain, c'est parfait. On se retrouve au café ?","غدا مزيان. نتلاقاو فالقهوة؟"],["a","D'accord, à demain !","واخا، حتى لغدا!"]]},
+{lv:2,ic:"🏢",t:"À l'administration",ar:"فالإدارة",a:"L'employé",b:"Vous",l:[["a","Bonjour, je peux vous aider ?","صباح الخير، نقدر نعاونك؟"],["b","Bonjour, je voudrais déposer une demande de recours.","صباح الخير، بغيت نحط طلب طعن."],["a","Vous avez votre carte d'identité ?","عندك البطاقة الوطنية؟"],["b","Oui, la voici, avec une copie de mes diplômes.","إيه، ها هي، مع نسخة من الشواهد ديالي."],["a","Très bien. Remplissez ce formulaire, s'il vous plaît.","مزيان. عمر هاد الاستمارة عافاك."],["b","Quand est-ce que j'aurai la réponse ?","إمتى غادي يجيني الجواب؟"],["a","Dans une semaine environ.","تقريبا من دابا سيمانة."]]},
+{lv:2,ic:"💼",t:"L'entretien d'embauche",ar:"مقابلة الخدمة",a:"La recruteuse",b:"Vous",l:[["a","Présentez-vous, s'il vous plaît.","قدم راسك عافاك."],["b","Je m'appelle Karim, j'ai une licence en économie.","سميتي كريم، عندي إجازة فالاقتصاد."],["a","Pourquoi voulez-vous travailler chez nous ?","علاش بغيتي تخدم عندنا؟"],["b","Parce que votre entreprise est dynamique et je veux apprendre.","حيت المقاولة ديالكم نشيطة وبغيت نتعلم."],["a","Quelle est votre principale qualité ?","شنو هي أهم صفة فيك؟"],["b","Je suis sérieux et je travaille bien en équipe.","أنا جدي وكنخدم مزيان فالفريق."],["a","Merci, nous vous contacterons bientôt.","شكرا، غادي نتاصلو بيك قريب."]]}
+];
+const WR=[
+{lv:1,t:"Présente-toi.",ar:"قدم راسك: سميتك، عمرك، فين ساكن، شنو كتخدم وشنو كتحب.",h:["Je m'appelle…","J'ai … ans.","J'habite à…","J'aime…"],m:"Je m'appelle Karim. J'ai vingt-sept ans et j'habite à Agadir. Je travaille dans une ferme. J'aime le football et les mangas. Je veux devenir professeur."},
+{lv:1,t:"Décris ta journée.",ar:"وصف النهار ديالك من الصباح حتى الليل.",h:["Je me lève à…","Ensuite,…","L'après-midi,…","Le soir,…"],m:"Je me lève à six heures. Je prends mon petit-déjeuner et je vais au travail. Ensuite, je travaille jusqu'à midi. L'après-midi, je révise le français. Le soir, je dîne avec ma famille et je me couche à onze heures."},
+{lv:1,t:"Parle de ta famille.",ar:"هضر على العائلة ديالك.",h:["Dans ma famille, il y a…","Mon père…","Ma mère…","J'ai … frères"],m:"Dans ma famille, il y a cinq personnes. Mon père travaille dans le commerce et ma mère est à la maison. J'ai deux frères et une sœur. Nous habitons ensemble. J'aime beaucoup ma famille."},
+{lv:1,t:"Qu'as-tu fait hier ?",ar:"شنو درتي البارح؟ (passé composé)",h:["Hier, j'ai…","Je suis allé…","Après,…","Le soir,…"],m:"Hier, je me suis levé tôt. J'ai travaillé toute la matinée. Après le déjeuner, je suis allé au café avec un ami. Le soir, j'ai regardé un film et j'ai révisé une leçon de français."},
+{lv:1,t:"Décris ta ville.",ar:"وصف المدينة ديالك.",h:["Ma ville s'appelle…","Elle est…","Il y a…","J'aime…"],m:"Ma ville s'appelle Essaouira. Elle est petite, calme et très belle. Il y a la mer, le port et une vieille médina. Beaucoup de touristes la visitent. J'aime surtout le vent et le poisson frais."},
+{lv:1,t:"Tes projets pour l'année prochaine.",ar:"المشاريع ديالك للعام الجاي. (futur)",h:["L'année prochaine, je vais…","J'espère…","Je voudrais…"],m:"L'année prochaine, je vais préparer un master. J'espère aussi réussir un concours. Je vais lire beaucoup de livres en français. Je voudrais voyager à Marrakech avec mes amis."},
+{lv:2,t:"Quand tu étais petit…",ar:"احكي على الصغر ديالك. (imparfait)",h:["Quand j'étais petit,…","Je jouais…","Chaque été,…"],m:"Quand j'étais petit, j'habitais à Essaouira. Je jouais tous les jours au football sur la plage. Chaque été, nous allions chez mes grands-parents à la campagne. Ma grand-mère racontait des histoires le soir. C'était une époque heureuse."},
+{lv:2,t:"Les réseaux sociaux : pour ou contre ?",ar:"الإيجابيات والسلبيات ديال مواقع التواصل.",h:["D'abord,…","De plus,…","Cependant,…","En conclusion,…"],m:"D'abord, les réseaux sociaux permettent de rester en contact avec nos proches. De plus, on peut y apprendre beaucoup de choses. Cependant, ils font perdre beaucoup de temps et diffusent parfois de fausses informations. En conclusion, il faut les utiliser avec modération."},
+{lv:2,t:"Comment protéger l'eau au Maroc ?",ar:"كيفاش نحميو الما فالمغرب؟ (il faut que)",h:["Il faut que…","Il est important de…","Par exemple,…"],m:"Le Maroc souffre de la sécheresse, donc il faut protéger l'eau. Il faut que chaque citoyen ferme bien le robinet. Par exemple, on peut se doucher plus rapidement. Il est aussi important que les agriculteurs utilisent l'irrigation goutte à goutte."},
+{lv:2,t:"Écris une demande de recours.",ar:"كتب طلب طعن للأكاديمية.",h:["Objet :…","Monsieur le Directeur,","J'ai l'honneur de…","Veuillez agréer…"],m:"Objet : demande de recours. Monsieur le Directeur, j'ai l'honneur de vous demander de réexaminer mon dossier de candidature au concours. Mon nom ne figure pas sur la liste des candidats retenus. Vous trouverez ci-joint une copie de mes diplômes. Veuillez agréer, Monsieur le Directeur, mes salutations distinguées."},
+{lv:2,t:"Si tu gagnais un million de dirhams…",ar:"إلا ربحتي مليون درهم، شنو غادي دير؟ (conditionnel)",h:["Si je gagnais…","j'achèterais…","je donnerais…"],m:"Si je gagnais un million de dirhams, j'achèterais d'abord une maison pour mes parents. Ensuite, je créerais une petite entreprise agricole. Je donnerais aussi une partie de l'argent aux pauvres. Enfin, je voyagerais pour découvrir le monde."},
+{lv:2,t:"Pourquoi veux-tu devenir enseignant ?",ar:"علاش بغيتي تولي أستاذ؟",h:["Je veux devenir… parce que…","D'une part,…","D'autre part,…"],m:"Je veux devenir enseignant parce que j'aime transmettre le savoir. D'une part, l'éducation est la base du développement d'un pays. D'autre part, j'aimerais aider les enfants à réussir. Enfin, c'est un métier noble et utile à la société."}
+];
+const CONN=["d'abord","ensuite","enfin","mais","donc","parce que","car","cependant","de plus","par exemple","en effet","en conclusion","pourtant","alors","bien que","même si","afin de","pour que","d'une part","d'autre part","certes","en revanche","par conséquent","en outre","néanmoins"];
+const BADGES=[["first","🌱","أول درس",x=>x.u>=1],["u5","📗","5 دروس",x=>x.u>=5],["l1","🔵","سالا المستوى 1",x=>x.lv[1]],["l2","🔴","سالا المستوى 2",x=>x.lv[2]],["l3","🏆","سالا المستوى 3",x=>x.lv[3]],["s3","🔥","3 أيام متتابعة",x=>x.best>=3],["s7","🔥","سيمانة كاملة",x=>x.best>=7],["s30","🌋","30 يوم متتابعين",x=>x.best>=30],["x500","⭐","500 نقطة",x=>x.xp>=500],["x2000","🌟","2000 نقطة",x=>x.xp>=2000],["w50","🧠","50 كلمة",x=>x.w>=50],["w200","📚","200 كلمة",x=>x.w>=200],["st1","📖","أول قصة",x=>x.st>=1],["stall","🗺️","كاع القصص",x=>x.st>=STORIES.length],["d1","💬","أول حوار",x=>x.d>=1],["dall","🎭","كاع الحوارات",x=>x.d>=DLG.length],["wr1","✍️","أول نص",x=>x.wr>=1],["wr5","🖋️","5 نصوص",x=>x.wr>=5],["pl","🎯","عرفتي المستوى ديالك",x=>!!x.pl]];
+
+/* ================= helpers ================= */
+const LVN={1:["المستوى 1","A1 – A2"],2:["المستوى 2","B1"],3:["المستوى 3","B2"]};
+function addTime(sec){const d=today();S.time=S.time||{};S.time[d]=(S.time[d]||0)+Math.min(Math.max(0,sec),1800);const lim=addD(d,-35);for(const k in S.time)if(k<lim)delete S.time[k]}
+function statsObj(){const lv={};[1,2,3].forEach(l=>{const ids=U.map((u,i)=>i).filter(i=>(U[i].lv||1)===l);lv[l]=ids.length>0&&ids.every(i=>S.units[i]&&S.units[i].done)});
+ return{u:Object.values(S.units).filter(x=>x.done).length,lv,best:Math.max(S.best||0,curStreak()),xp:S.xp,w:Object.keys(S.srs).filter(k=>k.includes("-w")).length,st:Object.keys(S.stories||{}).length,d:Object.keys(S.dlg||{}).length,wr:Object.keys(S.writes||{}).length,pl:S.place}}
+function checkBadges(){const x=statsObj(),have=new Set(S.badges||[]),nw=BADGES.filter(b=>!have.has(b[0])&&b[3](x));if(nw.length){S.badges=[...have,...nw.map(b=>b[0])];save();flash("🏆 ميدالية جديدة: "+nw.map(b=>b[1]+" "+b[2]).join("، "))}}
+function wod(){const d=today();let h=0;for(const c of d)h=(h*31+c.charCodeAt(0))>>>0;const id=ALL.w[h%ALL.w.length],it=item(id);
+ const root=noAcc(it.fr.toLowerCase().replace(/^(le |la |les |l'|un |une |se |s')/,"").split(" ")[0]).slice(0,5);const ex=U[it.ui].p.find(p=>noAcc(p[0].toLowerCase()).includes(root));return{it,ex}}
+const hdr=(title,back)=>`<div class=head><button class=x id=bk>${back?"→":"✕"}</button><b style="font-size:20px">${title}</b></div>`;
+function speakP(txt){return new Promise(res=>{if(useClaude()){TT.speak(txt,{language:"fr",rate:.95}).then(res,res);return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang="fr-FR";const v=bestVoice();if(v)u.voice=v;u.rate=.9;u.onend=res;u.onerror=res;speechSynthesis.speak(u);setTimeout(res,txt.length*120+2500)}catch(e){res()}})}
+let PLAY=0;
+const lvTag=l=>`<span class=tag style="margin-inline-start:6px">${LVN[l][1]}</span>`;
+
+/* ================= stories ================= */
+function storiesPage(){VIEW="x";setLv(S.tab||1);
+ app.innerHTML=hdr("📖 القصص")+`<p class=muted>قرا القصة، ضغط على أي كلمة باش تشوف المعنى ديالها وتسمعها، ومن بعد جاوب على الأسئلة.</p>`+STORIES.map((s,i)=>`<button class="unit ${S.stories&&S.stories[i]?"isdone":""}" data-s=${i}><span class=ui>${s.ic}</span><span class=t><b class=fr>${esc(s.t)}</b><span>${esc(s.ar)} ${lvTag(s.lv)}</span></span>${S.stories&&S.stories[i]?`<span class="stamp fr">✓</span>`:""}</button>`).join("");
+ $("#bk").onclick=home;app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>story(+b.dataset.s));scrollTo(0,0)}
+const tokKey=w=>w.toLowerCase().replace(/[«»"“”.,!?;:()]/g,"").replace(/’/g,"'");
+function gloss(st,w){const k=tokKey(w);if(!k)return null;const G=Object.assign({},COMMON,st.g);if(G[k]!==undefined&&G[k]!=="")return G[k];
+ if(k.includes("'")){const[p,...r]=k.split("'");const rest=r.join("'");const a=G[p]||"",b=G[rest]||"";if(a||b)return(a?a+" + ":"")+(b||"…")}return null}
+function story(i){VIEW="x";const st=STORIES[i],t0=Date.now();setLv(st.lv);let show=false;
+ const render=()=>{app.innerHTML=hdr(st.ic+" <span class=fr>"+esc(st.t)+"</span>",1)+`
+ <div class=row2 style="margin-top:0"><button class=btn id=pa>▶ سمع القصة</button><button class="btn ghost" id=tr>${show?"🙈 خبي الترجمة":"🔤 بين الترجمة"}</button></div>
+ <div class="card note">${st.s.map((x,j)=>`<p class="sent" data-j=${j} style="margin:6px 0"><button class=mini data-sp=${j} style="width:34px;height:34px;font-size:14px;vertical-align:middle">🔊</button> <span class=fr style="font-size:19px;line-height:1.9">${x[0].split(" ").map(w=>`<span class=wd data-w="${esc(w)}" style="cursor:pointer;border-bottom:1px dotted var(--mut)">${esc(w)}</span>`).join(" ")}</span>${show?`<br><span class=muted style="font-size:15px">${esc(x[1])}</span>`:""}</p>`).join("")}</div>
+ <h2>❓ أسئلة الفهم</h2>${st.q.map((q,qi)=>`<div class=card><b class=fr>${esc(q[0])}</b><div class=ch>${shuf(q[1].map((o,oi)=>[o,oi])).map(([o,oi])=>`<button class="c fr" data-q=${qi} data-o=${oi}>${esc(o)}</button>`).join("")}</div></div>`).join("")}
+ <div id=wp></div>`;
+ $("#bk").onclick=storiesPage;$("#tr").onclick=()=>{show=!show;render()};
+ $("#pa").onclick=async()=>{const me=++PLAY;for(let j=0;j<st.s.length;j++){if(me!==PLAY||VIEW!=="x")break;app.querySelectorAll(".sent").forEach(e=>e.style.background="");const e=app.querySelector(`.sent[data-j="${j}"]`);if(e)e.style.background="var(--blue2)";await speakP(st.s[j][0])}app.querySelectorAll(".sent").forEach(e=>e.style.background="")};
+ app.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{PLAY++;speak(st.s[+b.dataset.sp][0])});
+ app.querySelectorAll(".wd").forEach(b=>b.onclick=()=>{const w=b.dataset.w,g=gloss(st,w),clean=w.replace(/[«»"“”.,!?;:()]/g,"");PLAY++;speak(clean);
+  $("#wp").innerHTML=`<div class="sheet ok" style="background:var(--card);box-shadow:0 -8px 24px #0002"><div style="display:flex;align-items:center;gap:12px"><button class=mini id=ws>🔊</button><div style="flex:1"><b class=fr style="font-size:22px">${esc(clean)}</b><div style="font-size:18px">${esc(g||"(كلمة صغيرة: شوف الترجمة ديال الجملة)")}</div></div><button class=x id=wc>✕</button></div></div>`;
+  $("#ws").onclick=()=>speak(clean);$("#wc").onclick=()=>$("#wp").innerHTML=""});
+ const ans={};app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{const qi=+b.dataset.q,oi=+b.dataset.o,ok=oi===st.q[qi][2];if(ans[qi]!==undefined)return;ans[qi]=ok;
+  app.querySelectorAll(`[data-q="${qi}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.o===st.q[qi][2])x.classList.add("good")});if(!ok)b.classList.add("wrong");
+  if(Object.keys(ans).length===st.q.length){const n=Object.values(ans).filter(Boolean).length;S.stories=S.stories||{};const first=!S.stories[i];S.stories[i]=Math.max(S.stories[i]||0,n);gain(first?20:5);addTime((Date.now()-t0)/1000);save();
+   const d=document.createElement("div");d.className="card";d.style.textAlign="center";d.innerHTML=`<b style="font-size:20px">${n}/${st.q.length} ✅</b><p class=muted>+${first?20:5} ${t("xp")}</p><button class=btn id=nx2>📖 القصص</button>`;app.appendChild(d);$("#nx2").onclick=storiesPage;checkBadges()}})};
+ render();scrollTo(0,0)}
+
+/* ================= dialogues ================= */
+function dlgPage(){VIEW="x";setLv(S.tab||1);
+ app.innerHTML=hdr("💬 الحوارات")+`<p class=muted>سمع الحوار، ومن بعد دير الدور ديالك: نتا هو «Vous» وخاصك تختار الجملة المناسبة.</p>`+DLG.map((s,i)=>`<button class="unit ${S.dlg&&S.dlg[i]?"isdone":""}" data-s=${i}><span class=ui>${s.ic}</span><span class=t><b class=fr>${esc(s.t)}</b><span>${esc(s.ar)} ${lvTag(s.lv)}</span></span>${S.dlg&&S.dlg[i]?`<span class="stamp fr">✓</span>`:""}</button>`).join("");
+ $("#bk").onclick=home;app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>dialog(+b.dataset.s,false));scrollTo(0,0)}
+const bub=(d,x,hide)=>`<div style="display:flex;justify-content:${x[0]==="a"?"flex-end":"flex-start"};margin:8px 0"><div style="max-width:84%;background:${x[0]==="a"?"var(--card)":"var(--blue)"};color:${x[0]==="a"?"var(--ink)":"#fff"};border-radius:18px;padding:10px 14px;box-shadow:0 3px 10px #0001"><small style="opacity:.75" class=fr>${esc(x[0]==="a"?d.a:d.b)}</small><div class=fr style="font-size:18px;font-weight:700">${hide?"…":esc(x[1])}</div>${hide?"":`<div style="font-size:14px;opacity:.8">${esc(x[2])}</div>`}</div></div>`;
+function dialog(i,role){VIEW="x";const d=DLG[i],t0=Date.now();setLv(d.lv);
+ if(!role){app.innerHTML=hdr(d.ic+" <span class=fr>"+esc(d.t)+"</span>",1)+`<div class=row2 style="margin-top:0"><button class=btn id=pa>▶ سمع الحوار</button><button class="btn red" id=ro>🎭 دير الدور ديالك</button></div><div id=bb>${d.l.map(x=>bub(d,x)).join("")}</div>`;
+  $("#bk").onclick=dlgPage;$("#ro").onclick=()=>dialog(i,true);
+  $("#pa").onclick=async()=>{const me=++PLAY;for(const x of d.l){if(me!==PLAY||VIEW!=="x")break;await speakP(x[1])}};return}
+ let k=0,ok=0,tot=0;const others=DLG.flatMap(o=>o.l.filter(x=>x[0]==="b").map(x=>x[1]));
+ const nextLine=async()=>{app.innerHTML=hdr("🎭 <span class=fr>"+esc(d.t)+"</span>",1)+`<div id=bb>${d.l.slice(0,k).map(x=>bub(d,x)).join("")}</div><div id=ch></div>`;$("#bk").onclick=()=>{PLAY++;dialog(i,false)};
+  scrollTo(0,document.body.scrollHeight);
+  if(k>=d.l.length){const first=!(S.dlg&&S.dlg[i]);S.dlg=S.dlg||{};S.dlg[i]=1;gain(first?20:5);addTime((Date.now()-t0)/1000);save();$("#ch").innerHTML=`<div class=card style="text-align:center"><b style="font-size:20px">🎉 ${ok}/${tot}</b><p class=muted>+${first?20:5} ${t("xp")}</p><button class=btn id=dn>💬 الحوارات</button></div>`;$("#dn").onclick=dlgPage;checkBadges();return}
+  const x=d.l[k];
+  if(x[0]==="a"){$("#bb").insertAdjacentHTML("beforeend",bub(d,x));scrollTo(0,document.body.scrollHeight);const me=++PLAY;await speakP(x[1]);if(me!==PLAY||VIEW!=="x")return;k++;nextLine();return}
+  const opts=shuf([x[1]].concat(shuf(others.filter(o=>o!==x[1])).slice(0,2)));tot++;
+  $("#ch").innerHTML=`<div class=lbl>شنو غادي تقول؟ <span class=muted>(${esc(x[2])})</span></div><div class=ch>${opts.map((o,j)=>`<button class="c fr" data-j=${j}>${esc(o)}</button>`).join("")}</div>`;scrollTo(0,document.body.scrollHeight);
+  app.querySelectorAll("[data-j]").forEach(b=>b.onclick=async()=>{const good=opts[+b.dataset.j]===x[1];if(good)ok++;app.querySelectorAll("[data-j]").forEach(y=>{y.disabled=true;if(opts[+y.dataset.j]===x[1])y.classList.add("good")});if(!good)b.classList.add("wrong");
+   const me=++PLAY;await speakP(x[1]);if(me!==PLAY||VIEW!=="x")return;setTimeout(()=>{k++;nextLine()},400)})};
+ nextLine()}
+
+/* ================= writing ================= */
+function writePage(){VIEW="x";setLv(S.tab||1);
+ app.innerHTML=hdr("✍️ تحدي الكتابة")+`<p class=muted>ختار موضوع، كتب 3 حتى 6 جمل بالفرنسية، ومن بعد قارن مع النموذج.</p>`+WR.map((w,i)=>`<button class="unit ${S.writes&&S.writes[i]?"isdone":""}" data-s=${i}><span class=ui>✍️</span><span class=t><b class=fr>${esc(w.t)}</b><span>${esc(w.ar)} ${lvTag(w.lv)}</span></span>${S.writes&&S.writes[i]?`<span class="stamp fr">✓</span>`:""}</button>`).join("");
+ $("#bk").onclick=home;app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>writeOne(+b.dataset.s));scrollTo(0,0)}
+function writeOne(i){VIEW="x";const w=WR[i],t0=Date.now(),prev=S.writes&&S.writes[i]&&S.writes[i].txt||"";setLv(w.lv);
+ app.innerHTML=hdr("✍️ <span class=fr>"+esc(w.t)+"</span>",1)+`<div class="card note"><b class=fr style="font-size:20px">${esc(w.t)}</b><p>${esc(w.ar)}</p><p class=muted>💡 استعمل: ${w.h.map(h=>`<span class="tag fr">${esc(h)}</span>`).join(" ")}</p></div>
+ <textarea id=wt dir=ltr lang=fr spellcheck=false style="min-height:180px;font:18px/1.6 Nunito,sans-serif" placeholder="Écris ici…">${esc(prev)}</textarea>
+ <p class=muted id=wc>0 كلمة</p><button class=btn id=ws>✅ ساليت، ورّيني النموذج</button><div id=wr></div>`;
+ $("#bk").onclick=writePage;const ta=$("#wt"),cnt=()=>ta.value.trim().split(/\s+/).filter(Boolean).length;ta.oninput=()=>$("#wc").textContent=cnt()+" كلمة";ta.oninput();
+ $("#ws").onclick=()=>{const n=cnt();if(n<8){flash("كتب شوية كثر (8 كلمات على الأقل) 💪");return}const low=" "+ta.value.toLowerCase().replace(/’/g,"'")+" ",found=CONN.filter(c=>low.includes(c)),sents=ta.value.split(/[.!?]+/).filter(s=>s.trim()).length;
+  const first=!(S.writes&&S.writes[i]);S.writes=S.writes||{};S.writes[i]={txt:ta.value.slice(0,2000),d:today()};gain(first?25:5);addTime((Date.now()-t0)/1000);save();
+  $("#wr").innerHTML=`<div class=card><b>📊 النص ديالك</b><p>📝 ${n} كلمة · ${sents} جملة</p><p>🔗 أدوات الربط: ${found.length?found.map(f=>`<span class="tag fr">${esc(f)}</span>`).join(" "):"ما استعملتي حتى وحدة. زيد <span class=fr>d'abord, ensuite, mais, donc…</span>"}</p>
+  <p class=muted>${n<30?"🟠 حاول توصل لـ 30 كلمة فالمرة الجاية.":"✅ طول مزيان!"} ${sents<3?"زيد جمل أخرى.":""}</p></div>
+  <div class="card note"><b>📘 النموذج</b><p class=fr style="font-size:18px;line-height:1.9">${esc(w.m)}</p><button class="btn ghost" id=ms>🔊 سمع النموذج</button></div>
+  <p class=muted>🔍 قارن الجمل ديالك مع النموذج: واش درتي نفس الأزمنة؟ واش الأفعال متصرفين مزيان؟ واش الأكسونات فبلاصتهم؟</p>`;
+  $("#ms").onclick=()=>speak(w.m);checkBadges();setTimeout(()=>$("#wr").scrollIntoView({behavior:"smooth"}),50)}}
+
+/* ================= placement ================= */
+function placeTest(){VIEW="x";setLv(S.tab||1);const bands=[[0,7],[8,15],[16,23],[24,29]],Q=[];
+ bands.forEach(([a,b],bi)=>{const ids=[];for(let u=a;u<=b&&u<U.length;u++)U[u].q.forEach((_,qi)=>ids.push([u,qi]));shuf(ids).slice(0,5).forEach(x=>Q.push([bi,...x]))});
+ let k=0;const sc=[0,0,0,0];
+ const show=()=>{if(k>=Q.length)return done();const[bi,u,qi]=Q[k],q=U[u].q[qi],opts=shuf(q[1].map((o,oi)=>[o,oi]));
+  app.innerHTML=hdr("🎯 امتحان المستوى")+`<div class="bar prog" style="margin-bottom:14px"><i style="width:${k/Q.length*100}%"></i></div><div class=lbl>${k+1} / ${Q.length}</div><div class="card note"><div class="mid fr">${esc(q[0]).replace("___",'<span style="color:var(--blue)">_____</span>')}</div></div><div class=ch>${opts.map(([o,oi])=>`<button class="c fr" data-o=${oi}>${esc(o)}</button>`).join("")}</div><p class=muted style="text-align:center">ما تخمنش بزاف، إلا ما عرفتيش ختار أي جواب وكمل.</p>`;
+  $("#bk").onclick=home;app.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{if(+b.dataset.o===q[2])sc[bi]++;k++;show()})};
+ const done=()=>{const p=sc.map(x=>x/5);let lv="A1",tab=1;if(p[0]>=.6)lv="A2";if(p[0]>=.6&&p[1]>=.6){lv="B1";tab=2}if(p[0]>=.6&&p[1]>=.6&&p[2]>=.6){lv="B2";tab=3}if(lv==="B2"&&p[3]>=.8)lv="B2+";
+  S.place={lv,d:today(),sc};S.tab=tab;gain(15);save();
+  app.innerHTML=hdr("🎯 النتيجة")+`<div class=done><div class=seal>${lv}</div><h2>المستوى ديالك: <span class=fr>${lv}</span></h2></div>
+  <div class=card>${["A1–A2 (1)","A1–A2 (2)","B1","B2"].map((n,i)=>`<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><b class=fr style="width:90px">${n}</b><div class=bar><i style="width:${p[i]*100}%"></i></div><span class=fr>${sc[i]}/5</span></div>`).join("")}</div>
+  <p class=muted style="text-align:center">${tab===1?"بدا من المستوى 1، والدروس اللي كتعرف دوز فيهم بزربة بـ «تمارين فقط».":tab===2?"المستوى 1 ساهل عليك. بدا من المستوى 2 (B1).":"مستوى مزيان! كمل مع المستوى 3 (B2)."}</p><button class=btn id=h>${t("home")}</button>`;$("#h").onclick=home;$("#bk").onclick=home;checkBadges()};
+ show()}
+
+/* ================= badges & stats ================= */
+function badgesPage(){VIEW="x";const x=statsObj(),have=new Set(S.badges||[]);
+ app.innerHTML=hdr("🏆 الميداليات")+`<p class=muted>${have.size} / ${BADGES.length}</p><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px">${BADGES.map(b=>{const g=have.has(b[0])||b[3](x);return`<div class=card style="margin:0;text-align:center;padding:14px 8px;${g?"":"opacity:.4;filter:grayscale(1)"}"><div style="font-size:36px">${b[1]}</div><b style="font-size:13px">${b[2]}</b>${g?"":`<div class=muted style="font-size:11px">🔒</div>`}</div>`}).join("")}</div>`;
+ $("#bk").onclick=home;scrollTo(0,0)}
+function statsPage(){VIEW="x";const x=statsObj(),d=today(),days=[...Array(7)].map((_,i)=>addD(d,i-6)),mins=days.map(k=>Math.round(((S.time||{})[k]||0)/60)),mx=Math.max(10,...mins),tot=mins.reduce((a,b)=>a+b,0);
+ const eu={};Object.keys(S.errs).forEach(id=>{const u=+id.split("-")[0];eu[u]=(eu[u]||0)+S.errs[id]});const top=Object.entries(eu).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const dn=["الحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+ app.innerHTML=hdr("📊 الإحصائيات")+`<div class=stats style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))"><div class=st><b>🧠 ${x.w}</b><span>كلمة حفظتيها</span></div><div class=st><b>📗 ${x.u}/${U.length}</b><span>درس ساليتيه</span></div><div class=st><b>⏱️ ${tot}</b><span>دقيقة هاد السيمانة</span></div><div class=st><b>🔥 ${x.best}</b><span>أحسن سلسلة</span></div></div>
+ <div class=card><b>⏱️ الوقت ديال التعلم (آخر 7 أيام)</b>${days.map((k,i)=>`<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><span style="width:64px;font-size:13px">${dn[new Date(k+"T12:00:00").getDay()]}</span><div class=bar><i style="width:${mins[i]/mx*100}%"></i></div><span class=fr style="width:44px;text-align:end">${mins[i]}′</span></div>`).join("")}</div>
+ <div class=card><b>🔴 الدروس اللي كتغلط فيهم كثر</b>${top.length?top.map(([u,n])=>`<div class=li><span class=ui style="width:40px;height:40px;font-size:20px">${U[u].ic}</span><div class=w><b class=fr>${esc(U[u].fr)}</b><span>${n} غلطة · ${esc(U[u].g.t)}</span></div><button class=mini data-u=${u}>▶</button></div>`).join(""):`<p class=muted>${t("noErr")}</p>`}</div>
+ <div class=card><b>🎯 امتحان المستوى</b><p>${S.place?`آخر نتيجة: <b class=fr>${S.place.lv}</b> (${S.place.d})`:"باقي ما دوزتيهش."}</p><button class="btn ghost" id=pt>🎯 دوز الامتحان</button></div>`;
+ $("#bk").onclick=home;$("#pt").onclick=placeTest;app.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>unitPage(+b.dataset.u));scrollTo(0,0)}
+
+const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const updFs=()=>{$("#fs").textContent=isFs()?"✕":"⛶"};
+document.addEventListener("fullscreenchange",updFs);document.addEventListener("webkitfullscreenchange",updFs);
+$("#fs").onclick=()=>{try{if(isFs()){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else{const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;if(!f)throw 0;const r=f.call(el);if(r&&r.catch)r.catch(()=>flash("ملء الشاشة ما خدامش هنا. حل البرنامج فالمتصفح (Chrome) وعاود جرب."))}}catch(e){flash("ملء الشاشة ما خدامش هنا. حل البرنامج فالمتصفح (Chrome) وعاود جرب.")}};
+const applyZoom=()=>{app.style.zoom=S.zoom||1};
+$("#zin").onclick=()=>{S.zoom=Math.min(1.6,Math.round(((S.zoom||1)+.1)*10)/10);saveLocal();applyZoom()};
+$("#zout").onclick=()=>{S.zoom=Math.max(.8,Math.round(((S.zoom||1)-.1)*10)/10);saveLocal();applyZoom()};
+$("#sup").onclick=()=>window.scrollBy({top:-innerHeight*.7,behavior:"smooth"});
+$("#sdn").onclick=()=>window.scrollBy({top:innerHeight*.7,behavior:"smooth"});
+$("#tbh").onclick=()=>{$("#tb").classList.toggle("hide");S.tbh=$("#tb").classList.contains("hide");saveLocal()};
+if(S.tbh)$("#tb").classList.add("hide");
+applyZoom();
+home();
+initSync();
+}
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
