@@ -1,8 +1,26 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.ojygfdr_eng.twa",
-        "sha256_cert_fingerprints": ["00:1A:21:7B:98:77:78:00:27:7A:0B:65:A2:5F:EB:D4:71:3B:CC:AD:8A:28:FF:8C:25:D3:4D:95:77:1D:72:AC"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.ojygfdr_eng.twa",
+      "sha256_cert_fingerprints": [
+        "00:1A:21:7B:98:77:78:00:27:7A:0B:65:A2:5F:EB:D4:71:3B:CC:AD:8A:28:FF:8C:25:D3:4D:95:77:1D:72:AC"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.ojygfdr_eng.kanza",
+      "sha256_cert_fingerprints": [
+        "C0:B8:25:DC:1F:9C:95:3F:8B:9F:01:8C:77:FA:C1:24:13:C9:F4:C1:8F:36:CC:6B:CB:F3:00:E5:75:6B:48:9E"
+      ]
+    }
+  }
+]
