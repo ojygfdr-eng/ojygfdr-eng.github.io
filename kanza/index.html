@@ -2,490 +2,472 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>الكانزة</title>
 <meta name="theme-color" content="#07100a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--gold:#ffc93c;--gold2:#ff8a00;--lime:#7dff6b;--bg:#07100a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
+:root{--gold:#ffc93c;--gold2:#ff8a00;--lime:#7dff6b;--red:#ff6b6b;--bg:#07100a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.1)}
 html,body{min-height:100%;background:var(--bg)}
-body{font-family:'Cairo',sans-serif;color:#fff;overflow-x:hidden;user-select:none;position:relative}
-/* خلفية متحركة */
-.bg{position:fixed;inset:0;overflow:hidden;z-index:0}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 14s ease-in-out infinite}
-.b1{width:380px;height:380px;background:#1f8f3a;top:-120px;right:-120px}
-.b2{width:320px;height:320px;background:#ff8a00;bottom:-100px;left:-120px;animation-delay:-5s;opacity:.35}
-.b3{width:260px;height:260px;background:#0e5c4a;top:40%;left:30%;animation-delay:-9s}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,60px) scale(1.15)}}
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
-.coin{position:fixed;z-index:1;font-size:22px;opacity:0;animation:rise linear infinite;pointer-events:none}
-@keyframes rise{0%{transform:translateY(110vh) rotate(0);opacity:0}10%{opacity:.28}90%{opacity:.28}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
-
-main{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px;padding:46px 18px 30px;max-width:420px;margin:0 auto}
-.top{width:100%;display:flex;justify-content:space-between;align-items:center}
-.hello{font-size:15px;font-weight:600;opacity:.9}
-.hello b{color:var(--gold)}
-.date{font-size:12px;opacity:.6}
-.gear{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:14px;width:40px;height:40px;font-size:18px;backdrop-filter:blur(10px)}
-
-.badge{font-size:12px;font-weight:800;letter-spacing:1px;padding:6px 14px;border-radius:30px;background:linear-gradient(90deg,rgba(125,255,107,.18),rgba(255,201,60,.18));border:1px solid rgba(255,201,60,.35);color:var(--gold)}
-
-.ring{position:relative;width:270px;height:270px;margin-top:4px}
-.ring svg{position:absolute;inset:0;transform:rotate(-90deg);filter:drop-shadow(0 0 18px rgba(255,170,0,.55))}
-.ring .glow{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.22),transparent 70%);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.05);opacity:1}}
-.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.big{font-family:'Reem Kufi',sans-serif;font-size:104px;line-height:.95;
-background:linear-gradient(180deg,#fff6c7 0%,var(--gold) 45%,var(--gold2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-filter:drop-shadow(0 4px 20px rgba(255,140,0,.5))}
-.small{font-size:16px;font-weight:800;margin-top:2px}
-.sub{font-size:12px;opacity:.65}
-
-.cash{width:100%;border-radius:24px;padding:18px;position:relative;overflow:hidden;
-background:linear-gradient(135deg,rgba(255,201,60,.16),rgba(255,138,0,.06));border:1px solid rgba(255,201,60,.35);backdrop-filter:blur(12px)}
-.cash::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:shine 4s infinite}
-@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
-.cash .row{display:flex;justify-content:space-between;align-items:flex-end}
-.cash .lbl{font-size:13px;opacity:.8}
-.cash .amt{font-family:'Reem Kufi',sans-serif;font-size:40px;color:var(--gold);line-height:1}
-.cash .amt small{font-family:'Cairo';font-size:15px;opacity:.8}
-.cash .when{font-size:13px;font-weight:700;text-align:left}
-.cash .when span{display:block;font-size:11px;opacity:.6;font-weight:400}
-.bar{margin-top:14px;height:12px;border-radius:12px;background:rgba(0,0,0,.35);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,var(--lime),var(--gold),var(--gold2));box-shadow:0 0 14px rgba(255,201,60,.7);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.bar-l{display:flex;justify-content:space-between;font-size:11px;opacity:.7;margin-top:6px}
-
-.quote{width:100%;text-align:center;font-size:17px;font-weight:800;line-height:1.6;padding:6px 10px}
-.quote em{font-style:normal;color:var(--lime)}
-
-.stats{display:flex;gap:10px;width:100%}
-.stat{flex:1;border-radius:18px;padding:12px 6px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(10px)}
-.stat .n{font-family:'Reem Kufi',sans-serif;font-size:28px}
-.stat .l{font-size:11px;opacity:.7}
-.stat.g .n{color:var(--lime)} .stat.r .n{color:#ff6b6b} .stat.y .n{color:var(--gold)}
-
-.days{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;width:100%}
-.d{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;font-weight:800;line-height:1.1;
-background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.45);cursor:pointer;transition:transform .15s}
-.d:active{transform:scale(.88)}
-.d.done{background:linear-gradient(135deg,#2bbf4b,#1a7f35);color:#fff;border-color:transparent;box-shadow:0 0 10px rgba(43,191,75,.4)}
-.d.off{background:rgba(255,80,80,.25);border-color:rgba(255,80,80,.5);color:#ffb3b3;text-decoration:line-through}
-.d.rest{opacity:.3}
-.d b{font-size:14px;font-weight:900}.d small{font-size:10px;font-weight:700;opacity:.8;white-space:nowrap;letter-spacing:-.2px}
-.d.off small{text-decoration:none}
-.d.today{border:2px solid var(--gold);color:#fff;box-shadow:0 0 16px rgba(255,201,60,.8);animation:pulse 2s infinite}
-.hint{font-size:11px;opacity:.5;text-align:center}
-
-.panel{display:none;position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
-.panel.show{display:flex}
-.box{background:linear-gradient(160deg,#13281a,#0b160e);border:1px solid rgba(255,201,60,.3);border-radius:24px;padding:22px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px}
-.box h3{color:var(--gold)}
-.box label{font-size:14px;opacity:.85}
-.box input,.box select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;font-family:inherit;font-size:16px}
-.box option{color:#000}
-.box button{padding:13px;border-radius:14px;border:none;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1a1000;font-weight:900;font-family:inherit;font-size:16px}
-
-
-.credit{width:100%;border-radius:24px;padding:16px;background:rgba(255,80,80,.07);border:1px solid rgba(255,107,107,.3);backdrop-filter:blur(12px)}
-.credit h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.credit h3 b{font-family:'Reem Kufi',sans-serif;font-size:26px;color:#ff8f8f}
-.srcs{display:flex;gap:8px;margin:12px 0 8px;flex-wrap:wrap}
-.src{flex:1;min-width:90px;border-radius:14px;padding:8px;text-align:center;background:rgba(255,255,255,.06);border:2px solid transparent;cursor:pointer}
-.src.on{border-color:#ff8f8f;background:rgba(255,107,107,.15)}
-.src .e{font-size:20px}.src .t{font-size:12px;opacity:.8}.src .s{font-weight:900;color:#ffb3b3;font-size:14px}
-.quick{display:flex;gap:6px;margin-bottom:8px}
-.quick button{flex:1;padding:9px 0;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;font-family:inherit;font-weight:800;font-size:14px}
-.addrow{display:flex;gap:6px}
-.addrow input{flex:1;min-width:0;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;font-family:inherit;font-size:15px}
-.addrow button{padding:0 16px;border-radius:12px;border:none;background:#ff6b6b;color:#fff;font-weight:900;font-family:inherit;font-size:15px}
-.list{margin-top:10px;max-height:170px;overflow:auto;display:flex;flex-direction:column;gap:5px}
-.it{display:flex;justify-content:space-between;align-items:center;font-size:13px;background:rgba(0,0,0,.25);border-radius:10px;padding:7px 10px}
-.it .x{background:none;border:none;color:#ff8f8f;font-size:16px;padding:0 4px}
-.it .dt{opacity:.55;font-size:11px}
-.net{margin-top:12px;padding:12px;border-radius:16px;text-align:center;background:linear-gradient(90deg,rgba(125,255,107,.12),rgba(255,201,60,.12));border:1px solid rgba(125,255,107,.3)}
-.net .v{font-family:'Reem Kufi',sans-serif;font-size:30px;color:var(--lime)}
-.net .v.neg{color:#ff6b6b}
-.paid{margin-top:10px;width:100%;padding:11px;border-radius:14px;border:1px dashed rgba(255,255,255,.3);background:none;color:#fff;font-family:inherit;font-weight:800}
-.paid.sure{background:#2bbf4b;border-style:solid;border-color:#2bbf4b}
-.empty{font-size:12px;opacity:.5;text-align:center;padding:6px}
-
-main{padding-bottom:110px!important;min-height:100vh}
-.view{display:none;width:100%;flex-direction:column;align-items:center;gap:18px;animation:vin .45s cubic-bezier(.2,.8,.2,1)}
-.view.on{display:flex}
-@keyframes vin{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
-.vt{font-size:24px;font-weight:900;align-self:flex-start;margin-top:6px}
-#v-home{justify-content:center;min-height:calc(100vh - 220px)}
-#v-home .ring{width:300px;height:300px}
-#v-home .quote{font-size:19px;margin-top:10px}
-#v-money .cash{padding:24px}
-#v-money .cash .amt{font-size:52px}
-#v-money .stats{flex-direction:column}
-#v-money .stat{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
-#v-money .stat .l{font-size:15px;opacity:.85}
-#v-money .stat .n{font-size:34px}
-#v-days .days{grid-template-columns:repeat(4,1fr);gap:10px}
-#v-days .d{font-size:18px;border-radius:16px}
-#v-credit .list{max-height:none}
-.nav{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:8;width:calc(100% - 28px);max-width:400px;display:flex;gap:4px;padding:7px;
-border-radius:24px;background:rgba(10,22,13,.75);border:1px solid rgba(255,201,60,.25);backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.nav button{flex:1;border:none;background:none;color:rgba(255,255,255,.55);font-family:inherit;font-size:11px;font-weight:800;padding:7px 0;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .25s}
-.nav button i{font-style:normal;font-size:20px;transition:transform .25s}
-.nav button.on{background:linear-gradient(135deg,rgba(255,201,60,.25),rgba(255,138,0,.15));color:var(--gold)}
-.nav button.on i{transform:translateY(-2px) scale(1.15)}
-
-.cta{width:100%;padding:22px;border:none;border-radius:26px;font-family:inherit;font-size:22px;font-weight:900;color:#1a1000;
-background:linear-gradient(135deg,#7dff6b,#ffc93c 55%,#ff8a00);box-shadow:0 10px 40px rgba(255,170,0,.45),inset 0 -4px 0 rgba(0,0,0,.15);animation:beat 1.6s ease-in-out infinite;position:relative;overflow:hidden}
-.cta small{display:block;font-size:13px;font-weight:700;opacity:.75}
-.cta.done{animation:none;background:rgba(43,191,75,.2);color:var(--lime);box-shadow:none;border:2px solid rgba(125,255,107,.5)}
-@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
-.streak{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border-radius:24px;background:linear-gradient(135deg,rgba(255,90,0,.25),rgba(255,201,60,.1));border:1px solid rgba(255,140,0,.45)}
-.flame{font-size:52px;filter:drop-shadow(0 0 16px rgba(255,120,0,.9));animation:flick 1.2s ease-in-out infinite alternate}
-.flame.cold{filter:grayscale(1);opacity:.4;animation:none}
-@keyframes flick{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.12) rotate(4deg)}}
-.streak .n{font-family:'Reem Kufi',sans-serif;font-size:42px;color:#ffb347;line-height:1}
-.streak .l{font-size:13px;opacity:.85}.streak .rec{font-size:11px;opacity:.6}
-.lvl{width:100%;padding:16px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
-.lvl .h{display:flex;justify-content:space-between;align-items:center}
-.lvl .name{font-size:20px;font-weight:900}.lvl .xp{font-size:12px;opacity:.7}
-.lvl .bar{margin-top:10px}
-.lvl .bar i{background:linear-gradient(90deg,#8a5cff,#ff5ce1,#ffc93c);box-shadow:0 0 14px rgba(255,92,225,.6)}
-.dream{width:100%;padding:16px;border-radius:22px;background:linear-gradient(135deg,rgba(92,180,255,.15),rgba(138,92,255,.12));border:1px solid rgba(120,160,255,.4)}
-.dream .t{font-size:13px;opacity:.75}.dream .g{font-size:20px;font-weight:900;margin:2px 0 4px}
-.dream .bar i{background:linear-gradient(90deg,#5cb4ff,#8a5cff);box-shadow:0 0 14px rgba(92,180,255,.7)}
-.dream .p{display:flex;justify-content:space-between;font-size:12px;opacity:.8;margin-top:6px}
-.dream button{margin-top:10px;width:100%;padding:9px;border-radius:12px;border:1px dashed rgba(255,255,255,.3);background:none;color:#fff;font-family:inherit;font-size:13px}
-.loss{width:100%;padding:14px;border-radius:20px;text-align:center;background:rgba(255,60,60,.1);border:1px solid rgba(255,80,80,.35);font-size:14px}
-.loss b{color:#ff6b6b;font-size:20px}
-.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
-.bdg{border-radius:18px;padding:12px 4px;text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);filter:grayscale(1);opacity:.4}
-.bdg.got{filter:none;opacity:1;background:linear-gradient(160deg,rgba(255,201,60,.2),rgba(255,138,0,.05));border-color:rgba(255,201,60,.5);box-shadow:0 0 16px rgba(255,201,60,.25)}
-.bdg .e{font-size:30px}.bdg .t{font-size:11px;font-weight:800;margin-top:2px}
-.pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:20;text-align:center;pointer-events:none;animation:popin 2.2s ease forwards}
-.pop .a{font-family:'Reem Kufi',sans-serif;font-size:64px;color:var(--gold);text-shadow:0 0 30px rgba(255,170,0,.9)}
-.pop .b{font-size:20px;font-weight:900}
-@keyframes popin{0%{opacity:0;transform:translate(-50%,-30%) scale(.5)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%)}}
-.sec-t{align-self:flex-start;font-size:15px;font-weight:800;opacity:.85;margin-top:4px}
-.confetti{position:fixed;top:-20px;z-index:5;width:9px;height:14px;animation:fall linear forwards;pointer-events:none}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+body{font-family:Cairo,system-ui,sans-serif;color:#fff;overflow-x:hidden;padding-bottom:110px}
+html[dir=ltr] body{font-family:Nunito,Cairo,system-ui,sans-serif}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#1d4a22 0%,#0c2410 45%,#07100a 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:float 14s ease-in-out infinite}
+.b1{width:260px;height:260px;background:#2bbf4b;top:-60px;left:-80px}.b2{width:220px;height:220px;background:#ff8a00;bottom:10%;right:-90px;animation-delay:-5s}
+@keyframes float{50%{transform:translate(30px,50px) scale(1.12)}}
+main{max-width:460px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hello{font-size:15px;font-weight:700}.hello b{color:var(--gold)}.date{font-size:12px;opacity:.65}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:20px;cursor:pointer;flex:none}
+.jobsel{margin-top:10px;display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.jobsel button{flex:none;border:1px solid var(--line);background:var(--card);color:#fff;border-radius:99px;padding:6px 14px;font:700 13px inherit;font-family:inherit;cursor:pointer}
+.jobsel button.on{background:var(--gold);color:#1a1200;border-color:transparent}
+.view{display:none;flex-direction:column;gap:14px;padding-top:14px;animation:vin .35s ease}.view.on{display:flex}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.vt{font-size:22px;font-weight:900}
+.badge{align-self:center;background:rgba(255,201,60,.12);border:1px solid rgba(255,201,60,.4);color:var(--gold);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:800}
+.ring{position:relative;width:260px;height:260px;align-self:center;margin-top:6px}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.big{font:900 84px/1 Nunito,sans-serif;background:linear-gradient(180deg,#fff3c4,var(--gold) 40%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.small{font-size:18px;font-weight:800;margin-top:4px}.sub{font-size:12px;opacity:.7}
+.alert{border-radius:16px;padding:12px 14px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center}
+.alert.gold{background:rgba(255,201,60,.14);border:1px solid rgba(255,201,60,.45)}.alert.green{background:rgba(43,191,75,.15);border:1px solid rgba(43,191,75,.45)}
+.quote{text-align:center;font-size:14px;opacity:.8;font-weight:600;padding:0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.cash .lbl{font-size:13px;opacity:.75}.cash .amt{font:900 40px Nunito,sans-serif;color:var(--gold)}.cash .amt small{font:700 14px Cairo}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--gold),var(--gold2));border-radius:9px;transition:width 1s}
+.bar-l{display:flex;justify-content:space-between;font-size:11px;opacity:.65;margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center}
+.stat .n{font:900 24px Nunito,sans-serif}.stat .l{font-size:11px;opacity:.7}
+.g{color:var(--lime)}.r{color:var(--red)}.y{color:var(--gold)}
+.lines div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}.lines div:last-child{border:0}
+.lines b{font-family:Nunito,sans-serif}.lines .tot{font-size:17px;font-weight:900;color:var(--gold)}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.d{aspect-ratio:1;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid var(--line);color:rgba(255,255,255,.5);cursor:pointer;position:relative;font-family:inherit}
+.d b{font:900 16px Nunito,sans-serif}.d small{font-size:10px;font-weight:700;opacity:.85;white-space:nowrap}
+.d.w{background:linear-gradient(135deg,#2bbf4b,#1a7f35);color:#fff;border-color:transparent}
+.d.h{background:linear-gradient(135deg,#2bbf4b 50%,rgba(255,255,255,.08) 50%);color:#fff}
+.d.a{background:rgba(255,80,80,.22);border-color:rgba(255,80,80,.55);color:#ffb3b3}
+.d.r,.d.n{opacity:.35}.d.today{outline:2px solid var(--gold);outline-offset:1px;box-shadow:0 0 14px rgba(255,201,60,.7)}
+.d .ot{position:absolute;top:2px;inset-inline-end:4px;font-size:9px;color:var(--gold);font-weight:900}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;opacity:.75;justify-content:center}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:middle}
+.cta{border:0;border-radius:22px;padding:20px;font:900 22px inherit;font-family:inherit;color:#1a1200;background:linear-gradient(135deg,var(--lime),var(--gold));box-shadow:0 8px 30px rgba(125,255,107,.35);cursor:pointer}
+.cta.done{background:rgba(255,255,255,.08);color:#fff;box-shadow:none}
+.streak{display:flex;align-items:center;gap:14px}.flame{font-size:50px;animation:flick .8s ease-in-out infinite alternate}.flame.cold{filter:grayscale(1);opacity:.4;animation:none}
+@keyframes flick{to{transform:scale(1.12) rotate(4deg)}}
+.streak .n{font:900 36px Nunito,sans-serif;color:var(--gold)}
+.bdgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bdg{border-radius:16px;padding:10px 4px;text-align:center;background:var(--card);border:1px solid var(--line);filter:grayscale(1);opacity:.4;font-size:11px;font-weight:700}.bdg.on{filter:none;opacity:1;border-color:rgba(255,201,60,.5)}.bdg i{display:block;font-style:normal;font-size:30px}
+.it{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.it:last-child{border:0}
+.it .dt{font-size:11px;opacity:.6}
+.x{border:0;background:rgba(255,80,80,.2);color:#ffb3b3;border-radius:8px;width:28px;height:28px;cursor:pointer;margin-inline-start:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--line);background:var(--card);color:#fff;border-radius:99px;padding:6px 12px;font:700 13px inherit;font-family:inherit;cursor:pointer}
+input,select{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:700 16px inherit;font-family:inherit;min-height:48px}
+select option{color:#000}
+.addrow{display:grid;grid-template-columns:90px 1fr auto;gap:6px;margin-top:10px}
+.btn{border:0;border-radius:14px;padding:12px 16px;font:800 15px inherit;font-family:inherit;cursor:pointer;background:var(--gold);color:#1a1200;min-height:48px}
+.btn.ghost{background:var(--card);color:#fff;border:1px solid var(--line)}.btn.green{background:linear-gradient(135deg,var(--lime),#2bbf4b);color:#062}.btn.red{background:rgba(255,80,80,.25);color:#ffd0d0}
+.btn.w{width:100%}
+.hist .it b{font-family:Nunito,sans-serif;color:var(--gold)}
+.nav{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:8;width:calc(100% - 24px);max-width:430px;display:flex;gap:3px;padding:6px;background:rgba(10,24,12,.85);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px}
+.nav button{flex:1;border:0;background:none;color:rgba(255,255,255,.6);font:700 11px inherit;font-family:inherit;padding:7px 2px;border-radius:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button i{font-style:normal;font-size:20px}.nav button.on{background:rgba(255,201,60,.16);color:var(--gold)}
+.panel{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}.panel.on{display:flex}
+.box{background:#0f2213;border:1px solid var(--line);border-radius:24px 24px 0 0;width:100%;max-width:460px;max-height:90vh;overflow:auto;padding:20px 16px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(100%)}}
+.box h3{font-size:20px;margin-bottom:10px}.box h4{font-size:15px;margin:18px 0 8px;color:var(--gold)}
+.box label{display:block;font-size:13px;opacity:.8;margin:10px 0 5px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 auto;border:1px solid var(--line);background:var(--card);color:#fff;border-radius:12px;padding:10px 8px;font:700 14px inherit;font-family:inherit;cursor:pointer;min-height:44px}.seg button.on{background:var(--gold);color:#1a1200;border-color:transparent}
+.wd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wd button{padding:10px 0;font-size:12px}
+.muted{font-size:12px;opacity:.65}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1200;padding:10px 18px;border-radius:14px;font-weight:800;z-index:40;max-width:90vw;text-align:center;animation:vin .3s}
+.ob{position:fixed;inset:0;z-index:30;background:radial-gradient(120% 70% at 50% 0%,#1d4a22,#07100a);display:flex;align-items:center;justify-content:center;padding:20px}
+.ob .in{width:100%;max-width:420px;display:flex;flex-direction:column;gap:14px}
+.ob h2{font-size:26px;font-weight:900}.ob .logo{font-size:60px;text-align:center}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}.dots i.on{background:var(--gold);width:22px;border-radius:5px}
+.acct{display:flex;align-items:center;gap:10px}.acct img{width:40px;height:40px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
-<div class="grain"></div>
-<div id="coins"></div>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div></div>
 <main>
-  <div class="top">
-    <div><div class="hello" id="hello"></div><div class="date" id="date"></div></div>
-    <button class="gear" id="gear">⚙</button>
-  </div>
+  <div class="top"><div><div class="hello" id="hello"></div><div class="date" id="date"></div></div><button class="ib" id="gear" aria-label="settings">⚙</button></div>
+  <div class="jobsel" id="jobsel"></div>
+
   <section class="view on" id="v-home">
-  <div class="badge" id="title"></div>
-  <div class="ring">
-    <div class="glow"></div>
-    <svg width="270" height="270" viewBox="0 0 270 270">
-      <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dff6b"/><stop offset=".5" stop-color="#ffc93c"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
-      <circle cx="135" cy="135" r="115" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16"/>
-      <circle cx="135" cy="135" r="115" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="2" stroke-dasharray="2 10" transform="scale(.86) translate(22 22)"/>
-      <circle id="arc" cx="135" cy="135" r="115" fill="none" stroke="url(#gr)" stroke-width="16" stroke-linecap="round" stroke-dasharray="722.6" stroke-dashoffset="722.6" style="transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)"/>
-    </svg>
-    <div class="c"><div class="big" id="left"></div><div class="small" id="leftL"></div><div class="sub" id="leftS"></div></div>
-  </div>
-  <div class="quote" id="quote"></div>
+    <div class="badge" id="pTitle"></div>
+    <div class="ring"><svg width="260" height="260" viewBox="0 0 260 260"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dff6b"/><stop offset=".5" stop-color="#ffc93c"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
+      <circle cx="130" cy="130" r="110" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16"/>
+      <circle id="arc" cx="130" cy="130" r="110" fill="none" stroke="url(#gr)" stroke-width="16" stroke-linecap="round" stroke-dasharray="691" stroke-dashoffset="691" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/></svg>
+      <div class="c"><div class="big" id="left"></div><div class="small" id="leftL"></div><div class="sub" id="leftS"></div></div></div>
+    <div id="alerts" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="quote" id="quote"></div>
   </section>
+
   <section class="view" id="v-money">
-    <div class="vt">💰 الفلوس ديالي</div>
-  <div class="cash">
-    <div class="row">
-      <div><div class="lbl">غادي تشد 💰</div><div class="amt"><span id="amt">0</span> <small>درهم</small></div></div>
-      <div class="when" id="when"></div>
-    </div>
-    <div class="bar"><i id="bar"></i></div>
-    <div class="bar-l"><span id="barL"></span><span id="barR"></span></div>
-  </div>
-  <div class="stats">
-    <div class="stat g"><div class="n" id="worked"></div><div class="l">نهار خدمتي</div></div>
-    <div class="stat r"><div class="n" id="absent"></div><div class="l">نهار غبتي</div></div>
-    <div class="stat y"><div class="n" id="money"></div><div class="l">درهم دخلو</div></div>
-  </div>
+    <div class="vt" data-t="moneyT"></div>
+    <div class="card cash"><div class="row"><div><div class="lbl" data-t="willGet"></div><div class="amt"><span id="amt">0</span> <small data-t="dh"></small></div></div><div class="badge" id="when"></div></div>
+      <div class="bar"><i id="bar"></i></div><div class="bar-l"><span id="barL"></span><span id="barR"></span></div></div>
+    <div class="stats"><div class="stat"><div class="n g" id="sW"></div><div class="l" data-t="sWorked"></div></div><div class="stat"><div class="n y" id="sH"></div><div class="l" data-t="sHalf"></div></div><div class="stat"><div class="n r" id="sA"></div><div class="l" data-t="sAbsent"></div></div></div>
+    <div class="card lines" id="calc"></div>
+    <div class="card"><div class="row"><b data-t="advT"></b><span class="muted" data-t="advHint"></span></div>
+      <div class="addrow"><input type="number" id="advAmt" inputmode="numeric" data-ph="amount"><input type="text" id="advNote" data-ph="noteOpt"><button class="btn" id="advAdd">+</button></div>
+      <div id="advList"></div></div>
+    <div class="card hist"><b data-t="histT"></b><div id="hist"></div></div>
   </section>
+
   <section class="view" id="v-days">
-    <div class="vt">📅 أيام الخدمة</div>
-  <div class="badge" id="title2"></div>
-  <div class="days" id="days"></div>
-  <div class="hint">ضغط على شي نهار إلا ما خدمتيش فيه</div>
+    <div class="vt" data-t="daysT"></div>
+    <div class="badge" id="pTitle2"></div>
+    <div class="days" id="days"></div>
+    <div class="legend"><span><i style="background:#2bbf4b"></i><span data-t="lgW"></span></span><span><i style="background:linear-gradient(135deg,#2bbf4b 50%,#555 50%)"></i><span data-t="lgH"></span></span><span><i style="background:#a33"></i><span data-t="lgA"></span></span><span><i style="background:#333"></i><span data-t="lgR"></span></span></div>
+    <div class="muted" style="text-align:center" data-t="daysHint"></div>
   </section>
+
   <section class="view" id="v-win">
-    <div class="vt">🏆 التحدي ديالي</div>
+    <div class="vt" data-t="winT"></div>
     <button class="cta" id="cta"></button>
-    <div class="streak"><div class="flame" id="flame">🔥</div><div><div class="n" id="stk">0</div><div class="l">نهار متتابع ديال الخدمة</div><div class="rec" id="rec"></div></div></div>
-    <div class="lvl"><div class="h"><div class="name" id="lvName"></div><div class="xp" id="lvXp"></div></div><div class="bar"><i id="lvBar"></i></div><div class="bar-l"><span id="lvNext"></span><span></span></div></div>
-    <div class="dream"><div class="t">✨ الحلم ديالي</div><div class="g" id="drName"></div><div class="bar"><i id="drBar"></i></div><div class="p"><span id="drSaved"></span><span id="drLeft"></span></div><button id="drEdit">✏️ بدل الحلم</button></div>
-    <div class="loss" id="loss"></div>
-    <div class="sec-t">🎖 الميداليات</div>
-    <div class="badges" id="badges"></div>
+    <div class="card streak"><div class="flame" id="flame">🔥</div><div><div class="n" id="stk">0</div><div class="muted" data-t="stkL"></div><div class="muted" id="rec"></div></div></div>
+    <div class="card"><div class="row"><b id="lvName"></b><span class="muted" id="lvXp"></span></div><div class="bar"><i id="lvBar"></i></div><div class="bar-l"><span id="lvNext"></span><span></span></div></div>
+    <div class="card"><b data-t="dreamT"></b><div style="font-size:18px;font-weight:800;margin-top:4px" id="drName"></div><div class="bar"><i id="drBar"></i></div><div class="bar-l"><span id="drSaved"></span><span id="drLeft"></span></div></div>
+    <div class="card" id="loss"></div>
+    <b data-t="bdgT"></b><div class="bdgs" id="bdgs"></div>
   </section>
+
   <section class="view" id="v-credit">
-    <div class="vt">📒 الكريدي</div>
-  <div class="credit">
-    <h3><span>المجموع لي عليك</span><b><span id="crTot">0</span> <small style="font-size:13px;font-family:Cairo">درهم</small></b></h3>
-    <div class="srcs" id="srcs"></div>
-    <div class="quick" id="quick"></div>
-    <div class="addrow">
-      <input type="number" id="crAmt" inputmode="numeric" placeholder="المبلغ">
-      <input type="text" id="crNote" placeholder="شنو خديتي؟">
-      <button id="crAdd">+ زيد</button>
-    </div>
-    <div class="list" id="crList"></div>
-    <div class="net"><div style="font-size:12px;opacity:.8">ملي تخلص الكريدي غادي يبقى ليك</div><div class="v" id="net">0</div></div>
-    <button class="paid" id="crPaid">✅ خلصت الكريدي</button>
-  </div>
+    <div class="vt" data-t="crT"></div>
+    <div class="card"><div class="row"><span data-t="crTot"></span><b class="y" style="font:900 30px Nunito,sans-serif"><span id="crTot">0</span></b></div>
+      <div class="chips" id="quick" style="margin-top:10px"></div>
+      <div class="addrow"><input type="number" id="crAmt" inputmode="numeric" data-ph="amount"><input type="text" id="crNote" data-ph="crWhat"><button class="btn" id="crAdd">+</button></div>
+      <div id="crList" style="margin-top:6px"></div></div>
+    <div class="card" style="text-align:center"><div class="muted" data-t="crNet"></div><div style="font:900 34px Nunito,sans-serif" class="g" id="net">0</div></div>
+    <button class="btn green w" id="crPaid" data-t="crPaid"></button>
   </section>
 </main>
-<nav class="nav">
-  <button data-v="home" class="on"><i>⏳</i>الخلصة</button>
-  <button data-v="money"><i>💰</i>الفلوس</button>
-  <button data-v="days"><i>📅</i>الأيام</button>
-  <button data-v="win"><i>🏆</i>التحدي</button>
-  <button data-v="credit"><i>📒</i>الكريدي</button>
+
+<nav class="nav" id="nav">
+  <button data-v="home" class="on"><i>⏳</i><span data-t="nHome"></span></button>
+  <button data-v="money"><i>💰</i><span data-t="nMoney"></span></button>
+  <button data-v="days"><i>📅</i><span data-t="nDays"></span></button>
+  <button data-v="win"><i>🏆</i><span data-t="nWin"></span></button>
+  <button data-v="credit"><i>📒</i><span data-t="nCredit"></span></button>
 </nav>
-<div class="panel" id="panel"><div class="box">
-  <h3>⚙ الإعدادات</h3>
-  <label>شحال كتشد فالنهار؟ (درهم)</label>
-  <input type="number" id="wage" inputmode="numeric" placeholder="100">
-  <label>نهار الراحة</label>
-  <select id="rest">
-    <option value="-1">ما كاينش، كنخدم كل نهار</option>
-    <option value="0">الحد</option><option value="5">الجمعة</option><option value="6">السبت</option>
-  </select>
-  <label>✨ شنو الحلم لي كتجمع ليه؟</label>
-  <input type="text" id="drN" placeholder="مثلا: تيليفون جديد، كتب الكونكور...">
-  <label>شحال ثمنو؟ (درهم)</label>
-  <input type="number" id="drP" inputmode="numeric" placeholder="3000">
-  <label>شحال غادي تخبي من كل نهار خدمة؟</label>
-  <input type="number" id="drS" inputmode="numeric" placeholder="20">
-  <button id="save">حفظ 💪</button>
-</div></div>
+<div class="panel" id="panel"><div class="box" id="pbox"></div></div>
+<input type="file" id="impFile" accept="application/json,.json" hidden>
+
 <script>
+/* ======= Google login (Firebase). Put your Firebase web config here to enable it. ======= */
+const FB_CONFIG = null;
+</script>
+<script>
+{
+/* ---------------- i18n ---------------- */
+const T={
+dz:{dir:"rtl",langName:"الدارجة",hello:["تصبح على خير","صباح الخير","مساء الخير"],hero:"يا البطل",dh:"درهم",
+ days:["الحد","الاثنين","الثلاث","الاربع","الخميس","الجمعة","السبت"],sd:["حد","اثنين","ثلاث","اربع","خميس","جمعة","سبت"],
+ months:["يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"],
+ nHome:"الخلصة",nMoney:"الفلوس",nDays:"الأيام",nWin:"التحدي",nCredit:"الكريدي",
+ period:"الكانزة",daysLeft:"أيام باقين",dayLeft:"نهار باقي",payToday:"اليوم الخلصة! 🎉",payTomorrow:"غدا الخلصة!",untilPay:"للخلصة الجاية",
+ moneyT:"💰 الفلوس ديالي",willGet:"غادي تشد",sWorked:"نهار خدمتي",sHalf:"نص نهار",sAbsent:"نهار غبتي",
+ earned:"دخلو حتى لدابا",expected:"إلا كملتي الكانزة",otL:"ساعات إضافية",advL:"التسبيق",crL:"الكريدي",netL:"غادي يبقى ليك",
+ advT:"💸 التسبيق",advHint:"الفلوس اللي خديتي قبل الخلصة",histT:"📜 الكانزات اللي فاتو",histNone:"باقي ما كاين والو",
+ daysT:"📅 أيام الخدمة",lgW:"خدمت",lgH:"نص نهار",lgA:"غبت",lgR:"راحة",daysHint:"ضغط على أي نهار باش تبدلو",
+ winT:"🏆 التحدي ديالي",ctaDo:"💪 خدمت اليوم!",ctaDone:"✅ تسجل النهار ديال اليوم",stkL:"نهار متتابع ديال الخدمة",rec:"الرقم القياسي",
+ dreamT:"✨ الحلم ديالي",dreamNone:"زيد الحلم ديالك من ⚙",saved:"جمعتي",left:"باقي",bdgT:"🎖 الميداليات",
+ lossT:"😬 شحال ضيعتي هاد الشهر",lossNone:"برافو! ما غبتي حتى نهار هاد الشهر 👏",lossTxt:"غبتي {n} نهار، ضاع عليك {m} درهم",
+ crT:"📒 الكريدي",crTot:"المجموع لي عليك",crWhat:"شنو خديتي؟",crNet:"ملي تخلص الخلصة والكريدي غادي يبقى ليك",crPaid:"✅ خلصت الكريدي",crPaidOk:"تخلص الكريدي 👍",
+ quick:["🍞 خبز","🥛 حليب","🛒 حانوت","🚬 دخان","📱 تعبئة","🚕 طاكسي"],amount:"المبلغ",noteOpt:"ملاحظة",
+ lv:["🌱 مبتدئ","💪 خدّام","⚔️ محارب","🦁 أسد","🦅 صقر","👑 ملك الخدمة","🌟 أسطورة"],nextLv:"باقي {n} XP للمستوى الجاي",
+ bd:[["🌅","أول نهار"],["🔥","3 أيام"],["⚡","7 أيام"],["🗓️","كانزة كاملة"],["💯","30 نهار"],["🏅","100 نهار"]],
+ quotes:["كل نهار كتخدم فيه كيقربك من الحلم ديالك ✨","الصبر مفتاح الفرج 💪","اللي بغا العسل يصبر لقريص النحل 🐝","شوية بشوية كيعمر الواد 🌊","نتا قدها وقدود 🦁"],
+ setT:"⚙ الإعدادات",lang:"اللغة",name:"سميتك",jobs:"الخدمات ديالي",jobName:"سمية الخدمة",wage:"شحال كتشد فالنهار؟",freq:"فوقاش كتخلص؟",
+ fDay:"كل نهار",fWeek:"كل سيمانة",fHalf:"كل 15 يوم",fMonth:"كل شهر",payWd:"نهار الخلصة فالسيمانة",delay:"الخلصة كتجي من بعد شحال من نهار خدمة ديال الإدارة؟",delayHint:"0 = نفس النهار اللي كتسالي فيه الكانزة. السبت والحد ما كيتحسبوش.",
+ rest:"أيام الراحة",ot:"شحال كتشد على كل ساعة إضافية؟",addJob:"+ زيد خدمة",delJob:"🗑 مسح هاد الخدمة",save:"حفظ",close:"سد",
+ dreamN:"شنو الحلم لي كتجمع ليه؟",dreamP:"شحال ثمنو؟",dreamS:"شحال غادي تخبي من كل نهار؟",
+ remT:"🔔 التذكير",remOn:"شعل الإشعارات",remOk:"الإشعارات خدامة ✅",remNo:"التيليفون ما قبلش الإشعارات",remNote:"كيبان ليك تذكير ملي تحل التطبيق قبل الخلصة بنهار، وفالعشية إلا ما سجلتيش النهار.",
+ bkT:"💾 النسخة الاحتياطية",bkExp:"📤 حفظ نسخة",bkImp:"📥 رجع نسخة",bkOk:"ترجعات النسخة ✅",bkBad:"الملف ماشي صحيح",
+ accT:"☁️ الحساب",accIn:"🔐 دخل بـ Google",accOut:"خروج",accOff:"الدخول بـ Google باقي ما تشعلش فهاد النسخة. دابا كلشي كيتحفظ فالتيليفون، ودير نسخة احتياطية.",accSync:"كلشي كيتحفظ فالحساب ديالك ✅",
+ dayT:"شنو درتي هاد النهار؟",stW:"✅ خدمت",stH:"½ نص نهار",stA:"❌ غبت",stR:"😴 راحة",otH:"ساعات إضافية",
+ rmPay1:"💰 غدا الخلصة! غادي تشد تقريبا {m} درهم",rmPay0:"🎉 اليوم الخلصة! {m} درهم",rmLog:"📝 ما تنساش تسجل النهار ديال اليوم فالتحدي",
+ obWelcome:"مرحبا بيك فالكانزة 👋",obSub:"التطبيق اللي كيحسب ليك الخدمة، الخلصة والكريدي.",obNext:"التالي",obStart:"يلاه نبداو 🚀",obBack:"رجع",del:"مسح؟",
+ job1:"الخدمة"},
+ar:{dir:"rtl",langName:"العربية",hello:["تصبح على خير","صباح الخير","مساء الخير"],hero:"أيها البطل",dh:"درهم",
+ days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],sd:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],
+ months:["يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"],
+ nHome:"الأجرة",nMoney:"المال",nDays:"الأيام",nWin:"التحدي",nCredit:"الدين",
+ period:"الفترة",daysLeft:"أيام متبقية",dayLeft:"يوم متبقٍ",payToday:"اليوم يوم الأجرة! 🎉",payTomorrow:"غدًا يوم الأجرة!",untilPay:"حتى الأجرة القادمة",
+ moneyT:"💰 أموالي",willGet:"ستتقاضى",sWorked:"يوم عمل",sHalf:"نصف يوم",sAbsent:"يوم غياب",
+ earned:"المكتسب حتى الآن",expected:"عند إتمام الفترة",otL:"ساعات إضافية",advL:"التسبيق",crL:"الدين",netL:"الصافي المتبقي",
+ advT:"💸 التسبيقات",advHint:"المبالغ المأخوذة قبل الأجرة",histT:"📜 الفترات السابقة",histNone:"لا شيء بعد",
+ daysT:"📅 أيام العمل",lgW:"عمل",lgH:"نصف يوم",lgA:"غياب",lgR:"راحة",daysHint:"اضغط على أي يوم لتغييره",
+ winT:"🏆 تحدّيَّ",ctaDo:"💪 عملت اليوم!",ctaDone:"✅ تم تسجيل يوم اليوم",stkL:"يوم عمل متتالٍ",rec:"الرقم القياسي",
+ dreamT:"✨ حلمي",dreamNone:"أضف حلمك من ⚙",saved:"ادّخرت",left:"المتبقي",bdgT:"🎖 الأوسمة",
+ lossT:"😬 ما خسرته هذا الشهر",lossNone:"أحسنت! لم تغب أي يوم هذا الشهر 👏",lossTxt:"غبت {n} يومًا، وخسرت {m} درهمًا",
+ crT:"📒 الديون",crTot:"مجموع ما عليك",crWhat:"ماذا أخذت؟",crNet:"بعد الأجرة وتسديد الدين يتبقى لك",crPaid:"✅ سددت الدين",crPaidOk:"تم تسديد الدين 👍",
+ quick:["🍞 خبز","🥛 حليب","🛒 بقالة","🚬 سجائر","📱 تعبئة","🚕 سيارة أجرة"],amount:"المبلغ",noteOpt:"ملاحظة",
+ lv:["🌱 مبتدئ","💪 عامل","⚔️ محارب","🦁 أسد","🦅 صقر","👑 ملك العمل","🌟 أسطورة"],nextLv:"بقي {n} XP للمستوى التالي",
+ bd:[["🌅","أول يوم"],["🔥","3 أيام"],["⚡","7 أيام"],["🗓️","فترة كاملة"],["💯","30 يومًا"],["🏅","100 يوم"]],
+ quotes:["كل يوم عمل يقرّبك من حلمك ✨","الصبر مفتاح الفرج 💪","من جدّ وجد، ومن زرع حصد 🌱","قطرة قطرة يمتلئ الكأس 🌊","أنت قادر على ذلك 🦁"],
+ setT:"⚙ الإعدادات",lang:"اللغة",name:"اسمك",jobs:"أعمالي",jobName:"اسم العمل",wage:"الأجرة اليومية",freq:"متى تتقاضى أجرتك؟",
+ fDay:"يوميًا",fWeek:"أسبوعيًا",fHalf:"كل 15 يومًا",fMonth:"شهريًا",payWd:"يوم الأجرة في الأسبوع",delay:"تُصرف الأجرة بعد كم يوم عمل إداري؟",delayHint:"0 = في آخر يوم من الفترة. السبت والأحد لا يُحتسبان.",
+ rest:"أيام الراحة",ot:"أجرة الساعة الإضافية",addJob:"+ إضافة عمل",delJob:"🗑 حذف هذا العمل",save:"حفظ",close:"إغلاق",
+ dreamN:"ما الحلم الذي تدّخر له؟",dreamP:"كم ثمنه؟",dreamS:"كم ستدّخر عن كل يوم؟",
+ remT:"🔔 التذكير",remOn:"تفعيل الإشعارات",remOk:"الإشعارات مفعّلة ✅",remNo:"الهاتف رفض الإشعارات",remNote:"يظهر لك تذكير عند فتح التطبيق قبل الأجرة بيوم، ومساءً إن لم تسجّل يومك.",
+ bkT:"💾 النسخة الاحتياطية",bkExp:"📤 حفظ نسخة",bkImp:"📥 استرجاع نسخة",bkOk:"تم الاسترجاع ✅",bkBad:"الملف غير صالح",
+ accT:"☁️ الحساب",accIn:"🔐 الدخول بحساب Google",accOut:"خروج",accOff:"الدخول بحساب Google غير مفعّل بعد في هذه النسخة. البيانات محفوظة في الهاتف، فاحفظ نسخة احتياطية.",accSync:"بياناتك محفوظة في حسابك ✅",
+ dayT:"ماذا فعلت في هذا اليوم؟",stW:"✅ عملت",stH:"½ نصف يوم",stA:"❌ غبت",stR:"😴 راحة",otH:"ساعات إضافية",
+ rmPay1:"💰 غدًا يوم الأجرة! حوالي {m} درهم",rmPay0:"🎉 اليوم يوم الأجرة! {m} درهم",rmLog:"📝 لا تنس تسجيل يوم اليوم في التحدي",
+ obWelcome:"مرحبًا بك في الكانزة 👋",obSub:"التطبيق الذي يحسب أيام عملك وأجرتك وديونك.",obNext:"التالي",obStart:"لنبدأ 🚀",obBack:"رجوع",del:"حذف؟",
+ job1:"العمل"},
+fr:{dir:"ltr",langName:"Français",hello:["Bonne nuit","Bonjour","Bonsoir"],hero:"champion",dh:"DH",
+ days:["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],sd:["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],
+ months:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],
+ nHome:"Paie",nMoney:"Argent",nDays:"Jours",nWin:"Défi",nCredit:"Crédit",
+ period:"Période",daysLeft:"jours restants",dayLeft:"jour restant",payToday:"C'est le jour de paie ! 🎉",payTomorrow:"Paie demain !",untilPay:"avant la prochaine paie",
+ moneyT:"💰 Mon argent",willGet:"Tu vas toucher",sWorked:"jours travaillés",sHalf:"demi-journées",sAbsent:"absences",
+ earned:"Gagné jusqu'ici",expected:"Si tu finis la période",otL:"Heures sup.",advL:"Avances",crL:"Crédit",netL:"Il te restera",
+ advT:"💸 Avances",advHint:"argent reçu avant la paie",histT:"📜 Périodes passées",histNone:"Rien pour l'instant",
+ daysT:"📅 Jours de travail",lgW:"Travaillé",lgH:"Demi-journée",lgA:"Absent",lgR:"Repos",daysHint:"Touche un jour pour le modifier",
+ winT:"🏆 Mon défi",ctaDo:"💪 J'ai travaillé aujourd'hui !",ctaDone:"✅ Journée enregistrée",stkL:"jours de travail d'affilée",rec:"Record",
+ dreamT:"✨ Mon rêve",dreamNone:"Ajoute ton rêve dans ⚙",saved:"Épargné",left:"Reste",bdgT:"🎖 Médailles",
+ lossT:"😬 Perdu ce mois-ci",lossNone:"Bravo ! Aucune absence ce mois 👏",lossTxt:"{n} absence(s), {m} DH perdus",
+ crT:"📒 Crédit",crTot:"Total dû",crWhat:"Qu'as-tu pris ?",crNet:"Après la paie et le crédit, il te restera",crPaid:"✅ Crédit payé",crPaidOk:"Crédit payé 👍",
+ quick:["🍞 Pain","🥛 Lait","🛒 Épicerie","🚬 Cigarettes","📱 Recharge","🚕 Taxi"],amount:"Montant",noteOpt:"Note",
+ lv:["🌱 Débutant","💪 Bosseur","⚔️ Guerrier","🦁 Lion","🦅 Faucon","👑 Roi du travail","🌟 Légende"],nextLv:"Encore {n} XP pour le niveau suivant",
+ bd:[["🌅","1er jour"],["🔥","3 jours"],["⚡","7 jours"],["🗓️","Période complète"],["💯","30 jours"],["🏅","100 jours"]],
+ quotes:["Chaque jour de travail te rapproche de ton rêve ✨","La patience est la clé 💪","Petit à petit, l'oiseau fait son nid 🐦","Les petits ruisseaux font les grandes rivières 🌊","Tu en es capable 🦁"],
+ setT:"⚙ Réglages",lang:"Langue",name:"Ton prénom",jobs:"Mes emplois",jobName:"Nom de l'emploi",wage:"Salaire par jour",freq:"Quand es-tu payé ?",
+ fDay:"Chaque jour",fWeek:"Chaque semaine",fHalf:"Tous les 15 jours",fMonth:"Chaque mois",payWd:"Jour de paie",delay:"La paie arrive combien de jours ouvrés après la fin ?",delayHint:"0 = le dernier jour de la période. Samedi et dimanche ne comptent pas.",
+ rest:"Jours de repos",ot:"Prix d'une heure sup.",addJob:"+ Ajouter un emploi",delJob:"🗑 Supprimer cet emploi",save:"Enregistrer",close:"Fermer",
+ dreamN:"Pour quel rêve épargnes-tu ?",dreamP:"Son prix ?",dreamS:"Combien épargner par jour ?",
+ remT:"🔔 Rappels",remOn:"Activer les notifications",remOk:"Notifications activées ✅",remNo:"Notifications refusées",remNote:"Un rappel s'affiche à l'ouverture la veille de la paie, et le soir si tu n'as pas enregistré ta journée.",
+ bkT:"💾 Sauvegarde",bkExp:"📤 Sauvegarder",bkImp:"📥 Restaurer",bkOk:"Sauvegarde restaurée ✅",bkBad:"Fichier invalide",
+ accT:"☁️ Compte",accIn:"🔐 Se connecter avec Google",accOut:"Déconnexion",accOff:"La connexion Google n'est pas encore activée dans cette version. Tes données sont sur le téléphone : fais une sauvegarde.",accSync:"Tout est enregistré dans ton compte ✅",
+ dayT:"Qu'as-tu fait ce jour-là ?",stW:"✅ Travaillé",stH:"½ Demi-journée",stA:"❌ Absent",stR:"😴 Repos",otH:"Heures sup.",
+ rmPay1:"💰 Paie demain ! Environ {m} DH",rmPay0:"🎉 Paie aujourd'hui ! {m} DH",rmLog:"📝 N'oublie pas d'enregistrer ta journée dans le défi",
+ obWelcome:"Bienvenue dans Kanza 👋",obSub:"L'appli qui compte tes jours, ta paie et ton crédit.",obNext:"Suivant",obStart:"C'est parti 🚀",obBack:"Retour",del:"Supprimer ?",
+ job1:"Travail"}};
 
-const AR_M=['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
-const SH_D=['حد','اثنين','ثلاث','اربع','خميس','جمعة','سبت'];
-const AR_D=['الحد','الاثنين','الثلاث','الاربع','الخميس','الجمعة','السبت'];
-function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
-function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-let cfg=load('kh_cfg2',{wage:100,rest:-1});
-let absent=load('kh_abs',{});
-function key(dt){return dt.getFullYear()+'-'+(dt.getMonth()+1)+'-'+dt.getDate()}
-const DAY=86400000;
-function mid(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
-// الكانزا لي فيها التاريخ: {start,end,pay}
-function period(dt){
-  const y=dt.getFullYear(),m=dt.getMonth(),d=dt.getDate();
-  const start=d<=15?new Date(y,m,1):new Date(y,m,16);
-  const end=d<=15?new Date(y,m,15):new Date(y,m+1,0);
-  // 3 أيام ديال الإدارة من بعد الكانزا (السبت والحد ما كيتحسبوش)
-  let pay=new Date(end),n=0;
-  while(n<3){pay=new Date(pay.getFullYear(),pay.getMonth(),pay.getDate()+1);const w=pay.getDay();if(w!==0&&w!==6)n++}
-  return {start,end,pay};
+/* ---------------- state ---------------- */
+const K="kanza2",DAY=864e5;
+const uid=()=>Math.random().toString(36).slice(2,9);
+const defJob=n=>({id:uid(),name:n||"",wage:100,freq:"half",delay:3,payWd:6,rest:[],ot:0,start:(d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"))(new Date())});
+let S;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S){S={v:2,lang:"dz",ob:false,name:"",jobs:[defJob()],job:null,days:{},adv:{},credit:[],dream:null,checks:{},xp:0,best:0,ts:0};S.job=S.jobs[0].id;
+ /* migrate old version */
+ try{const oc=JSON.parse(localStorage.getItem("kh_cfg2")||"null"),oa=JSON.parse(localStorage.getItem("kh_abs")||"null"),ok=JSON.parse(localStorage.getItem("kh_checks")||"null"),cr=JSON.parse(localStorage.getItem("kh_credit")||"null");
+  if(oc||oa||ok||cr){const J=S.jobs[0];if(oc){J.wage=+oc.wage||100;if(oc.rest>=0)J.rest=[+oc.rest];if(oc.drN)S.dream={n:oc.drN,p:+oc.drP||0,s:+oc.drS||0,from:"2000-01-01"}}
+   if(oa){S.days[J.id]={};for(const k in oa)S.days[J.id][k]={s:"a"}}if(ok&&typeof ok==="object"){S.checks=ok;S.xp=Object.keys(ok).length*10}
+   if(Array.isArray(cr))S.credit=cr.map(c=>({i:uid(),amt:+c.amt||0,note:((c.note||"")+(c.d?" · "+c.d:"")).trim(),d:""}));
+   const ks=[...Object.keys(oa||{}),...Object.keys(ok||{})].sort();const n=new Date(),pm=new Date(n.getFullYear(),n.getMonth()-1,1);const pk=pm.getFullYear()+"-"+String(pm.getMonth()+1).padStart(2,"0")+"-01";J.start=ks[0]&&ks[0]<pk?ks[0]:pk;
+   S.ob=true;S.lang="dz"}}catch(e){}}
+const L=()=>T[S.lang]||T.dz;
+const t=(k,v)=>{let s=L()[k];if(s==null)s=T.dz[k]||k;if(v)for(const x in v)s=String(s).replace("{"+x+"}",v[x]);return s};
+let saveTimer=null;
+function save(){S.ts=Date.now();try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(window.__cloudPush){clearTimeout(saveTimer);saveTimer=setTimeout(window.__cloudPush,1500)}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>Math.round(n).toLocaleString(S.lang==="fr"?"fr-FR":"en-US");
+const toast=m=>{const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)};
+
+/* ---------------- dates ---------------- */
+const day0=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fromKey=k=>{const[a,b,c]=k.split("-").map(Number);return new Date(a,b-1,c)};
+const today=()=>day0(new Date());
+function addWork(d,n){let x=d,c=0;while(c<n){x=addD(x,1);const w=x.getDay();if(w!==0&&w!==6)c++}return x}
+const job=()=>S.jobs.find(j=>j.id===S.job)||S.jobs[0];
+function period(J,d){d=day0(d);let s,e;const y=d.getFullYear(),m=d.getMonth();
+ if(J.freq==="day"){s=e=d}
+ else if(J.freq==="week"){e=addD(d,((J.payWd-d.getDay())+7)%7);s=addD(e,-6)}
+ else if(J.freq==="month"){s=new Date(y,m,1);e=new Date(y,m+1,0)}
+ else{if(d.getDate()<=15){s=new Date(y,m,1);e=new Date(y,m,15)}else{s=new Date(y,m,16);e=new Date(y,m+1,0)}}
+ const pay=(J.freq==="half"||J.freq==="month")?addWork(e,+J.delay||0):e;return{s,e,pay}}
+function target(J){const td=today(),cur=period(J,td),prev=period(J,addD(cur.s,-1));return td<=prev.pay&&+prev.e<+td?prev:cur}
+const isRest=(J,d)=>(J.rest||[]).includes(d.getDay());
+function dayInfo(J,d){const k=key(d),x=((S.days[J.id]||{})[k])||{},td=today();let s=x.s;
+ if(!s)s=(J.start&&k<J.start)?"n":isRest(J,d)?"r":(+d<=+td?"w":"f");return{s,ot:+x.ot||0,k}}
+function periodCalc(J,P,proj){let w=0,h=0,a=0,ot=0,earn=0,exp=0;const td=today();
+ for(let d=P.s;+d<=+P.e;d=addD(d,1)){const i=dayInfo(J,d);let v=0;
+  if(i.s==="w"){v=J.wage;if(+d<=+td)w++}else if(i.s==="h"){v=J.wage/2;if(+d<=+td)h++}else if(i.s==="a"){a++}
+  else if(i.s==="f"){exp+=J.wage;continue}
+  else if(i.s==="n")continue;
+  v+=i.ot*(+J.ot||0);ot+=i.ot;if(+d<=+td)earn+=v;exp+=v}
+ const adv=((S.adv[J.id])||[]).filter(x=>{const d=fromKey(x.d);return+d>=+P.s&&+d<=+P.e}).reduce((s,x)=>s+(+x.amt||0),0);
+ return{w,h,a,ot,earn,exp,adv}}
+const fmtD=d=>d.getDate()+" "+L().months[d.getMonth()];
+const pLabel=P=>+P.s===+P.e?fmtD(P.s):(P.s.getDate()+" → "+fmtD(P.e));
+
+/* ---------------- render ---------------- */
+let VIEW="home";
+function applyLang(){const l=L();document.documentElement.lang=S.lang==="fr"?"fr":"ar";document.documentElement.dir=l.dir;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph))}
+function render(){applyLang();const J=job(),td=today(),now=new Date(),l=L();
+ const hr=now.getHours();$("hello").innerHTML=esc(l.hello[hr<5?0:hr<13?1:2])+" "+(S.name?"<b>"+esc(S.name)+"</b>":"<b>"+esc(l.hero)+"</b>");
+ $("date").textContent=l.days[td.getDay()]+" "+fmtD(td)+" "+td.getFullYear();
+ $("jobsel").innerHTML=S.jobs.length>1?S.jobs.map(j=>`<button class="${j.id===S.job?"on":""}" data-j="${j.id}">${esc(j.name||t("job1"))}</button>`).join(""):"";
+ $("jobsel").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{S.job=b.dataset.j;save();render()});
+ const P=target(J),C=periodCalc(J,P),cur=period(J,td);
+ /* home */
+ const left=Math.max(0,Math.round((P.pay-td)/DAY)),tot=Math.max(1,Math.round((P.pay-P.s)/DAY)+1);
+ $("pTitle").textContent="⚡ "+t("period")+" "+pLabel(P);$("pTitle2").textContent=$("pTitle").textContent;
+ $("left").textContent=left;$("leftL").textContent=left===0?t("payToday"):left===1?t("payTomorrow"):(t("daysLeft"));
+ $("leftS").textContent=left>1?t("untilPay")+" · "+l.days[P.pay.getDay()]+" "+fmtD(P.pay):(num(C.exp-C.adv)+" "+t("dh"));
+ $("arc").style.strokeDashoffset=691*(left/tot);
+ const al=[];const m=num(C.exp-C.adv);if(left===1)al.push(["gold",t("rmPay1",{m})]);if(left===0)al.push(["green",t("rmPay0",{m})]);
+ if(hr>=17&&!S.checks[key(td)]&&!isRest(J,td))al.push(["gold",t("rmLog")]);
+ $("alerts").innerHTML=al.map(a=>`<div class="alert ${a[0]}">${esc(a[1])}</div>`).join("");
+ $("quote").textContent=l.quotes[td.getDate()%l.quotes.length];
+ /* money */
+ const net=C.exp-C.adv;$("amt").textContent=num(net);$("when").textContent=l.days[P.pay.getDay()]+" "+fmtD(P.pay);
+ $("bar").style.width=Math.min(100,C.exp?C.earn/C.exp*100:0)+"%";$("barL").textContent=t("earned")+": "+num(C.earn);$("barR").textContent=num(C.exp);
+ $("sW").textContent=C.w;$("sH").textContent=C.h;$("sA").textContent=C.a;
+ const crT=S.credit.reduce((s,c)=>s+(+c.amt||0),0);
+ $("calc").innerHTML=`<div><span>${t("earned")}</span><b>${num(C.earn)}</b></div><div><span>${t("expected")}</span><b>${num(C.exp)}</b></div>${C.ot?`<div><span>${t("otL")}</span><b>${C.ot} h</b></div>`:""}<div><span>${t("advL")}</span><b class="r">− ${num(C.adv)}</b></div><div><span>${t("crL")}</span><b class="r">− ${num(crT)}</b></div><div class="tot"><span>${t("netL")}</span><b>${num(C.exp-C.adv-crT)} ${t("dh")}</b></div>`;
+ const advs=((S.adv[J.id])||[]).slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,12);
+ $("advList").innerHTML=advs.map(a=>`<div class="it"><span>💸 ${esc(a.note||t("advL"))} <span class="dt">${fmtD(fromKey(a.d))}</span></span><span><b>${num(a.amt)}</b><button class="x" data-adv="${a.i}">✕</button></span></div>`).join("");
+ $("advList").querySelectorAll("[data-adv]").forEach(b=>b.onclick=()=>{S.adv[J.id]=S.adv[J.id].filter(x=>x.i!==b.dataset.adv);save();render()});
+ let hs="",pp=period(J,addD(P.s,-1));for(let i=0;i<10;i++){const c=periodCalc(J,pp);if(c.w||c.h||c.a)hs+=`<div class="it"><span>${pLabel(pp)} <span class="dt">✅${c.w} ½${c.h} ❌${c.a}</span></span><b>${num(c.exp-c.adv)} ${t("dh")}</b></div>`;pp=period(J,addD(pp.s,-1))}
+ $("hist").innerHTML=hs||`<div class="muted" style="padding-top:8px">${t("histNone")}</div>`;
+ /* days */
+ const g=$("days");g.innerHTML="";for(let d=cur.s;+d<=+cur.e;d=addD(d,1)){const i=dayInfo(J,d),b=document.createElement("button");b.className="d "+i.s+(+d===+td?" today":"");
+  b.innerHTML=`<b>${d.getDate()}</b><small>${l.sd[d.getDay()]}</small>${i.ot?`<span class="ot">+${i.ot}h</span>`:""}`;const dd=d;b.onclick=()=>dayPanel(J,dd);g.appendChild(b)}
+ /* win */
+ const ck=!!S.checks[key(td)];$("cta").textContent=ck?t("ctaDone"):t("ctaDo");$("cta").className="cta"+(ck?" done":"");
+ const st=streak();$("stk").textContent=st;$("flame").className="flame"+(st?"":" cold");S.best=Math.max(S.best||0,st);$("rec").textContent=t("rec")+": "+S.best;
+ const li=Math.min(l.lv.length-1,Math.floor(Math.sqrt(S.xp/50)));const a0=50*li*li,a1=50*(li+1)*(li+1);
+ $("lvName").textContent=l.lv[li];$("lvXp").textContent=S.xp+" XP";$("lvBar").style.width=Math.min(100,(S.xp-a0)/(a1-a0)*100)+"%";$("lvNext").textContent=li<l.lv.length-1?t("nextLv",{n:a1-S.xp}):"";
+ if(S.dream&&S.dream.n){const n=Object.keys(S.checks).filter(k=>k>=(S.dream.from||"")).length,sv=n*(+S.dream.s||0),pr=+S.dream.p||1;$("drName").textContent=S.dream.n;$("drBar").style.width=Math.min(100,sv/pr*100)+"%";$("drSaved").textContent=t("saved")+": "+num(sv);$("drLeft").textContent=t("left")+": "+num(Math.max(0,pr-sv))}
+ else{$("drName").textContent=t("dreamNone");$("drBar").style.width="0";$("drSaved").textContent="";$("drLeft").textContent=""}
+ let na=0;for(let d=new Date(td.getFullYear(),td.getMonth(),1);+d<=+td;d=addD(d,1))if(dayInfo(J,d).s==="a")na++;
+ $("loss").innerHTML=`<b>${t("lossT")}</b><div style="margin-top:6px" class="${na?"r":"g"}">${na?esc(t("lossTxt",{n:na,m:num(na*J.wage)})):esc(t("lossNone"))}</div>`;
+ const nc=Object.keys(S.checks).length,prevC=periodCalc(J,period(J,addD(cur.s,-1)));const got=[nc>=1,S.best>=3,S.best>=7,prevC.w>0&&prevC.a===0,nc>=30,nc>=100];
+ $("bdgs").innerHTML=l.bd.map((b,i)=>`<div class="bdg ${got[i]?"on":""}"><i>${b[0]}</i>${esc(b[1])}</div>`).join("");
+ /* credit */
+ $("crTot").textContent=num(crT);
+ $("quick").innerHTML=l.quick.map(q=>`<button class="chip">${esc(q)}</button>`).join("");$("quick").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("crNote").value=c.textContent;$("crAmt").focus()});
+ $("crList").innerHTML=S.credit.slice().reverse().map(c=>`<div class="it"><span>${esc(c.note||"—")} <span class="dt">${/^\d{4}-/.test(c.d||"")?fmtD(fromKey(c.d)):""}</span></span><span><b>${num(c.amt)}</b><button class="x" data-cr="${c.i}">✕</button></span></div>`).join("");
+ $("crList").querySelectorAll("[data-cr]").forEach(b=>b.onclick=()=>{S.credit=S.credit.filter(x=>x.i!==b.dataset.cr);save();render()});
+ $("net").textContent=num(C.exp-C.adv-crT)+" "+t("dh");
 }
-function count(p,upTo){
-  let w=0,a=0;
-  for(let dt=new Date(p.start);dt<=p.end&&dt<=upTo;dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
-    if(dt.getDay()==cfg.rest)continue;
-    if(absent[key(dt)])a++;else w++;
-  }
-  return {w,a};
+function streak(){const J=job();let n=0,d=today();if(!S.checks[key(d)])d=addD(d,-1);for(let i=0;i<400;i++){const k=key(d);if(S.checks[k])n++;else if(!isRest(J,d))break;d=addD(d,-1)}return n}
+
+/* ---------------- actions ---------------- */
+$("cta").onclick=()=>{const td=today(),k=key(td),J=job();if(S.checks[k])return;S.checks[k]=1;S.xp+=10+Math.min(streak(),10);
+ S.days[J.id]=S.days[J.id]||{};const x=S.days[J.id][k]||{};if(!x.s||x.s==="a")x.s="w";S.days[J.id][k]=x;save();render();boom()};
+function boom(){for(let i=0;i<18;i++){const c=document.createElement("div");c.textContent=["💰","🪙","✨","🎉"][i%4];c.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;font-size:24px;z-index:50;pointer-events:none;transition:transform 2.2s linear,opacity 2.2s`;document.body.appendChild(c);requestAnimationFrame(()=>{c.style.transform=`translateY(110vh) rotate(${Math.random()*600}deg)`;c.style.opacity=".2"});setTimeout(()=>c.remove(),2400)}}
+$("advAdd").onclick=()=>{const a=+$("advAmt").value;if(!a)return;const J=job();S.adv[J.id]=S.adv[J.id]||[];S.adv[J.id].push({i:uid(),amt:a,note:$("advNote").value.trim(),d:key(today())});$("advAmt").value="";$("advNote").value="";save();render()};
+$("crAdd").onclick=()=>{const a=+$("crAmt").value;if(!a)return;S.credit.push({i:uid(),amt:a,note:$("crNote").value.trim(),d:key(today())});$("crAmt").value="";$("crNote").value="";save();render()};
+$("crPaid").onclick=()=>{if(!S.credit.length)return;S.credit=[];save();render();toast(t("crPaidOk"))};
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{VIEW=b.dataset.v;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+VIEW));scrollTo(0,0)});
+
+const panel=$("panel"),pbox=$("pbox");const closeP=()=>panel.classList.remove("on");panel.onclick=e=>{if(e.target===panel)closeP()};
+function dayPanel(J,d){const i=dayInfo(J,d),k=key(d);
+ pbox.innerHTML=`<h3>${L().days[d.getDay()]} ${fmtD(d)}</h3><div class="muted">${t("dayT")}</div>
+ <div class="seg" style="margin-top:10px">${[["w","stW"],["h","stH"],["a","stA"],["r","stR"]].map(x=>`<button data-s="${x[0]}" class="${i.s===x[0]?"on":""}">${t(x[1])}</button>`).join("")}</div>
+ <label>⏱ ${t("otH")}</label><input type="number" id="otIn" inputmode="decimal" min="0" step="0.5" value="${i.ot||""}" placeholder="0">
+ <div style="display:flex;gap:8px;margin-top:14px"><button class="btn w" id="dSave">${t("save")}</button><button class="btn ghost" id="dClose">${t("close")}</button></div>`;
+ let sel=i.s==="f"?"w":i.s;pbox.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sel=b.dataset.s;pbox.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",x===b))});
+ $("dClose").onclick=closeP;$("dSave").onclick=()=>{S.days[J.id]=S.days[J.id]||{};S.days[J.id][k]={s:sel,ot:Math.max(0,+$("otIn").value||0)};save();closeP();render()};panel.classList.add("on")}
+
+/* ---------------- settings ---------------- */
+function jobForm(J,pre){const l=L();return`<label>${t("jobName")}</label><input id="${pre}nm" value="${esc(J.name||"")}" placeholder="${t("job1")}">
+ <label>${t("wage")} (${t("dh")})</label><input type="number" inputmode="numeric" id="${pre}wg" value="${J.wage}">
+ <label>${t("freq")}</label><div class="seg" id="${pre}fq">${[["day","fDay"],["week","fWeek"],["half","fHalf"],["month","fMonth"]].map(f=>`<button data-f="${f[0]}" class="${J.freq===f[0]?"on":""}">${t(f[1])}</button>`).join("")}</div>
+ <div id="${pre}wk" style="display:${J.freq==="week"?"block":"none"}"><label>${t("payWd")}</label><div class="seg wd">${l.sd.map((d,i)=>`<button data-w="${i}" class="${+J.payWd===i?"on":""}">${d}</button>`).join("")}</div></div>
+ <div id="${pre}dl" style="display:${J.freq==="half"||J.freq==="month"?"block":"none"}"><label>${t("delay")}</label><input type="number" inputmode="numeric" min="0" max="15" id="${pre}dy" value="${J.delay}"><div class="muted">${t("delayHint")}</div></div>
+ <label>${t("rest")}</label><div class="seg wd" id="${pre}rs">${l.sd.map((d,i)=>`<button data-r="${i}" class="${(J.rest||[]).includes(i)?"on":""}">${d}</button>`).join("")}</div>
+ <label>${t("ot")} (${t("dh")})</label><input type="number" inputmode="numeric" id="${pre}ot" value="${J.ot||""}" placeholder="0">`}
+function bindJobForm(J,pre){const q=s=>pbox.querySelector(s);
+ q("#"+pre+"fq").querySelectorAll("button").forEach(b=>b.onclick=()=>{J.freq=b.dataset.f;q("#"+pre+"fq").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));q("#"+pre+"wk").style.display=J.freq==="week"?"block":"none";q("#"+pre+"dl").style.display=(J.freq==="half"||J.freq==="month")?"block":"none"});
+ q("#"+pre+"wk").querySelectorAll("button").forEach(b=>b.onclick=()=>{J.payWd=+b.dataset.w;q("#"+pre+"wk").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
+ q("#"+pre+"rs").querySelectorAll("button").forEach(b=>b.onclick=()=>{const r=+b.dataset.r;J.rest=J.rest||[];J.rest=J.rest.includes(r)?J.rest.filter(x=>x!==r):[...J.rest,r];b.classList.toggle("on")})}
+function readJobForm(J,pre){const q=s=>pbox.querySelector(s);J.name=q("#"+pre+"nm").value.trim();J.wage=Math.max(0,+q("#"+pre+"wg").value||0);J.delay=Math.max(0,Math.min(15,+q("#"+pre+"dy").value||0));J.ot=Math.max(0,+q("#"+pre+"ot").value||0)}
+function settings(){const J=job(),l=L();let edit=JSON.parse(JSON.stringify(J));
+ pbox.innerHTML=`<h3>${t("setT")}</h3>
+ <label>${t("lang")}</label><div class="seg" id="lg">${Object.keys(T).map(k=>`<button data-l="${k}" class="${S.lang===k?"on":""}">${T[k].langName}</button>`).join("")}</div>
+ <label>${t("name")}</label><input id="nm" value="${esc(S.name)}">
+ <h4>💼 ${t("jobs")}</h4>${S.jobs.length>1?`<div class="seg" id="js">${S.jobs.map(j=>`<button data-j="${j.id}" class="${j.id===S.job?"on":""}">${esc(j.name||t("job1"))}</button>`).join("")}</div>`:""}
+ ${jobForm(edit,"e")}
+ <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" id="addJ" style="flex:1">${t("addJob")}</button>${S.jobs.length>1?`<button class="btn red" id="delJ" style="flex:1">${t("delJob")}</button>`:""}</div>
+ <h4>${t("dreamT")}</h4><label>${t("dreamN")}</label><input id="drN" value="${esc(S.dream&&S.dream.n||"")}"><label>${t("dreamP")}</label><input type="number" inputmode="numeric" id="drP" value="${S.dream&&S.dream.p||""}"><label>${t("dreamS")}</label><input type="number" inputmode="numeric" id="drS" value="${S.dream&&S.dream.s||""}">
+ <h4>${t("remT")}</h4><button class="btn ghost w" id="notif">${("Notification" in window&&Notification.permission==="granted")?t("remOk"):t("remOn")}</button><div class="muted" style="margin-top:6px">${t("remNote")}</div>
+ <h4>${t("bkT")}</h4><div style="display:flex;gap:8px"><button class="btn ghost" id="exp" style="flex:1">${t("bkExp")}</button><button class="btn ghost" id="imp" style="flex:1">${t("bkImp")}</button></div>
+ <h4>${t("accT")}</h4><div id="acct"></div>
+ <div style="display:flex;gap:8px;margin-top:18px"><button class="btn w" id="sv">${t("save")}</button><button class="btn ghost" id="cl">${t("close")}</button></div>`;
+ bindJobFormIn(pbox,edit,"e");
+ pbox.querySelectorAll("#lg button").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;save();render();settings()});
+ pbox.querySelectorAll("#js button").forEach(b=>b.onclick=()=>{S.job=b.dataset.j;save();render();settings()});
+ $("addJ").onclick=()=>{const n=defJob(t("job1")+" "+(S.jobs.length+1));S.jobs.push(n);S.job=n.id;save();render();settings()};
+ if($("delJ"))$("delJ").onclick=()=>{if($("delJ").dataset.c!=="1"){$("delJ").dataset.c="1";$("delJ").textContent=t("del");return}S.jobs=S.jobs.filter(j=>j.id!==J.id);delete S.days[J.id];delete S.adv[J.id];S.job=S.jobs[0].id;save();render();settings()};
+ $("notif").onclick=async()=>{if(!("Notification" in window)){toast(t("remNo"));return}try{const p=await Notification.requestPermission();toast(p==="granted"?t("remOk"):t("remNo"));if(p==="granted")$("notif").textContent=t("remOk")}catch(e){toast(t("remNo"))}};
+ $("exp").onclick=()=>{const blob=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kanza-"+key(today())+".json";document.body.appendChild(a);a.click();a.remove()};
+ $("imp").onclick=()=>$("impFile").click();
+ $("cl").onclick=closeP;
+ $("sv").onclick=()=>{readJobForm(edit,"e");const i=S.jobs.findIndex(j=>j.id===J.id);S.jobs[i]=edit;S.name=$("nm").value.trim();
+  const dn=$("drN").value.trim();if(dn){const old=S.dream||{};S.dream={n:dn,p:+$("drP").value||0,s:+$("drS").value||0,from:old.n===dn&&old.from?old.from:key(today())}}else S.dream=null;
+  save();closeP();render()};
+ renderAcct();panel.classList.add("on")}
+$("gear").onclick=settings;
+$("impFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.jobs))throw 0;S=Object.assign(S,o);save();closeP();render();toast(t("bkOk"))}catch(x){toast(t("bkBad"))}};r.readAsText(f);e.target.value=""};
+
+/* ---------------- account (Firebase) ---------------- */
+let USER=null,FB=null;
+function renderAcct(){const el=$("acct");if(!el)return;
+ if(!FB_CONFIG){el.innerHTML=`<div class="muted">${t("accOff")}</div>`;return}
+ if(USER){el.innerHTML=`<div class="acct">${USER.photoURL?`<img src="${esc(USER.photoURL)}" alt="">`:""}<div style="flex:1"><b>${esc(USER.displayName||"")}</b><div class="muted">${esc(USER.email||"")}</div></div><button class="btn ghost" id="lo">${t("accOut")}</button></div><div class="muted" style="margin-top:6px">${t("accSync")}</div>`;$("lo").onclick=()=>FB.auth().signOut()}
+ else{el.innerHTML=`<button class="btn w" id="li">${t("accIn")}</button>`;$("li").onclick=login}}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function fbInit(){if(!FB_CONFIG)return;const v="10.12.2",b="https://www.gstatic.com/firebasejs/"+v+"/";
+ try{await loadScript(b+"firebase-app-compat.js");await loadScript(b+"firebase-auth-compat.js");await loadScript(b+"firebase-firestore-compat.js")}catch(e){return}
+ FB=window.firebase;FB.initializeApp(FB_CONFIG);const db=FB.firestore();
+ try{await FB.auth().getRedirectResult()}catch(e){}
+ FB.auth().onAuthStateChanged(async u=>{USER=u;renderAcct();if(!u){window.__cloudPush=null;return}
+  const ref=db.collection("users").doc(u.uid);
+  window.__cloudPush=()=>ref.set({d:JSON.stringify(S),ts:S.ts}).catch(()=>{});
+  try{const snap=await ref.get();if(snap.exists){const c=snap.data();if((c.ts||0)>(S.ts||0)){S=JSON.parse(c.d);try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}render();renderAcct()}else window.__cloudPush()}else window.__cloudPush()}catch(e){}})}
+function login(){const p=new FB.auth.GoogleAuthProvider();FB.auth().signInWithPopup(p).catch(()=>FB.auth().signInWithRedirect(p))}
+
+/* ---------------- onboarding ---------------- */
+function onboarding(){const ob=document.createElement("div");ob.className="ob";document.body.appendChild(ob);let step=0;const J=S.jobs[0];
+ const draw=()=>{applyLang();const dots=`<div class="dots">${[0,1,2,3].map(i=>`<i class="${i===step?"on":""}"></i>`).join("")}</div>`;let body="";
+  if(step===0)body=`<div class="logo">🪙</div><h2>${t("obWelcome")}</h2><div class="muted">${t("obSub")}</div><label>${t("lang")}</label><div class="seg" id="lg">${Object.keys(T).map(k=>`<button data-l="${k}" class="${S.lang===k?"on":""}">${T[k].langName}</button>`).join("")}</div>`;
+  if(step===1)body=`<h2>👋</h2><label>${t("name")}</label><input id="obN" value="${esc(S.name)}"><label>${t("wage")} (${t("dh")})</label><input type="number" inputmode="numeric" id="obW" value="${J.wage}">`;
+  if(step===2)body=`<h2>📅</h2><div id="pb">${jobForm(J,"o")}</div>`;
+  if(step===3)body=`<div class="logo">🚀</div><h2>${t("obStart")}</h2><div class="muted">${t("obSub")}</div>`;
+  ob.innerHTML=`<div class="in">${dots}${body}<div style="display:flex;gap:8px">${step?`<button class="btn ghost" id="obB">${t("obBack")}</button>`:""}<button class="btn" style="flex:1" id="obX">${step<3?t("obNext"):t("obStart")}</button></div></div>`;
+  ob.querySelectorAll("#lg button").forEach(b=>b.onclick=()=>{S.lang=b.dataset.l;draw()});
+  if(step===2)bindJobFormIn(ob,J,"o");
+  const B=ob.querySelector("#obB");if(B)B.onclick=()=>{collect();step--;draw()};
+  ob.querySelector("#obX").onclick=()=>{collect();if(step<3){step++;draw()}else{S.ob=true;save();ob.remove();render()}}};
+ const collect=()=>{if(step===1){S.name=ob.querySelector("#obN").value.trim();J.wage=Math.max(0,+ob.querySelector("#obW").value||0)}
+  if(step===2){const q=s=>ob.querySelector(s);J.name=q("#onm").value.trim();J.wage=Math.max(0,+q("#owg").value||0);J.delay=Math.max(0,Math.min(15,+q("#ody").value||0));J.ot=Math.max(0,+q("#oot").value||0)}};
+ draw()}
+function bindJobFormIn(root,J,pre){const q=s=>root.querySelector(s);
+ q("#"+pre+"fq").querySelectorAll("button").forEach(b=>b.onclick=()=>{J.freq=b.dataset.f;q("#"+pre+"fq").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));q("#"+pre+"wk").style.display=J.freq==="week"?"block":"none";q("#"+pre+"dl").style.display=(J.freq==="half"||J.freq==="month")?"block":"none"});
+ q("#"+pre+"wk").querySelectorAll("button").forEach(b=>b.onclick=()=>{J.payWd=+b.dataset.w;q("#"+pre+"wk").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
+ q("#"+pre+"rs").querySelectorAll("button").forEach(b=>b.onclick=()=>{const r=+b.dataset.r;J.rest=J.rest||[];J.rest=J.rest.includes(r)?J.rest.filter(x=>x!==r):[...J.rest,r];b.classList.toggle("on")})}
+
+/* ---------------- notifications on open ---------------- */
+function notifyOnOpen(){try{if(!("Notification" in window)||Notification.permission!=="granted")return;const J=job(),P=target(J),td=today(),left=Math.round((P.pay-td)/DAY),k="kz_n_"+key(td);
+ if(localStorage.getItem(k))return;const C=periodCalc(J,P),m=num(C.exp-C.adv);let msg="";
+ if(left===1)msg=t("rmPay1",{m});else if(left===0)msg=t("rmPay0",{m});else if(new Date().getHours()>=17&&!S.checks[key(td)]&&!isRest(J,td))msg=t("rmLog");
+ if(msg){localStorage.setItem(k,"1");const show=r=>r?r.showNotification("الكانزة",{body:msg,icon:"icon-192.png"}):new Notification("الكانزة",{body:msg,icon:"icon-192.png"});
+  if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(show).catch(()=>show());else show()}}catch(e){}}
+
+render();if(!S.ob)onboarding();fbInit();setTimeout(notifyOnOpen,1500);
+setInterval(()=>{if(!panel.classList.contains("on"))render()},60000);
 }
-function fmt(dt){return AR_D[dt.getDay()]+' '+dt.getDate()+' '+AR_M[dt.getMonth()]}
-
-const QUOTES=[
- 'كل نهار كتخدم فيه <em>كيقربك</em> من الهدف ديالك 💪',
- 'العرق ديال اليوم هو <em>الفلوس</em> ديال غدا 💰',
- 'ما كاين حتى نجاح <em>بلا تعب</em> — كمل!',
- 'نتا كتبني <em>المستقبل</em> ديالك بيديك 🔥',
- 'شوية بشوية كيعمر <em>الجيب</em> 😎',
- 'الراجل لي كيخدم <em>ما كيطيحش</em> 🦁',
- 'صبر، راه <em>الخلصة</em> جاية فالطريق 🚀',
- 'اليوم تعب، غدا <em>تفرح</em> ✨'
-];
-function greet(h){return h<12?'صباح الخير يا <b>البطل</b> ☀️':h<18?'مساء الخير يا <b>البطل</b> 🌤':'تصبح على خير يا <b>البطل</b> 🌙'}
-let shown=0,lastKey='';
-function countUp(el,to){const from=shown,t0=performance.now(),dur=1200;
-  function step(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e).toString();if(p<1)requestAnimationFrame(step);else shown=to}
-  requestAnimationFrame(step)}
-function confetti(){const cols=['#ffc93c','#ff8a00','#7dff6b','#fff'];for(let i=0;i<80;i++){const c=document.createElement('div');c.className='confetti';
-  c.style.left=Math.random()*100+'vw';c.style.background=cols[i%4];c.style.animationDuration=(2+Math.random()*2.5)+'s';c.style.animationDelay=Math.random()*1.5+'s';
-  document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}}
-(function coins(){const box=document.getElementById('coins');for(let i=0;i<7;i++){const c=document.createElement('div');c.className='coin';c.textContent=i%2?'🪙':'💵';
-  c.style.left=(8+i*13)+'vw';c.style.animationDuration=(14+i*3)+'s';c.style.animationDelay=(-i*4)+'s';box.appendChild(c)}})();
-
-function render(){
-  const now=new Date(),today=mid(now);
-  const cur=period(today);
-  const prev=period(new Date(cur.start.getTime()-DAY));
-  const pending=today<=prev.pay;
-  const target=pending?prev:cur;
-  document.getElementById('hello').innerHTML=greet(now.getHours());
-  document.getElementById('date').textContent=AR_D[today.getDay()]+' '+today.getDate()+' '+AR_M[today.getMonth()]+' '+today.getFullYear();
-  document.getElementById('title2').textContent=document.getElementById('title').textContent='⚡ الكانزا '+cur.start.getDate()+' → '+cur.end.getDate()+' '+AR_M[cur.start.getMonth()];
-
-  const grid=document.getElementById('days');grid.innerHTML='';
-  for(let dt=new Date(cur.start);dt<=cur.end;dt=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()+1)){
-    const k=key(dt),el=document.createElement('div');el.className='d';el.innerHTML='<b>'+dt.getDate()+'</b><small>'+SH_D[dt.getDay()]+'</small>';
-    if(dt.getDay()==cfg.rest)el.classList.add('rest');
-    else{
-      if(absent[k])el.classList.add('off');else if(dt<=today)el.classList.add('done');
-      el.onclick=()=>{if(absent[k])delete absent[k];else{absent[k]=1;if(typeof checks!=='undefined'){delete checks[k];store('kh_checks',checks)}}store('kh_abs',absent);render()};
-    }
-    if(+dt===+today)el.classList.add('today');
-    grid.appendChild(el);
-  }
-
-  const daysLeft=Math.round((target.pay-today)/DAY);
-  const L=document.getElementById('left'),LL=document.getElementById('leftL'),LS=document.getElementById('leftS');
-  if(daysLeft===0){L.textContent='💰';LL.textContent='اليوم نهار الخلصة!';LS.textContent='سير شد فلوسك 🎉'}
-  else{L.textContent=daysLeft;LL.textContent=daysLeft===1?'نهار واحد باقي!':(daysLeft<=10?'أيام باقين':'نهار باقي');LS.textContent=daysLeft<=3?'قربات بزاف 🔥':'للخلصة الجاية'}
-  const span=Math.round((target.pay-target.start)/DAY)+1,done=Math.round((today-target.start)/DAY)+1;
-  const pct=Math.min(1,done/span);
-  requestAnimationFrame(()=>document.getElementById('arc').setAttribute('stroke-dashoffset',722.6*(1-pct)));
-
-  const c=count(cur,today), tp=count(target,target.end), tpNow=count(target,today);
-  const full=tp.w*(cfg.wage||0), sofar=tpNow.w*(cfg.wage||0);
-  countUp(document.getElementById('amt'),full);
-  document.getElementById('when').innerHTML=fmt(target.pay)+'<span>نهار الخلصة</span>';
-  const barP=full?Math.min(100,sofar/full*100):0;
-  requestAnimationFrame(()=>document.getElementById('bar').style.width=barP+'%');
-  document.getElementById('barL').textContent='دخلو '+sofar+' درهم';
-  document.getElementById('barR').textContent=Math.round(barP)+'%';
-  document.getElementById('worked').textContent=c.w;
-  document.getElementById('absent').textContent=c.a;
-  document.getElementById('money').textContent=c.w*(cfg.wage||0);
-  document.getElementById('quote').innerHTML=QUOTES[(today.getDate()+today.getMonth())%QUOTES.length];
-  lastFull=full;if(typeof renderCredit==='function')renderCredit();if(typeof renderWin==='function'&&typeof checks!=='undefined')renderWin();
-  const k=key(today);if(daysLeft===0&&lastKey!==k)confetti();lastKey=k;
-}
-document.getElementById('gear').onclick=()=>{
-  document.getElementById('wage').value=cfg.wage||'';
-  document.getElementById('rest').value=cfg.rest;
-  document.getElementById('drN').value=cfg.drN||'';document.getElementById('drP').value=cfg.drP||'';document.getElementById('drS').value=cfg.drS||'';
-  document.getElementById('panel').classList.add('show')};
-document.getElementById('save').onclick=()=>{
-  cfg={wage:+document.getElementById('wage').value||0,rest:+document.getElementById('rest').value,drN:document.getElementById('drN').value.trim(),drP:+document.getElementById('drP').value||0,drS:+document.getElementById('drS').value||0};
-  store('kh_cfg2',cfg);document.getElementById('panel').classList.remove('show');render()};
-document.getElementById('panel').onclick=e=>{if(e.target.id==='panel')e.target.classList.remove('show')};
-
-// ===== الكريدي =====
-const SRC=[{id:'hanout',e:'🏪',t:'الحانوت'},{id:'khobz',e:'🥖',t:'الخبز'},{id:'other',e:'📦',t:'آخر'}];
-let credit=load('kh_credit',[]),curSrc='hanout',lastFull=0,paidArm=false;
-function renderCredit(){
-  const sums={};SRC.forEach(x=>sums[x.id]=0);credit.forEach(c=>sums[c.src]=(sums[c.src]||0)+c.amt);
-  const tot=credit.reduce((a,c)=>a+c.amt,0);
-  document.getElementById('crTot').textContent=tot;
-  document.getElementById('srcs').innerHTML=SRC.map(x=>'<div class="src'+(x.id===curSrc?' on':'')+'" data-id="'+x.id+'"><div class="e">'+x.e+'</div><div class="t">'+x.t+'</div><div class="s">'+sums[x.id]+' د</div></div>').join('');
-  document.querySelectorAll('.src').forEach(el=>el.onclick=()=>{curSrc=el.dataset.id;renderCredit()});
-  document.getElementById('quick').innerHTML=[2,5,10,20,50].map(v=>'<button data-v="'+v+'">+'+v+'</button>').join('');
-  document.querySelectorAll('#quick button').forEach(b=>b.onclick=()=>addCredit(+b.dataset.v,''));
-  const list=document.getElementById('crList');
-  list.innerHTML=credit.length?credit.slice().reverse().map(c=>{const x=SRC.find(s=>s.id===c.src)||SRC[2];
-    return '<div class="it"><span>'+x.e+' '+(c.note?esc(c.note):x.t)+' <span class="dt">'+c.d+'</span></span><span><b>'+c.amt+' د</b><button class="x" data-i="'+c.i+'">✕</button></span></div>'}).join('')
-    :'<div class="empty">ما عندك حتى كريدي دابا 👌</div>';
-  list.querySelectorAll('.x').forEach(b=>b.onclick=()=>{credit=credit.filter(c=>c.i!=b.dataset.i);store('kh_credit',credit);renderCredit()});
-  const net=lastFull-tot,n=document.getElementById('net');
-  n.textContent=net+' درهم';n.classList.toggle('neg',net<0);
-  const p=document.getElementById('crPaid');p.classList.toggle('sure',paidArm);p.textContent=paidArm?'متأكد؟ ضغط مرة أخرى باش تمسح الكريدي':'✅ خلصت الكريدي';
-}
-function esc(t){return t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function addCredit(amt,note){if(!(amt>0))return;const d=new Date();
-  credit.push({i:Date.now()+Math.random(),src:curSrc,amt:amt,note:note,d:d.getDate()+' '+AR_M[d.getMonth()]});store('kh_credit',credit);renderCredit()}
-document.getElementById('crAdd').onclick=()=>{const a=document.getElementById('crAmt'),n=document.getElementById('crNote');addCredit(+a.value,n.value.trim());a.value='';n.value=''};
-document.getElementById('crPaid').onclick=()=>{if(!credit.length)return;if(!paidArm){paidArm=true;renderCredit();setTimeout(()=>{paidArm=false;renderCredit()},4000);return}
-  paidArm=false;credit=[];store('kh_credit',credit);renderCredit();confetti()};
-
-
-// ===== التحدي =====
-let checks=load('kh_checks',{});
-const LEVELS=[[0,'🌱 مبتدئ'],[50,'💪 خدّام'],[150,'⚔️ محارب'],[300,'🦁 أسد'],[500,'🦅 صقر'],[800,'👑 ملك الخدمة'],[1200,'🌟 أسطورة']];
-const BADGES=[
- ['🥇','أول نهار',s=>s.total>=1],['🔥','3 أيام متتابعين',s=>s.best>=3],['⚡','7 أيام متتابعين',s=>s.best>=7],
- ['🏅','كانزا كاملة',s=>s.fullQ],['💯','30 نهار',s=>s.total>=30],['💎','100 نهار',s=>s.total>=100]];
-function isWorkday(dt){return dt.getDay()!=cfg.rest}
-function prevDay(dt){return new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()-1)}
-function stats(){
-  const today=mid(new Date());
-  // streak: من اليوم (ولا البارح إلا مازال ما سجلتيش اليوم)
-  let d=new Date(today),stk=0;
-  if(!checks[key(d)])d=prevDay(d);
-  for(let guard=0;guard<400;guard++){
-    if(!isWorkday(d)){d=prevDay(d);continue}
-    if(checks[key(d)]){stk++;d=prevDay(d)}else break;
-  }
-  const keys=Object.keys(checks).map(k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)}).sort((a,b)=>a-b);
-  let best=0,run=0,prev=null;
-  keys.forEach(k=>{
-    if(prev){let x=new Date(prev);x=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1);while(!isWorkday(x)&&x<k)x=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1);run=(+x===+k)?run+1:1}else run=1;
-    best=Math.max(best,run);prev=k});
-  best=Math.max(best,stk);
-  const total=keys.length;
-  // XP: 10 على كل نهار + بونيس على السلسلة
-  let xp=0;run=0;prev=null;
-  keys.forEach(k=>{if(prev){let x=new Date(prev.getFullYear(),prev.getMonth(),prev.getDate()+1);while(!isWorkday(x)&&x<k)x=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1);run=(+x===+k)?run+1:1}else run=1;xp+=10+Math.min(run-1,10);prev=k});
-  // كانزا كاملة بلا غياب: شي كانزا سالات وكل نهار ديالها مسجل
-  let fullQ=false;const p0=period(today);let p=period(prevDay(p0.start));
-  for(let i=0;i<24&&!fullQ;i++){let ok=true,any=false;
-    for(let x=new Date(p.start);x<=p.end;x=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1)){if(!isWorkday(x))continue;any=true;if(!checks[key(x)]){ok=false;break}}
-    if(ok&&any)fullQ=true;p=period(prevDay(p.start))}
-  // الخسارة ديال هاد الشهر
-  let lost=0;for(let x=new Date(today.getFullYear(),today.getMonth(),1);x<=today;x=new Date(x.getFullYear(),x.getMonth(),x.getDate()+1))if(isWorkday(x)&&absent[key(x)])lost++;
-  return {stk,best,total,xp,fullQ,lost,today};
-}
-function renderWin(){
-  const s=stats(),tk=key(s.today),did=!!checks[tk];
-  const cta=document.getElementById('cta');
-  cta.classList.toggle('done',did);
-  cta.innerHTML=did?'✅ سجلتي اليوم — نتا بطل!<small>رجع غدا باش تزيد فالسلسلة 🔥</small>':'💪 خدمت اليوم!<small>ضغط هنا باش تشد +'+(cfg.wage||0)+' درهم و XP</small>';
-  document.getElementById('stk').textContent=s.stk;
-  document.getElementById('flame').classList.toggle('cold',s.stk===0);
-  document.getElementById('rec').textContent='🏆 الرقم القياسي ديالك: '+s.best+' نهار';
-  let li=0;LEVELS.forEach((l,i)=>{if(s.xp>=l[0])li=i});
-  const cur=LEVELS[li],nxt=LEVELS[li+1];
-  document.getElementById('lvName').textContent=cur[1];
-  document.getElementById('lvXp').textContent=s.xp+' XP';
-  const lp=nxt?(s.xp-cur[0])/(nxt[0]-cur[0])*100:100;
-  requestAnimationFrame(()=>document.getElementById('lvBar').style.width=lp+'%');
-  document.getElementById('lvNext').textContent=nxt?'باقي '+(nxt[0]-s.xp)+' XP ← '+nxt[1]:'وصلتي للقمة 👑';
-  const dn=cfg.drN||'ما زال ما ختاريتيش حلم',dp=cfg.drP||0,ds=cfg.drS||0,saved=s.total*ds;
-  document.getElementById('drName').textContent=dn;
-  requestAnimationFrame(()=>document.getElementById('drBar').style.width=(dp?Math.min(100,saved/dp*100):0)+'%');
-  document.getElementById('drSaved').textContent=dp?'جمعتي '+Math.min(saved,dp)+' / '+dp+' درهم':'دخل الحلم والثمن من ✏️';
-  document.getElementById('drLeft').textContent=dp&&ds?(saved>=dp?'🎉 وصلتي!':'باقي '+Math.ceil((dp-saved)/ds)+' نهار خدمة'):'';
-  document.getElementById('loss').innerHTML=s.lost?'😬 هاد الشهر منكتي <b>'+s.lost+'</b> نهار = <b>'+(s.lost*(cfg.wage||0))+' درهم</b> مشاو<br><span style="font-size:12px;opacity:.7">ما تخليش الفلوس ديالك تمشي!</span>':'🛡 هاد الشهر ما منكتي حتى نهار — <b style="color:var(--lime)">برافو!</b>';
-  document.getElementById('badges').innerHTML=BADGES.map(b=>'<div class="bdg'+(b[2](s)?' got':'')+'"><div class="e">'+b[0]+'</div><div class="t">'+b[1]+'</div></div>').join('');
-}
-function popup(a,b){const p=document.createElement('div');p.className='pop';p.innerHTML='<div class="a">'+a+'</div><div class="b">'+b+'</div>';document.body.appendChild(p);setTimeout(()=>p.remove(),2300)}
-document.getElementById('cta').onclick=()=>{
-  const t=mid(new Date()),k=key(t);if(checks[k])return;
-  const before=stats();let li0=0;LEVELS.forEach((l,i)=>{if(before.xp>=l[0])li0=i});
-  checks[k]=1;delete absent[k];store('kh_checks',checks);store('kh_abs',absent);
-  const after=stats();let li1=0;LEVELS.forEach((l,i)=>{if(after.xp>=l[0])li1=i});
-  confetti();
-  if(li1>li0)popup('⬆️','طلعتي للمستوى: '+LEVELS[li1][1]);
-  else popup('+'+(cfg.wage||0)+' 💰','🔥 '+after.stk+' أيام متتابعين!');
-  render();
-};
-document.getElementById('drEdit').onclick=()=>document.getElementById('gear').click();
-function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  try{history.replaceState(null,'',v==='home'?location.pathname:'#'+v)}catch(e){}
-  window.scrollTo(0,0);if(v==='money'){shown=0;render()}}
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-render();
-const h=location.hash.slice(1);if(['money','days','win','credit'].includes(h))show(h);
-setInterval(render,60000);
-
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
