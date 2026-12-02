@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Lalezar&family=Reem+Kufi:wght@500;700&family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@600;700&family=Nunito:wght@700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;min-width:0}
 :root{--gold:#ffc93c;--gold2:#ff8a00;--lime:#7dff6b;--red:#ff6b6b;--bg:#07100a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.1)}
@@ -93,11 +93,73 @@ select option{color:#000}
 .ob h2{font-size:26px;font-weight:900}.ob .logo{font-size:60px;text-align:center}
 .dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.2)}.dots i.on{background:var(--gold);width:22px;border-radius:5px}
 .acct{display:flex;align-items:center;gap:10px}.acct img{width:40px;height:40px;border-radius:50%}
+
+/* ===== glow & shine theme ===== */
+:root{--glow:0 0 18px rgba(255,201,60,.55),0 0 42px rgba(255,138,0,.25)}
+.bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 78% 12%,#ffe9a8,transparent),radial-gradient(1.5px 1.5px at 40% 66%,#fff7,transparent),radial-gradient(1px 1px at 88% 52%,#ffd56a,transparent),radial-gradient(1.2px 1.2px at 22% 84%,#fff6,transparent),radial-gradient(1px 1px at 62% 32%,#b9ffb0,transparent),radial-gradient(1.4px 1.4px at 92% 88%,#fff7,transparent),radial-gradient(1px 1px at 6% 50%,#ffe9a8,transparent);animation:twk 4s ease-in-out infinite alternate}
+@keyframes twk{from{opacity:.35}to{opacity:1}}
+.b3{width:200px;height:200px;background:#ffc93c;top:40%;left:-70px;opacity:.18;animation-delay:-9s}
+.vt{font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:30px;letter-spacing:.3px;background:linear-gradient(90deg,#fff3c4,#ffc93c,#ff8a00,#ffc93c,#fff3c4);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 5s linear infinite;filter:drop-shadow(0 0 10px rgba(255,201,60,.45))}
+html[dir=ltr] .vt{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;font-size:28px}
+@keyframes shim{to{background-position:200% center}}
+.hello{font-family:"El Messiri",Cairo,sans-serif;font-size:17px}.hello b{text-shadow:var(--glow)}
+html[dir=ltr] .hello{font-family:"Baloo 2",Nunito,sans-serif}
+.badge{font-family:"Reem Kufi",Cairo,sans-serif;box-shadow:0 0 16px rgba(255,201,60,.25),inset 0 0 12px rgba(255,201,60,.12);text-shadow:0 0 8px rgba(255,201,60,.6)}
+html[dir=ltr] .badge{font-family:"Baloo 2",Nunito,sans-serif}
+.quote{font-family:"Aref Ruqaa",serif;font-size:21px;line-height:1.6;color:#ffe9a8;text-shadow:0 0 12px rgba(255,201,60,.45);opacity:1}
+html[dir=ltr] .quote{font-family:"Baloo 2",Nunito,sans-serif;font-size:17px}
+.big{filter:drop-shadow(0 0 14px rgba(255,170,0,.65))}
+.ring svg{filter:drop-shadow(0 0 10px rgba(255,201,60,.55)) drop-shadow(0 0 26px rgba(125,255,107,.25))}
+.ring::before{content:"";position:absolute;inset:26px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,60,.16),transparent 70%);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);opacity:.6}}
+.card,.stat,.bdg.on{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border:1px solid rgba(255,201,60,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 28px rgba(0,0,0,.35),0 0 22px rgba(255,201,60,.05)}
+.card::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.07),transparent);transform:skewX(-18deg);animation:sheen 7s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,70%{left:-60%}100%{left:130%}}
+.cash .amt,.streak .n,.lines .tot,#crTot,#net{text-shadow:var(--glow)}
+.stat .n{text-shadow:0 0 12px currentColor}
+.d.w{box-shadow:0 0 12px rgba(43,191,75,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+.d.a{box-shadow:0 0 10px rgba(255,80,80,.35)}
+.d.today{animation:tg 1.6s ease-in-out infinite alternate}
+@keyframes tg{to{box-shadow:0 0 22px rgba(255,201,60,.95)}}
+.cta{position:relative;overflow:hidden;font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:26px}
+html[dir=ltr] .cta{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800}
+.cta:not(.done)::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:sheen 3.2s ease-in-out infinite}
+.nav{box-shadow:0 0 26px rgba(255,201,60,.12),0 10px 30px rgba(0,0,0,.5);border-color:rgba(255,201,60,.18)}
+.nav button.on{box-shadow:0 0 16px rgba(255,201,60,.35);text-shadow:0 0 8px rgba(255,201,60,.8)}
+.nav button.on i{filter:drop-shadow(0 0 6px rgba(255,201,60,.9))}
+.box{background:linear-gradient(180deg,#14301a,#0b1a0e);border-color:rgba(255,201,60,.2);box-shadow:0 -10px 40px rgba(255,201,60,.12)}
+.box h3{font-family:Lalezar,Cairo,sans-serif;font-weight:400;font-size:24px;color:var(--gold);text-shadow:var(--glow)}
+html[dir=ltr] .box h3{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800}
+.btn{box-shadow:0 4px 16px rgba(255,201,60,.25)}.btn.ghost{box-shadow:none}
+/* pending pay card */
+.pend{border-color:rgba(255,201,60,.5)!important;box-shadow:0 0 28px rgba(255,201,60,.22),inset 0 0 22px rgba(255,201,60,.08)!important}
+.pend .pt{font-family:"Reem Kufi",Cairo,sans-serif;font-size:14px;color:#ffe9a8}
+html[dir=ltr] .pend .pt{font-family:"Baloo 2",Nunito,sans-serif}
+.pend .pa{font:900 34px Nunito,sans-serif;color:var(--gold);text-shadow:var(--glow)}
+.pend .pc{font:900 26px Nunito,sans-serif;color:#fff;text-shadow:0 0 12px rgba(255,255,255,.5);text-align:center;min-width:64px}
+.pend .pc small{display:block;font:700 11px Cairo,sans-serif;opacity:.75}
+.newc{font-size:13px;font-weight:800;color:var(--lime);text-shadow:0 0 10px rgba(125,255,107,.6);margin-top:4px}
+/* archive */
+.arcbtn{font-family:"Reem Kufi",Cairo,sans-serif;font-size:17px}
+.arc{position:fixed;inset:0;z-index:15;background:radial-gradient(120% 60% at 50% 0%,#1d4a22,#07100a 70%);overflow:auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px;animation:vin .3s ease}
+.arc .in{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.mnav{display:flex;align-items:center;gap:8px}
+.mnav .ib{font-size:22px;color:var(--gold)}.mnav .ib:disabled{opacity:.25}
+.mname{flex:1;text-align:center;font-family:Lalezar,Cairo,sans-serif;font-size:28px;color:var(--gold);text-shadow:var(--glow)}
+html[dir=ltr] .mname{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800}
+.mname small{display:block;font:700 13px Nunito,sans-serif;color:#fff;opacity:.6;text-shadow:none}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal .wh{text-align:center;font-size:11px;font-weight:800;opacity:.6;padding-bottom:2px;font-family:"Reem Kufi",Cairo,sans-serif}
+.cal .d{border-radius:11px}.cal .d b{font-size:15px}.cal .e{visibility:hidden}
+.cal .d.f{opacity:.3}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mstats .stat .n{font-size:20px}
+.ptag{font-size:10px;color:var(--gold);font-weight:800;margin-inline-start:6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bg"><div class="blob b1"></div><div class="blob b2"></div></div>
+<div class="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <main>
   <div class="top"><div><div class="hello" id="hello"></div><div class="date" id="date"></div></div><button class="ib" id="gear" aria-label="settings">⚙</button></div>
   <div class="jobsel" id="jobsel"></div>
@@ -107,13 +169,15 @@ select option{color:#000}
     <div class="ring"><svg width="260" height="260" viewBox="0 0 260 260"><defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dff6b"/><stop offset=".5" stop-color="#ffc93c"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
       <circle cx="130" cy="130" r="110" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16"/>
       <circle id="arc" cx="130" cy="130" r="110" fill="none" stroke="url(#gr)" stroke-width="16" stroke-linecap="round" stroke-dasharray="691" stroke-dashoffset="691" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/></svg>
-      <div class="c"><div class="big" id="left"></div><div class="small" id="leftL"></div><div class="sub" id="leftS"></div></div></div>
+      <div class="c"><div class="big" id="left"></div><div class="small" id="leftL"></div><div class="sub" id="leftS"></div><div class="newc" id="newc"></div></div></div>
+    <div id="pend"></div>
     <div id="alerts" style="display:flex;flex-direction:column;gap:8px"></div>
     <div class="quote" id="quote"></div>
   </section>
 
   <section class="view" id="v-money">
     <div class="vt" data-t="moneyT"></div>
+    <div id="pend2"></div>
     <div class="card cash"><div class="row"><div><div class="lbl" data-t="willGet"></div><div class="amt"><span id="amt">0</span> <small data-t="dh"></small></div></div><div class="badge" id="when"></div></div>
       <div class="bar"><i id="bar"></i></div><div class="bar-l"><span id="barL"></span><span id="barR"></span></div></div>
     <div class="stats"><div class="stat"><div class="n g" id="sW"></div><div class="l" data-t="sWorked"></div></div><div class="stat"><div class="n y" id="sH"></div><div class="l" data-t="sHalf"></div></div><div class="stat"><div class="n r" id="sA"></div><div class="l" data-t="sAbsent"></div></div></div>
@@ -130,6 +194,7 @@ select option{color:#000}
     <div class="days" id="days"></div>
     <div class="legend"><span><i style="background:#2bbf4b"></i><span data-t="lgW"></span></span><span><i style="background:linear-gradient(135deg,#2bbf4b 50%,#555 50%)"></i><span data-t="lgH"></span></span><span><i style="background:#a33"></i><span data-t="lgA"></span></span><span><i style="background:#333"></i><span data-t="lgR"></span></span></div>
     <div class="muted" style="text-align:center" data-t="daysHint"></div>
+    <button class="btn ghost w arcbtn" id="arcOpen" data-t="arcBtn"></button>
   </section>
 
   <section class="view" id="v-win">
@@ -160,6 +225,7 @@ select option{color:#000}
   <button data-v="win"><i>🏆</i><span data-t="nWin"></span></button>
   <button data-v="credit"><i>📒</i><span data-t="nCredit"></span></button>
 </nav>
+<div class="arc" id="arch" hidden></div>
 <div class="panel" id="panel"><div class="box" id="pbox"></div></div>
 <input type="file" id="impFile" accept="application/json,.json" hidden>
 
@@ -178,7 +244,7 @@ const FB_CONFIG = {
 {
 /* ---------------- i18n ---------------- */
 const T={
-dz:{dir:"rtl",langName:"الدارجة",hello:["تصبح على خير","صباح الخير","مساء الخير"],hero:"يا البطل",dh:"درهم",
+dz:{dir:"rtl",pendT:"⏳ الخلصة ديال الكانزة اللي فاتت",pendIn:"باقي",pendToday:"اليوم!",pendTom:"غدا",newC:"🌱 خدمتي {n} نهار فالكانزة الجديدة",newC0:"🌱 الكانزة الجديدة بدات، كلشي كيتحسب من دابا",arcBtn:"🗂 شوف الأيام ديال الأشهر اللي فاتو",arcT:"🗂 الأرشيف",arcEarn:"دخلو هاد الشهر",arcAdv:"التسبيق",arcOt:"ساعات زايدة",arcPer:"الكانزات ديال هاد الشهر",arcPend:"مازال ما تخلصاتش",arcCur:"دابا",arcSwipe:"سحب يمين ولا يسار باش تبدل الشهر، وضغط على أي نهار باش تصلحو",langName:"الدارجة",hello:["تصبح على خير","صباح الخير","مساء الخير"],hero:"يا البطل",dh:"درهم",
  days:["الحد","الاثنين","الثلاث","الاربع","الخميس","الجمعة","السبت"],sd:["حد","اثنين","ثلاث","اربع","خميس","جمعة","سبت"],
  months:["يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"],
  nHome:"الخلصة",nMoney:"الفلوس",nDays:"الأيام",nWin:"التحدي",nCredit:"الكريدي",
@@ -206,7 +272,7 @@ dz:{dir:"rtl",langName:"الدارجة",hello:["تصبح على خير","صبا�
  rmPay1:"💰 غدا الخلصة! غادي تشد تقريبا {m} درهم",rmPay0:"🎉 اليوم الخلصة! {m} درهم",rmLog:"📝 ما تنساش تسجل النهار ديال اليوم فالتحدي",
  obWelcome:"مرحبا بيك فالكانزة 👋",obSub:"التطبيق اللي كيحسب ليك الخدمة، الخلصة والكريدي.",obNext:"التالي",obStart:"يلاه نبداو 🚀",obBack:"رجع",del:"مسح؟",
  job1:"الخدمة"},
-ar:{dir:"rtl",langName:"العربية",hello:["تصبح على خير","صباح الخير","مساء الخير"],hero:"أيها البطل",dh:"درهم",
+ar:{dir:"rtl",pendT:"⏳ أجرة الفترة السابقة",pendIn:"بعد",pendToday:"اليوم!",pendTom:"غدًا",newC:"🌱 عملت {n} يومًا في الفترة الجديدة",newC0:"🌱 بدأت الفترة الجديدة، والعدّ يبدأ من الآن",arcBtn:"🗂 عرض أيام الأشهر السابقة",arcT:"🗂 الأرشيف",arcEarn:"مكتسب هذا الشهر",arcAdv:"التسبيق",arcOt:"ساعات إضافية",arcPer:"فترات هذا الشهر",arcPend:"لم تُصرف بعد",arcCur:"الحالية",arcSwipe:"اسحب يمينًا أو يسارًا لتغيير الشهر، واضغط على أي يوم لتعديله",langName:"العربية",hello:["تصبح على خير","صباح الخير","مساء الخير"],hero:"أيها البطل",dh:"درهم",
  days:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],sd:["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"],
  months:["يناير","فبراير","مارس","أبريل","ماي","يونيو","يوليوز","غشت","شتنبر","أكتوبر","نونبر","دجنبر"],
  nHome:"الأجرة",nMoney:"المال",nDays:"الأيام",nWin:"التحدي",nCredit:"الدين",
@@ -234,7 +300,7 @@ ar:{dir:"rtl",langName:"العربية",hello:["تصبح على خير","صبا�
  rmPay1:"💰 غدًا يوم الأجرة! حوالي {m} درهم",rmPay0:"🎉 اليوم يوم الأجرة! {m} درهم",rmLog:"📝 لا تنس تسجيل يوم اليوم في التحدي",
  obWelcome:"مرحبًا بك في الكانزة 👋",obSub:"التطبيق الذي يحسب أيام عملك وأجرتك وديونك.",obNext:"التالي",obStart:"لنبدأ 🚀",obBack:"رجوع",del:"حذف؟",
  job1:"العمل"},
-fr:{dir:"ltr",langName:"Français",hello:["Bonne nuit","Bonjour","Bonsoir"],hero:"champion",dh:"DH",
+fr:{dir:"ltr",pendT:"⏳ Paie de la période précédente",pendIn:"dans",pendToday:"Aujourd'hui !",pendTom:"Demain",newC:"🌱 {n} jour(s) travaillé(s) dans la nouvelle période",newC0:"🌱 Nouvelle période : le compteur démarre maintenant",arcBtn:"🗂 Voir les jours des mois passés",arcT:"🗂 Archives",arcEarn:"Gagné ce mois",arcAdv:"Avances",arcOt:"Heures sup.",arcPer:"Périodes de ce mois",arcPend:"pas encore payée",arcCur:"en cours",arcSwipe:"Glisse à gauche ou à droite pour changer de mois, touche un jour pour le modifier",langName:"Français",hello:["Bonne nuit","Bonjour","Bonsoir"],hero:"champion",dh:"DH",
  days:["Dimanche","Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi"],sd:["Dim","Lun","Mar","Mer","Jeu","Ven","Sam"],
  months:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],
  nHome:"Paie",nMoney:"Argent",nDays:"Jours",nWin:"Défi",nCredit:"Crédit",
@@ -300,7 +366,8 @@ function period(J,d){d=day0(d);let s,e;const y=d.getFullYear(),m=d.getMonth();
  else if(J.freq==="month"){s=new Date(y,m,1);e=new Date(y,m+1,0)}
  else{if(d.getDate()<=15){s=new Date(y,m,1);e=new Date(y,m,15)}else{s=new Date(y,m,16);e=new Date(y,m+1,0)}}
  const pay=(J.freq==="half"||J.freq==="month")?addWork(e,+J.delay||0):e;return{s,e,pay}}
-function target(J){const td=today(),cur=period(J,td),prev=period(J,addD(cur.s,-1));return td<=prev.pay&&+prev.e<+td?prev:cur}
+function pending(J){const td=today(),cur=period(J,td),prev=period(J,addD(cur.s,-1));return +td<=+prev.pay&&+prev.e<+td&&+prev.pay!==+prev.e?prev:null}
+function target(J){return pending(J)||period(J,today())}
 const isRest=(J,d)=>(J.rest||[]).includes(d.getDay());
 function dayInfo(J,d){const k=key(d),x=((S.days[J.id]||{})[k])||{},td=today();let s=x.s;
  if(!s)s=(J.start&&k<J.start)?"n":isRest(J,d)?"r":(+d<=+td?"w":"f");return{s,ot:+x.ot||0,k}}
@@ -324,14 +391,18 @@ function render(){applyLang();const J=job(),td=today(),now=new Date(),l=L();
  $("date").textContent=l.days[td.getDay()]+" "+fmtD(td)+" "+td.getFullYear();
  $("jobsel").innerHTML=S.jobs.length>1?S.jobs.map(j=>`<button class="${j.id===S.job?"on":""}" data-j="${j.id}">${esc(j.name||t("job1"))}</button>`).join(""):"";
  $("jobsel").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{S.job=b.dataset.j;save();render()});
- const P=target(J),C=periodCalc(J,P),cur=period(J,td);
+ const cur=period(J,td),P=cur,C=periodCalc(J,P),PD=pending(J),NX=PD||cur,CN=periodCalc(J,NX);
  /* home */
  const left=Math.max(0,Math.round((P.pay-td)/DAY)),tot=Math.max(1,Math.round((P.pay-P.s)/DAY)+1);
  $("pTitle").textContent="⚡ "+t("period")+" "+pLabel(P);$("pTitle2").textContent=$("pTitle").textContent;
  $("left").textContent=left;$("leftL").textContent=left===0?t("payToday"):left===1?t("payTomorrow"):(t("daysLeft"));
  $("leftS").textContent=left>1?t("untilPay")+" · "+l.days[P.pay.getDay()]+" "+fmtD(P.pay):(num(C.exp-C.adv)+" "+t("dh"));
  $("arc").style.strokeDashoffset=691*(left/tot);
- const al=[];const m=num(C.exp-C.adv);if(left===1)al.push(["gold",t("rmPay1",{m})]);if(left===0)al.push(["green",t("rmPay0",{m})]);
+ const nl=Math.max(0,Math.round((NX.pay-td)/DAY));
+ $("newc").textContent=PD?(C.w+C.h?t("newC",{n:C.w+C.h/2}):t("newC0")):"";
+ const pc=PD?`<div class="card pend"><div class="row"><div><div class="pt">${t("pendT")} · ${pLabel(PD)}</div><div class="pa">${num(CN.exp-CN.adv)} <small style="font:700 14px Cairo">${t("dh")}</small></div><div class="muted">${l.days[PD.pay.getDay()]} ${fmtD(PD.pay)}</div></div><div class="pc">${nl===0?t("pendToday"):nl===1?t("pendTom"):`<small>${t("pendIn")}</small>${nl}<small>${t("daysLeft")}</small>`}</div></div></div>`:"";
+ $("pend").innerHTML=pc;$("pend2").innerHTML=pc;
+ const al=[];const m=num(CN.exp-CN.adv);if(nl===1)al.push(["gold",t("rmPay1",{m})]);if(nl===0)al.push(["green",t("rmPay0",{m})]);
  if(hr>=17&&!S.checks[key(td)]&&!isRest(J,td))al.push(["gold",t("rmLog")]);
  $("alerts").innerHTML=al.map(a=>`<div class="alert ${a[0]}">${esc(a[1])}</div>`).join("");
  $("quote").textContent=l.quotes[td.getDate()%l.quotes.length];
@@ -344,7 +415,7 @@ function render(){applyLang();const J=job(),td=today(),now=new Date(),l=L();
  const advs=((S.adv[J.id])||[]).slice().sort((a,b)=>a.d<b.d?1:-1).slice(0,12);
  $("advList").innerHTML=advs.map(a=>`<div class="it"><span>💸 ${esc(a.note||t("advL"))} <span class="dt">${fmtD(fromKey(a.d))}</span></span><span><b>${num(a.amt)}</b><button class="x" data-adv="${a.i}">✕</button></span></div>`).join("");
  $("advList").querySelectorAll("[data-adv]").forEach(b=>b.onclick=()=>{S.adv[J.id]=S.adv[J.id].filter(x=>x.i!==b.dataset.adv);save();render()});
- let hs="",pp=period(J,addD(P.s,-1));for(let i=0;i<10;i++){const c=periodCalc(J,pp);if(c.w||c.h||c.a)hs+=`<div class="it"><span>${pLabel(pp)} <span class="dt">✅${c.w} ½${c.h} ❌${c.a}</span></span><b>${num(c.exp-c.adv)} ${t("dh")}</b></div>`;pp=period(J,addD(pp.s,-1))}
+ let hs="",pp=period(J,addD(P.s,-1));for(let i=0;i<10;i++){const c=periodCalc(J,pp);if(c.w||c.h||c.a)hs+=`<div class="it"><span>${pLabel(pp)}${PD&&+pp.s===+PD.s?`<span class="ptag">⏳ ${t("arcPend")}</span>`:""} <span class="dt">✅${c.w} ½${c.h} ❌${c.a}</span></span><b>${num(c.exp-c.adv)} ${t("dh")}</b></div>`;pp=period(J,addD(pp.s,-1))}
  $("hist").innerHTML=hs||`<div class="muted" style="padding-top:8px">${t("histNone")}</div>`;
  /* days */
  const g=$("days");g.innerHTML="";for(let d=cur.s;+d<=+cur.e;d=addD(d,1)){const i=dayInfo(J,d),b=document.createElement("button");b.className="d "+i.s+(+d===+td?" today":"");
@@ -365,7 +436,7 @@ function render(){applyLang();const J=job(),td=today(),now=new Date(),l=L();
  $("quick").innerHTML=l.quick.map(q=>`<button class="chip">${esc(q)}</button>`).join("");$("quick").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("crNote").value=c.textContent;$("crAmt").focus()});
  $("crList").innerHTML=S.credit.slice().reverse().map(c=>`<div class="it"><span>${esc(c.note||"—")} <span class="dt">${/^\d{4}-/.test(c.d||"")?fmtD(fromKey(c.d)):""}</span></span><span><b>${num(c.amt)}</b><button class="x" data-cr="${c.i}">✕</button></span></div>`).join("");
  $("crList").querySelectorAll("[data-cr]").forEach(b=>b.onclick=()=>{S.credit=S.credit.filter(x=>x.i!==b.dataset.cr);save();render()});
- $("net").textContent=num(C.exp-C.adv-crT)+" "+t("dh");
+ $("net").textContent=num(CN.exp-CN.adv-crT)+" "+t("dh");
 }
 function streak(){const J=job();let n=0,d=today();if(!S.checks[key(d)])d=addD(d,-1);for(let i=0;i<400;i++){const k=key(d);if(S.checks[k])n++;else if(!isRest(J,d))break;d=addD(d,-1)}return n}
 
@@ -385,7 +456,45 @@ function dayPanel(J,d){const i=dayInfo(J,d),k=key(d);
  <label>⏱ ${t("otH")}</label><input type="number" id="otIn" inputmode="decimal" min="0" step="0.5" value="${i.ot||""}" placeholder="0">
  <div style="display:flex;gap:8px;margin-top:14px"><button class="btn w" id="dSave">${t("save")}</button><button class="btn ghost" id="dClose">${t("close")}</button></div>`;
  let sel=i.s==="f"?"w":i.s;pbox.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{sel=b.dataset.s;pbox.querySelectorAll("[data-s]").forEach(x=>x.classList.toggle("on",x===b))});
- $("dClose").onclick=closeP;$("dSave").onclick=()=>{S.days[J.id]=S.days[J.id]||{};S.days[J.id][k]={s:sel,ot:Math.max(0,+$("otIn").value||0)};save();closeP();render()};panel.classList.add("on")}
+ $("dClose").onclick=closeP;$("dSave").onclick=()=>{S.days[J.id]=S.days[J.id]||{};S.days[J.id][k]={s:sel,ot:Math.max(0,+$("otIn").value||0)};save();closeP();render();if(!arch.hidden)drawArchive()};panel.classList.add("on")}
+
+/* ---------------- archive (past months) ---------------- */
+let ARC=null;const arch=$("arch");
+function monthCalc(J,y,m){const td=today();let w=0,h=0,a=0,r=0,ot=0,earn=0;
+ for(let d=new Date(y,m,1);d.getMonth()===m;d=addD(d,1)){if(+d>+td)break;const i=dayInfo(J,d);let v=0;
+  if(i.s==="w"){w++;v=J.wage}else if(i.s==="h"){h++;v=J.wage/2}else if(i.s==="a")a++;else if(i.s==="r")r++;else continue;
+  v+=i.ot*(+J.ot||0);ot+=i.ot;earn+=v}
+ const mk=y+"-"+String(m+1).padStart(2,"0");const adv=((S.adv[J.id])||[]).filter(x=>(x.d||"").slice(0,7)===mk).reduce((s,x)=>s+(+x.amt||0),0);
+ return{w,h,a,r,ot,earn,adv}}
+function arcMin(J){const td=today();let k=J.start||key(td);const ks=Object.keys(S.days[J.id]||{}).sort();if(ks[0]&&ks[0]<k)k=ks[0];
+ const st=fromKey(k),lim=new Date(td.getFullYear(),td.getMonth()-12,1),m0=new Date(st.getFullYear(),st.getMonth(),1);return +m0<+lim?m0:lim}
+function openArchive(){const td=today();ARC=new Date(td.getFullYear(),td.getMonth()-1,1);arch.hidden=false;document.body.style.overflow="hidden";drawArchive()}
+function closeArchive(){arch.hidden=true;document.body.style.overflow="";render()}
+function drawArchive(){const J=job(),l=L(),td=today(),y=ARC.getFullYear(),m=ARC.getMonth(),rtl=l.dir==="rtl";
+ const min=arcMin(J),canPrev=+ARC>+min,canNext=+new Date(y,m+1,1)<=+td;
+ const order=[1,2,3,4,5,6,0];const first=(new Date(y,m,1).getDay()+6)%7;const nd=new Date(y,m+1,0).getDate();
+ let cells=order.map(i=>`<div class="wh">${l.sd[i]}</div>`).join("")+"<div class=\"e\"></div>".repeat(first);
+ for(let n=1;n<=nd;n++){const d=new Date(y,m,n),i=dayInfo(J,d);cells+=`<button class="d ${i.s}${+d===+td?" today":""}" data-k="${i.k}"><b>${n}</b>${i.ot?`<span class="ot">+${i.ot}h</span>`:""}</button>`}
+ const c=monthCalc(J,y,m);
+ /* periods touching this month */
+ let ps="",P=period(J,new Date(y,m,1));const seen={};for(let g=0;g<40&&+P.s<=+new Date(y,m+1,0);g++){if(!seen[+P.s]){seen[+P.s]=1;const cc=periodCalc(J,P),pd=pending(J),isCur=+P.s<=+td&&+td<=+P.e,isPend=pd&&+pd.s===+P.s;
+  if(+P.s<=+td)ps+=`<div class="it"><span>${pLabel(P)}${isPend?`<span class="ptag">⏳ ${t("arcPend")}</span>`:isCur?`<span class="ptag">● ${t("arcCur")}</span>`:""} <span class="dt">✅${cc.w} ½${cc.h} ❌${cc.a}</span></span><b>${num((isCur?cc.earn:cc.exp)-cc.adv)} ${t("dh")}</b></div>`}
+  P=period(J,addD(P.e,1))}
+ arch.innerHTML=`<div class="in">
+  <div class="top"><div class="vt">${t("arcT")}</div><button class="ib" id="arcX" aria-label="close">✕</button></div>
+  <div class="mnav"><button class="ib" id="arcP" ${canPrev?"":"disabled"}>${rtl?"→":"←"}</button><div class="mname">${l.months[m]}<small>${y}</small></div><button class="ib" id="arcN" ${canNext?"":"disabled"}>${rtl?"←":"→"}</button></div>
+  <div class="card"><div class="cal" id="cal">${cells}</div>
+   <div class="legend" style="margin-top:12px"><span><i style="background:#2bbf4b"></i>${t("lgW")}</span><span><i style="background:linear-gradient(135deg,#2bbf4b 50%,#555 50%)"></i>${t("lgH")}</span><span><i style="background:#a33"></i>${t("lgA")}</span><span><i style="background:#333"></i>${t("lgR")}</span></div></div>
+  <div class="mstats"><div class="stat"><div class="n g">${c.w}</div><div class="l">${t("lgW")}</div></div><div class="stat"><div class="n y">${c.h}</div><div class="l">${t("lgH")}</div></div><div class="stat"><div class="n r">${c.a}</div><div class="l">${t("lgA")}</div></div><div class="stat"><div class="n" style="color:#9ad">${c.r}</div><div class="l">${t("lgR")}</div></div></div>
+  <div class="card lines"><div><span>${t("arcEarn")}</span><b class="y">${num(c.earn)} ${t("dh")}</b></div>${c.ot?`<div><span>${t("arcOt")}</span><b>${c.ot} h</b></div>`:""}${c.adv?`<div><span>${t("arcAdv")}</span><b class="r">− ${num(c.adv)}</b></div>`:""}</div>
+  <div class="card hist"><b>${t("arcPer")}</b>${ps||`<div class="muted" style="padding-top:8px">${t("histNone")}</div>`}</div>
+  <div class="muted" style="text-align:center">${t("arcSwipe")}</div></div>`;
+ $("arcX").onclick=closeArchive;$("arcP").onclick=()=>arcGo(-1);$("arcN").onclick=()=>arcGo(1);
+ arch.querySelectorAll("#cal [data-k]").forEach(b=>b.onclick=()=>dayPanel(J,fromKey(b.dataset.k)))}
+function arcGo(n){const J=job(),td=today(),x=new Date(ARC.getFullYear(),ARC.getMonth()+n,1);if(+x<+arcMin(J)||+x>+new Date(td.getFullYear(),td.getMonth(),1))return;ARC=x;drawArchive();arch.scrollTop=0}
+{let sx=null,sy=0;arch.addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ arch.addEventListener("touchend",e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx))return;const rtl=L().dir==="rtl";arcGo((dx>0)!==rtl?-1:1)},{passive:true})}
+$("arcOpen").onclick=openArchive;
 
 /* ---------------- settings ---------------- */
 function jobForm(J,pre){const l=L();return`<label>${t("jobName")}</label><input id="${pre}nm" value="${esc(J.name||"")}" placeholder="${t("job1")}">
@@ -466,7 +575,7 @@ function bindJobFormIn(root,J,pre){const q=s=>root.querySelector(s);
  q("#"+pre+"rs").querySelectorAll("button").forEach(b=>b.onclick=()=>{const r=+b.dataset.r;J.rest=J.rest||[];J.rest=J.rest.includes(r)?J.rest.filter(x=>x!==r):[...J.rest,r];b.classList.toggle("on")})}
 
 /* ---------------- notifications on open ---------------- */
-function notifyOnOpen(){try{if(!("Notification" in window)||Notification.permission!=="granted")return;const J=job(),P=target(J),td=today(),left=Math.round((P.pay-td)/DAY),k="kz_n_"+key(td);
+function notifyOnOpen(){try{if(!("Notification" in window)||Notification.permission!=="granted")return;const J=job(),P=pending(job())||period(job(),today()),td=today(),left=Math.round((P.pay-td)/DAY),k="kz_n_"+key(td);
  if(localStorage.getItem(k))return;const C=periodCalc(J,P),m=num(C.exp-C.adv);let msg="";
  if(left===1)msg=t("rmPay1",{m});else if(left===0)msg=t("rmPay0",{m});else if(new Date().getHours()>=17&&!S.checks[key(td)]&&!isRest(J,td))msg=t("rmLog");
  if(msg){localStorage.setItem(k,"1");const show=r=>r?r.showNotification("الكانزة",{body:msg,icon:"icon-192.png"}):new Notification("الكانزة",{body:msg,icon:"icon-192.png"});
